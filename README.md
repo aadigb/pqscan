@@ -156,11 +156,39 @@ Open http://localhost:8080. The form runs a live check. Wall cards open the dail
 
 Environment is in `.env.example`. `PUBLIC_URL` is optional; without it, permalinks and Open Graph URLs use the request host.
 
-## Deploy
+## Deploy on Vercel
 
-This repo does not deploy itself and does not create accounts. One container is enough: the Go process serves the pages, the API, and the images. The leaderboard is the JSON baked into the image, so a new daily scan shows up after the next deploy.
+The site is one Go function. `api/index.go` exports `Handler`, and `vercel.json` rewrites every path to it. Templates, static files, and the committed scan JSON are compiled in with `go:embed`. The function does not write to disk.
+
+Create the Vercel project from this GitHub repo after the config is on `main`. Leave the framework preset on Other. The Go preset looks for a long-running server in `main.go` and will not use this function.
+
+| Setting | Value |
+| --- | --- |
+| Framework preset | Other |
+| Root directory | repository root (`.`) |
+| Build command | empty. Leave the install command empty too. Vercel builds `api/index.go` itself. The Go version comes from the `go` line in `go.mod` (`1.27.4`). |
+| Output / install | leave empty |
+| Environment variables | `PUBLIC_URL` = the production URL, no trailing slash. `TRUSTED_PROXY` = `1` (also turned on automatically when Vercel sets `VERCEL=1`). Leave `SURPLUS_API_KEY` unset so Explain stays off. |
+
+`vercel.json` sets `maxDuration` to 60 seconds. A single check uses an 8 second handshake budget plus at most a few seconds for news, inside a 20 second request limit, so it finishes inside the function. A list of many hostnames that are not already in the saved scan can still run long; that page is the one that can hit the limit.
+
+The in-memory cache and the per-IP rate limit live in the function instance. A cold start has an empty cache, and two instances do not share counters. That is expected. Nothing about a lookup is written down.
+
+The daily GitHub Action scans and commits `data/*.json` to `main`. If the Vercel project deploys that branch, the push rebuilds the function with the new JSON. The scanner itself does not run on Vercel: it is too long and it has to write the files.
+
+`go run ./cmd/pqscan` is unchanged. It reads `data/` from disk and listens on `PORT` (default 8080).
+
+### What does not work on Vercel
+
+- `cmd/scan` and any other write to the scan JSON. Use the GitHub Action.
+- A shared rate limit or cache across instances.
+- The background news warmer. News is fetched when a result page asks, then kept in that instance.
+- Explain, unless you later set `SURPLUS_API_KEY`. The key is optional and stays off the browser.
+- A bulk list of hosts the scan has never seen, if they are all slow. One check is sized to finish; twenty cold handshakes might not.
 
 ### Fly.io
+
+One container is enough: the Go process serves the pages, the API, and the images. The leaderboard is the JSON baked into the image, so a new daily scan shows up after the next deploy.
 
 ```bash
 # Install flyctl, then from this directory:
@@ -181,7 +209,7 @@ fly deploy
 
 `.github/workflows/scan.yml` runs at 11:15 UTC and on demand. It needs `contents: write` so it can commit `data/leaderboard.json`, `data/history.json`, `data/switch.json`, and `data/switch_history.json`. If Tranco cannot be downloaded, the curated files are still written and the previous counter is left alone. The workflow exits non-zero in that case so a fake percentage is not committed.
 
-Redeploy after the commit if you want the live site to pick up the new JSON.
+On Vercel, that push to `main` starts a new production deploy. The function compiles the JSON in, so the new numbers show up when the deploy finishes. A Fly or Render service still needs its own redeploy after the commit.
 
 ## Layout
 
