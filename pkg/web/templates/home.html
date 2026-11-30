@@ -2,8 +2,8 @@
 <section class="frame">
   <span class="bracket tl" aria-hidden="true"></span><span class="bracket tr" aria-hidden="true"></span>
   <span class="bracket bl" aria-hidden="true"></span><span class="bracket br" aria-hidden="true"></span>
-  <a class="logo" href="/"><span class="mark">pq</span> pqscan</a>
-  <h1>is your bank<br><span>quantum-safe?</span></h1>
+  {{template "brand" .}}
+  <h1>Is it<br><span>quantum-safe?</span></h1>
   <p class="sub">One handshake. A straight answer. Then the ones that still fail.</p>
   <form class="drop" action="/check" method="get">
     <label class="sr" for="host">Hostname</label>
@@ -12,8 +12,15 @@
     <div><button type="submit">Check</button></div>
     <p class="hint">press enter · port 443 · one edge</p>
   </form>
-  <p class="trust">Public hostnames only. Lookups stay in memory for a few minutes, then they're gone. Not a security audit.</p>
-  {{if .ShareURL}}<p class="trust"><a href="{{.ShareURL}}">Share the wall on X →</a></p>{{end}}
+  <p class="trust">Public hostnames only. Lookups stay in memory for a few minutes, then they're gone. Not a security audit. <a href="/learn">What the word means</a></p>
+  {{if .ShareURL}}<p class="trust"><a href="{{.ShareURL}}">Share the list on X →</a></p>{{end}}
+</section>
+
+<section class="section why" id="why">
+  <p class="kicker">Why it matters</p>
+  <p>Someone can record today's encrypted visit and decrypt it later, if a large enough quantum computer is built.</p>
+  <p>That is the worry for data that stays sensitive for years: banking, health, government, and private messages.</p>
+  <p>NIST's transition plan deprecates RSA and elliptic-curve key establishment after 2030 and disallows them after 2035. Current browsers already offer a hybrid, so turning it on is a setting. <a href="/learn">The plain version, with the sources</a>.</p>
 </section>
 
 <section class="section" id="switch">
@@ -33,21 +40,88 @@
   {{end}}
 </section>
 
+<section class="section" id="versus">
+  <p class="kicker">How this compares</p>
+  <h2>Same kind of handshake. Different job.</h2>
+  <p class="fine">Only what each public page said on 30 Nov 2026. <a href="/compare">The full table</a>.</p>
+  <div class="table-wrap">
+    <table class="cmp home-cmp">
+      <thead>
+        <tr>
+          <th></th>
+          <th>This site</th>
+          <th><a href="https://pqctoolbox.com/">PQC Toolbox</a></th>
+          <th><a href="https://quantumhello.xyz/">QuantumHello</a></th>
+          <th><a href="https://www.certkit.io/tools/post-quantum-tls-checker">CertKit</a></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>Handshake</th>
+          <td>Yes</td>
+          <td>Yes, plus a <a href="https://pqctoolbox.com/browser-tls/">browser check</a></td>
+          <td>Yes. <a href="https://github.com/singe/QuantumHello">Source is public</a></td>
+          <td>Yes, including pure ML-KEM-768</td>
+        </tr>
+        <tr>
+          <th>Leaderboard</th>
+          <td>Yes, from saved scans</td>
+          <td>Not described</td>
+          <td>Not described</td>
+          <td>Not a public ranking</td>
+        </tr>
+        <tr>
+          <th>Price</th>
+          <td>Free</td>
+          <td>No price shown</td>
+          <td>No price shown</td>
+          <td>Free checker, 10 an hour</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="fine"><a href="https://arkapi.dev/post-quantum-check/">ArkAPI</a> publishes a JSON score and charges 5 sats after 10 checks a day. <a href="https://www.mylesagnew.com/pqctest/">Myles Agnew</a> tests only X25519MLKEM768 and says the hostname is not stored. <a href="/compare">Where each one does more</a>.</p>
+</section>
+
 {{if .HasScan}}
-<section class="section">
+<section class="section" id="list">
   <p class="kicker">Curated list</p>
   <h2>{{.QuantumSafe}} of {{.Completed}} finished scans are quantum-safe.</h2>
-  <p class="fine">{{.FailedN}} of {{.Targets}} did not finish. Those are listed at the bottom, not graded.</p>
-  <div class="cats">
-    {{range .Categories}}
-    <div class="cat">
-      <strong>{{.Name}}</strong>
-      <div class="num">{{.Pct}}</div>
-      <p>{{.Ratio}} finished</p>
-      {{if .Known}}<div class="bar"><span class="{{.WidthClass}}"></span></div>{{end}}
-    </div>
-    {{end}}
+  <p class="fine">{{.FailedN}} of {{.Targets}} did not finish. Those rows are not graded. Sites that failed the hybrid check are listed first.</p>
+  <div class="chips" role="group" aria-label="Filter by category">
+    <button type="button" class="chip on" data-cat="all" aria-pressed="true">All {{.QuantumSafe}}/{{.Targets}}</button>
+    {{range .Categories}}<button type="button" class="chip" data-cat="{{.ID}}" aria-pressed="false">{{.Summary}}</button>{{end}}
   </div>
+  <label class="sr" for="q">Search the list</label>
+  <input id="q" class="finder" type="search" placeholder="Search sites" autocomplete="off">
+  <div class="table-wrap">
+    <table class="board" id="board">
+      <thead>
+        <tr>
+          <th>Site</th>
+          <th>Category</th>
+          <th>Quantum-safe</th>
+          <th>Key exchange</th>
+          <th>TLS</th>
+          <th>Grade</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{range .Rows}}
+        <tr data-cat="{{.CategoryID}}" data-q="{{.Host}} {{.Name}}">
+          <td data-label="Site"><a href="{{.Href}}">{{.Host}}</a>{{if ne .Name .Host}} <span class="who">{{.Name}}</span>{{end}}</td>
+          <td data-label="Category">{{.Category}}</td>
+          <td data-label="Quantum-safe" class="word {{if eq .Word "YES"}}yes{{else if eq .Word "NO"}}no{{end}}">{{.Word}}</td>
+          <td data-label="Key exchange">{{if .Group}}{{.Group}}{{else}}—{{end}}</td>
+          <td data-label="TLS">{{if .TLS}}{{.TLS}}{{else}}—{{end}}</td>
+          <td data-label="Grade">{{if .Grade}}{{.Grade}}{{else}}—{{end}}</td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
+  <p class="legend">A browser got a hybrid and old TLS did not answer. B hybrid, but TLS 1.0 or 1.1 still answered. C the server can do post-quantum, a normal client did not get it. D TLS 1.3, classical key exchange. F worse than that.</p>
+  <script src="/static/board.js" defer></script>
 </section>
 {{end}}
 
@@ -59,54 +133,6 @@
     {{range .Changes}}<li><a href="{{.Href}}">{{.Host}}</a> <span>{{.Sentence}}</span></li>{{end}}
   </ul>
   {{end}}
-</section>
-
-<section class="section" id="wall">
-  <div class="hof-header">
-    <h2>Still classical</h2>
-    <p class="fine">A Chrome-like client did not get a hybrid post-quantum key exchange.</p>
-  </div>
-  {{if not .Shame}}<p class="center fine">{{if .HasScan}}Nobody on the finished list failed.{{else}}Run the scanner. The wall stays empty until it does.{{end}}</p>{{end}}
-  {{range .Shame}}
-  <h3 class="group-label">{{.Name}}</h3>
-  <div class="grid">
-    {{range .Cards}}
-    <a class="card" href="{{.Href}}">
-      <div class="card-top"><span class="domain">{{.Host}}</span><span class="grade">{{.Grade}}</span></div>
-      <p class="who">{{.Name}}</p>
-      <p class="word num no">{{.Word}}</p>
-      <p class="meta">{{.Meta}}</p>
-    </a>
-    {{end}}
-  </div>
-  {{end}}
-
-  <div class="hof-header" style="margin-top:3rem">
-    <h2>Already hybrid</h2>
-    <p class="fine">The browser-like handshake got a hybrid. A is clean. B still allows TLS 1.0 or 1.1.</p>
-  </div>
-  {{if not .Fame}}<p class="center fine">None of the finished scans negotiated a hybrid.</p>{{end}}
-  {{range .Fame}}
-  <h3 class="group-label">{{.Name}}</h3>
-  <div class="grid">
-    {{range .Cards}}
-    <a class="card" href="{{.Href}}">
-      <div class="card-top"><span class="domain">{{.Host}}</span><span class="grade">{{.Grade}}</span></div>
-      <p class="who">{{.Name}}</p>
-      <p class="word num yes">{{.Word}}</p>
-      <p class="meta">{{.Meta}}</p>
-    </a>
-    {{end}}
-  </div>
-  {{end}}
-
-  {{if .Failed}}
-  <h3 class="group-label">Could not scan</h3>
-  <ul class="fails">
-    {{range .Failed}}<li><a href="{{.Href}}">{{.Host}}</a> <span>{{if .Name}}{{.Name}} · {{end}}{{.Error}}</span></li>{{end}}
-  </ul>
-  {{end}}
-  <p class="legend">A browser got a hybrid and old TLS did not answer. B hybrid, but TLS 1.0 or 1.1 still answered. C the server can do post-quantum, a normal client did not get it. D TLS 1.3, classical key exchange. F worse than that.</p>
 </section>
 
 <section class="section about" id="about">

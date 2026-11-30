@@ -215,7 +215,7 @@ func (s *Server) badge(w http.ResponseWriter, r *http.Request) {
 	word, fill := "unscanned", "#8a8a8a"
 	if code == http.StatusBadRequest {
 		word, fill = "blocked", "#8a8a8a"
-		host = "pqscan"
+		host = "not public"
 	} else if res.Status == probe.StatusOK && res.QuantumSafe {
 		word, fill = "YES", "#1b7f3b"
 	} else if res.Status == probe.StatusOK {

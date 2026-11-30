@@ -44,6 +44,7 @@ type homeView struct {
 	Categories  []catView
 	Shame       []groupView
 	Fame        []groupView
+	Rows        []scanRow
 	Failed      []failView
 	Changes     []changeView
 	ChangeNote  string
@@ -76,11 +77,27 @@ type switchView struct {
 }
 
 type catView struct {
+	ID         string
 	Name       string
+	Summary    string
 	Pct        string
 	Ratio      string
 	WidthClass string
 	Known      bool
+}
+
+type scanRow struct {
+	Host       string
+	Name       string
+	Category   string
+	CategoryID string
+	Word       string
+	Group      string
+	TLS        string
+	Grade      string
+	Href       string
+	Safe       bool
+	Rank       int
 }
 
 type groupView struct {
@@ -125,7 +142,7 @@ type resultView struct {
 	ShareURL   string
 	NagURL     string
 	NagOK      bool
-	ExplainOn  bool
+	BadgeURL   string
 	News       news.Bundle
 }
 
@@ -138,9 +155,9 @@ type messageView struct {
 func homeData(base string, board leaderboard.File, sw leaderboard.SwitchFile, pts []leaderboard.SwitchPoint, hist history.File, names map[string]string) homeView {
 	v := homeView{
 		Page: Page{
-			Title:   "is your bank quantum-safe?",
-			Desc:    "A real TLS handshake. Hybrid post-quantum, or it isn't. Then the banks, exchanges, and agencies that still fail.",
-			OGImage: base + "/og/home.png", OGAlt: "is your bank quantum-safe?",
+			Title:   "Is it quantum-safe?",
+			Desc:    "A real TLS handshake. Hybrid post-quantum key exchange, or it isn't. Then the banks, exchanges, and agencies that still fail.",
+			OGImage: base + "/og/home.png", OGAlt: "Is it quantum-safe?",
 			Canonical: base + "/",
 		},
 		Switch:      buildSwitch(sw, pts),
@@ -165,29 +182,49 @@ func homeData(base string, board leaderboard.File, sw leaderboard.SwitchFile, pt
 			ratio = "none finished"
 		}
 		v.Categories = append(v.Categories, catView{
-			Name: c.Name, Pct: pct, Ratio: ratio, Known: c.PctKnown, WidthClass: widthClass(c.Pct),
+			ID: c.ID, Name: c.Name, Summary: fmt.Sprintf("%s %d/%d", c.Name, c.QuantumSafe, c.Targets),
+			Pct: pct, Ratio: ratio, Known: c.PctKnown, WidthClass: widthClass(c.Pct),
 		})
 	}
-	shame := map[string][]cardView{}
-	fame := map[string][]cardView{}
-	for _, r := range board.Results {
-		if r.Status != probe.StatusOK {
-			v.Failed = append(v.Failed, failView{Host: r.Host, Name: r.Name, Error: r.Error, Href: "/check/" + r.Host})
-			continue
-		}
-		card := cardView{
-			Host: r.Host, Name: displayName(r), Grade: r.Grade,
-			Word: yesNo(r.QuantumSafe), Meta: strings.TrimSpace(r.Browser.Group + " · " + r.Browser.TLSVersion),
-			Href: "/check/" + r.Host, Safe: r.QuantumSafe,
-		}
-		if r.QuantumSafe {
-			fame[r.Category] = append(fame[r.Category], card)
-		} else {
-			shame[r.Category] = append(shame[r.Category], card)
-		}
+	order := map[string]int{}
+	for i, id := range leaderboard.Order {
+		order[id] = i
 	}
-	v.Shame = groups(shame, false)
-	v.Fame = groups(fame, true)
+	for _, r := range board.Results {
+		cat := leaderboard.Names[r.Category]
+		if cat == "" {
+			cat = r.Category
+		}
+		row := scanRow{
+			Host: r.Host, Name: displayName(r), Category: cat, CategoryID: r.Category,
+			Href: "/check/" + r.Host,
+		}
+		if r.Status != probe.StatusOK {
+			row.Word, row.Group, row.TLS, row.Grade = "—", "did not finish", "—", "—"
+			row.Rank = 2
+			v.Failed = append(v.Failed, failView{Host: r.Host, Name: r.Name, Error: r.Error, Href: row.Href})
+		} else {
+			row.Word = yesNo(r.QuantumSafe)
+			row.Group = r.Browser.Group
+			row.TLS = r.Browser.TLSVersion
+			row.Grade = r.Grade
+			row.Safe = r.QuantumSafe
+			if r.QuantumSafe {
+				row.Rank = 1
+			}
+		}
+		v.Rows = append(v.Rows, row)
+	}
+	sort.Slice(v.Rows, func(i, j int) bool {
+		a, b := v.Rows[i], v.Rows[j]
+		if a.Rank != b.Rank {
+			return a.Rank < b.Rank
+		}
+		if order[a.CategoryID] != order[b.CategoryID] {
+			return order[a.CategoryID] < order[b.CategoryID]
+		}
+		return a.Host < b.Host
+	})
 	day := ""
 	if !board.ScannedAt.IsZero() {
 		day = board.ScannedAt.UTC().Format("2006-01-02")

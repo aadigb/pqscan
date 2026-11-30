@@ -46,12 +46,9 @@ func instance() (*server.Server, error) {
 		checker.Timeout = 8 * time.Second
 		trust := os.Getenv("TRUSTED_PROXY") == "1" || os.Getenv("VERCEL") == "1"
 		srv, err = server.New(server.Config{
-			DataFS:       data.Files,
-			PublicURL:    strings.TrimRight(os.Getenv("PUBLIC_URL"), "/"),
-			TrustProxy:   trust,
-			SurplusKey:   os.Getenv("SURPLUS_API_KEY"),
-			SurplusModel: env("SURPLUS_MODEL", "claude-sonnet-4.6"),
-			SurplusBase:  env("SURPLUS_BASE_URL", "https://api.surplusintelligence.ai/v1"),
+			DataFS:     data.Files,
+			PublicURL:  strings.TrimRight(os.Getenv("PUBLIC_URL"), "/"),
+			TrustProxy: trust,
 			// A background warmer does not survive between invocations,
 			// and a cold start must not fan out a hundred feed fetches.
 			WarmNews: false,
@@ -59,11 +56,4 @@ func instance() (*server.Server, error) {
 		})
 	})
 	return srv, err
-}
-
-func env(key, fallback string) string {
-	if v := strings.TrimSpace(os.Getenv(key)); v != "" {
-		return v
-	}
-	return fallback
 }

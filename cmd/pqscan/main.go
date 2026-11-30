@@ -15,13 +15,10 @@ func main() {
 		port = ":" + port
 	}
 	s, err := server.New(server.Config{
-		DataDir:      env("DATA_DIR", "data"),
-		PublicURL:    strings.TrimRight(os.Getenv("PUBLIC_URL"), "/"),
-		TrustProxy:   os.Getenv("TRUSTED_PROXY") == "1",
-		SurplusKey:   os.Getenv("SURPLUS_API_KEY"),
-		SurplusModel: env("SURPLUS_MODEL", "claude-sonnet-4.6"),
-		SurplusBase:  env("SURPLUS_BASE_URL", "https://api.surplusintelligence.ai/v1"),
-		WarmNews:     true,
+		DataDir:    env("DATA_DIR", "data"),
+		PublicURL:  strings.TrimRight(os.Getenv("PUBLIC_URL"), "/"),
+		TrustProxy: os.Getenv("TRUSTED_PROXY") == "1",
+		WarmNews:   true,
 	})
 	if err != nil {
 		log.Fatal(err)

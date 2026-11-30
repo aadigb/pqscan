@@ -1,0 +1,59 @@
+{{define "page"}}
+<section class="frame">
+  <span class="bracket tl" aria-hidden="true"></span><span class="bracket tr" aria-hidden="true"></span>
+  <span class="bracket bl" aria-hidden="true"></span><span class="bracket br" aria-hidden="true"></span>
+  {{template "brand" .}}
+  <h1>What<br><span>quantum-safe</span> means.</h1>
+  <p class="sub">Plain words. The dates below are from the documents linked here. The survey numbers are estimates, and they are labeled that way.</p>
+</section>
+
+<section class="section prose" id="meaning">
+  <p class="kicker">What the word means</p>
+  <h2>Safe means the secret for this visit.</h2>
+  <p>When you open a site, your browser and that server agree on a secret that scrambles the visit. That agreement is the key exchange. This site calls a hostname quantum-safe when the handshake used a hybrid: today's method, plus a newer one meant to stay secret even if a large quantum computer shows up later.</p>
+  <p>The hybrid we look for is named X25519MLKEM768. In one sentence: it mixes the usual X25519 agreement with ML-KEM-768, so a break of the old half does not reveal the secret by itself.</p>
+  <p>The certificate is a different job. It answers "is this the real site?" Almost every certificate is still signed the old way. That signature does not let someone read a recorded visit. The key exchange does. A yes on this site is only about the key exchange, on one edge, on port 443.</p>
+</section>
+
+<section class="section prose" id="against">
+  <p class="kicker">Safe against what</p>
+  <h2>A future computer, not a break-in today.</h2>
+  <p>A large quantum computer running Shor's algorithm could break the RSA and elliptic-curve math used to agree on those secrets. Shor's 1994 paper is the algorithm. It factors huge numbers and computes the discrete logarithms that elliptic-curve key exchange depends on. No result on this site says that computer exists today.</p>
+  <p>Someone does not have to wait for it. They can record encrypted traffic now and keep the recording. If that computer is built later, the recording can be read. People call this harvest-now-decrypt-later. A hybrid key exchange is what closes that window for new visits. It does not rewrite traffic that was already recorded under a classical agreement.</p>
+  <p class="fine">Sources: <a href="https://arxiv.org/abs/quant-ph/9508027">Peter Shor, Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer</a>. <a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf">NIST IR 8547 (October 2026)</a> treats RSA and elliptic-curve key establishment as quantum-vulnerable and sets the transition dates below.</p>
+</section>
+
+<section class="section prose" id="why-now">
+  <p class="kicker">Why upgrade now</p>
+  <h2>The long-lived stuff is already on the wire.</h2>
+  <p>A public page that nobody would mind seeing later is a small worry. Banking, health, government, and private messages are not. Those stay sensitive for years, and a recording made today is the one a later computer would open.</p>
+  <p>The deadlines are policy, not a prediction that a recording becomes readable on that day:</p>
+  <ul>
+    <li><a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf">NIST IR 8547 (October 2026)</a> says quantum-vulnerable key establishment, including RSA and elliptic-curve Diffie-Hellman, is deprecated after 2030 and disallowed after 2035.</li>
+    <li><a href="https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF">NSA's CNSA 2.0 FAQ (October 2026, version 2.2)</a> is about national security systems. Equipment that cannot do CNSA 2.0 is phased out by 31 December 2030. CNSA 2.0 is mandated for those systems by 31 December 2031.</li>
+  </ul>
+  <p>Turning the hybrid on is a setting on the server or CDN that visitors actually reach. It is not a new certificate for every name you own. Current browsers already offer the hybrid, so a site that accepts it protects those visits without asking people to install anything.</p>
+  <ul>
+    <li><a href="https://developers.cloudflare.com/ssl/post-quantum-cryptography/">Cloudflare</a> documents hybrid key agreement, including X25519MLKEM768, for TLS 1.3 from the visitor to Cloudflare. Their <a href="https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/">client list</a> is where to check which browsers and libraries offer it. The connection from Cloudflare to your origin is separate.</li>
+    <li><a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/secure-connections-supported-viewer-protocols-ciphers.html">Amazon CloudFront</a> lists X25519MLKEM768 and SecP256r1MLKEM768 for viewer connections. Quantum-safe key exchange there is TLS 1.3 only.</li>
+    <li><a href="https://go.dev/doc/go1.24">Go 1.24</a> offers X25519MLKEM768 by default when a program does not set its own curve list.</li>
+    <li><a href="https://github.com/openssl/openssl/releases/tag/openssl-3.5.0">OpenSSL 3.5</a> enables X25519MLKEM768 by default. A config that names groups by hand can leave it out. Servers built on that OpenSSL, such as nginx, follow the library.</li>
+  </ul>
+  <p class="fine">Estimate, separate from those deadlines. The <a href="https://globalriskinstitute.org/mp-files/pdf-quantum-threat-timeline-report-2025.pdf/">Global Risk Institute Quantum Threat Timeline Report 2025</a> (written by evolutionQ, 26 experts) asked how likely it is that a quantum computer able to factor a 2048-bit number in under 24 hours gets built. A pessimistic reading of their bins is about 28% within 10 years and about 51% at the 15-year mark. An optimistic reading is about 49% within a decade. The report says a cryptographically relevant quantum computer by 2035 is now a widespread view. These are survey estimates, not a measurement of any website, and the question is RSA-2048 rather than one hostname.</p>
+</section>
+
+<section class="section prose" id="do">
+  <p class="kicker">What you can do</p>
+  <h2>Two different jobs.</h2>
+  <p>If you browse: use a current browser. It already offers the hybrid. The site still has to accept it. This check does not look at your computer.</p>
+  <p>If you run a site: enable the hybrid on the CDN or server that answers on port 443. Then <a href="/">check the hostname</a> people actually type. One edge is not the mobile app, the mail server, or the other coast.</p>
+</section>
+
+<section class="section prose" id="faq">
+  <p class="kicker">FAQ</p>
+  <h2>Is my bank hacked?</h2>
+  <p>No. A "no" means this edge did not use a hybrid key exchange. The visit is still encrypted against today's computers. It is not evidence of a break-in.</p>
+  <h2>Does this test my computer?</h2>
+  <p>No. The checker connects to the website. It does not scan your laptop, phone, or browser.</p>
+</section>
+{{end}}

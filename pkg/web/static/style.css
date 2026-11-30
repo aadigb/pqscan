@@ -59,23 +59,35 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--accent);
-  font-weight: 700;
-  font-size: 15px;
-  text-decoration: none;
-  letter-spacing: -0.2px;
-}
-.mark {
-  width: 34px;
-  height: 34px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1.5px dashed var(--accent);
-  border-radius: 8px;
-  font-size: 12px;
+  color: var(--text);
   font-weight: 800;
+  font-size: 1.05rem;
+  text-decoration: none;
+  letter-spacing: -0.3px;
 }
+.logo img { width: 36px; height: 36px; display: block; }
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  margin-top: .85rem;
+}
+.nav a { font-weight: 700; text-decoration: none; font-size: .92rem; }
+.why p { max-width: 40rem; margin: .4rem 0 0; }
+.prose h2 { margin-top: 0; }
+.prose p, .prose li { max-width: 40rem; }
+.prose ul { margin: .6rem 0 0; padding-left: 1.15rem; }
+.prose li { margin: .35rem 0; }
+.table-wrap { overflow-x: auto; margin-top: 1rem; -webkit-overflow-scrolling: touch; }
+table.cmp { border-collapse: collapse; min-width: 880px; width: 100%; font-size: .82rem; }
+table.cmp th, table.cmp td {
+  border-bottom: 1px solid var(--border);
+  padding: .6rem .45rem;
+  text-align: left;
+  vertical-align: top;
+}
+table.cmp thead th { color: var(--accent); font-size: .72rem; letter-spacing: .03em; text-transform: uppercase; }
+table.cmp tbody th { font-weight: 750; white-space: nowrap; }
 
 .frame {
   position: relative;
@@ -324,23 +336,6 @@ details p { color: var(--text); font-size: .95rem; }
 .news a:hover { color: var(--accent); }
 .news .by { display: block; margin-top: .2rem; color: var(--muted); font-size: .82rem; }
 
-.explain {
-  margin-top: 1.2rem;
-  border: 2px dashed var(--border);
-  border-radius: 8px;
-  padding: 1rem 1.1rem;
-}
-.explain button {
-  background: transparent;
-  color: var(--accent);
-  border: 2px dashed var(--accent);
-  border-radius: 8px;
-  padding: .55rem .9rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-#explain-out { margin: .8rem 0 0; white-space: pre-wrap; }
-
 .legend { color: var(--muted); font-size: .85rem; }
 .about { color: var(--text); }
 .about p { max-width: 42rem; }
@@ -355,6 +350,41 @@ details p { color: var(--text); font-size: .95rem; }
 }
 .site-footer a { text-decoration: none; }
 .site-footer .dot { margin: 0 .4rem; }
+.credit { margin-top: .8rem; }
+
+.chips { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1rem; }
+.chip {
+  background: #fff;
+  color: var(--accent);
+  border: 2px dashed var(--accent);
+  border-radius: 999px;
+  padding: .35rem .7rem;
+  font-weight: 700;
+  font-size: .82rem;
+  cursor: pointer;
+}
+.chip.on { background: var(--accent); color: #fff; }
+.finder {
+  display: block;
+  width: min(100%, 280px);
+  margin-top: .8rem;
+  border: 2px dashed var(--border);
+  border-radius: 8px;
+  padding: .55rem .7rem;
+  background: #fff;
+  color: var(--text);
+}
+table.board { border-collapse: collapse; width: 100%; min-width: 720px; font-size: .9rem; }
+table.board th, table.board td {
+  border-bottom: 1px solid var(--border);
+  padding: .55rem .4rem;
+  text-align: left;
+  vertical-align: top;
+}
+table.board thead th { font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+table.board .who { color: var(--muted); font-size: .8rem; }
+table.board .word { font-weight: 800; }
+table.home-cmp { min-width: 640px; }
 
 .checks { margin: 1rem 0 0; padding-left: 1.1rem; }
 .checks li { margin: .25rem 0; }
@@ -369,6 +399,28 @@ details p { color: var(--text); font-size: .95rem; }
   .wrap { margin-top: 28px; padding: 0 14px; max-width: 100%; }
   .grid, .cats { column-count: 1; grid-template-columns: 1fr; }
   .facts div { grid-template-columns: 1fr; gap: .15rem; }
+  table.board { min-width: 0; }
+  table.board thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+  table.board tr {
+    display: block;
+    margin: 0 0 .8rem;
+    padding: .7rem .8rem;
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+  }
+  table.board td {
+    display: flex;
+    justify-content: space-between;
+    gap: .8rem;
+    border: 0;
+    padding: .2rem 0;
+  }
+  table.board td::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 700;
+  }
   .drop { padding: 1.6rem 0.9rem 1.3rem; }
   .drop input[type="text"] { width: 100%; max-width: 100%; font-size: 1.2rem; }
   .frame { padding: 18px 14px 32px; max-width: 100%; }
