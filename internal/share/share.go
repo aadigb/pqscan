@@ -35,7 +35,7 @@ func Blurb(host, permalink string, safe bool) string {
 	if safe {
 		return host + " is quantum-safe. Check yours: " + permalink
 	}
-	return host + " is NOT quantum-safe. Someone could record it now and read it later. Check yours: " + permalink
+	return host + " is NOT quantum-safe. Recorded traffic could be decrypted later if a large enough quantum computer is built. Check yours: " + permalink
 }
 
 // Intent is an X web intent for text.

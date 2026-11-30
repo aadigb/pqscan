@@ -52,24 +52,24 @@ func plain(r probe.Result) string {
 	var b strings.Builder
 	switch r.Grade {
 	case "A", "B":
-		fmt.Fprintf(&b, "A Chrome-like client negotiated %s on TLS 1.3. Traffic recorded today stays secret even if a cryptographically relevant quantum computer shows up later.", group)
+		fmt.Fprintf(&b, "A Chrome-like client negotiated %s on TLS 1.3. That key exchange is a hybrid post-quantum group.", group)
 		if r.Grade == "B" {
-			fmt.Fprintf(&b, " This edge still accepted %s. Modern browsers will not use that. An old client would, and that handshake is not quantum-safe.", legacyList(r))
+			fmt.Fprintf(&b, " This edge still accepted %s. A current browser will not use that. An old client would, and that older handshake is not post-quantum.", legacyList(r))
 		} else if r.Legacy10 == probe.LegacyUnknown || r.Legacy11 == probe.LegacyUnknown {
 			b.WriteString(" One of the old-TLS probes did not finish, so this is not a promise that TLS 1.0 and 1.1 are off.")
 		}
 	case "C":
-		fmt.Fprintf(&b, "This server accepted a post-quantum-only handshake (%s), but a Chrome-like client was given %s on %s. A normal visitor does not get post-quantum encryption. Someone recording that traffic today could read it once quantum computers arrive (\"harvest now, decrypt later\").", or(r.PQOnly.Group, "a hybrid group"), group, version)
+		fmt.Fprintf(&b, "This server accepted a post-quantum-only handshake (%s), but a Chrome-like client was given %s on %s. A normal visitor did not get a hybrid on this edge. Traffic from that visit could be decrypted later if a large enough quantum computer is ever built.", or(r.PQOnly.Group, "a hybrid group"), group, version)
 	case "D":
 		if r.BrowserFallback {
 			fmt.Fprintf(&b, "The hybrid offer was dropped, so this was retried without it, the way a browser does. ")
 		}
-		fmt.Fprintf(&b, "The handshake was %s with %s, which is classical. Someone recording your traffic today could read it once quantum computers arrive (\"harvest now, decrypt later\").", version, group)
+		fmt.Fprintf(&b, "The handshake was %s with %s, which is classical. Traffic recorded from this visit could be decrypted later if a large enough quantum computer is ever built.", version, group)
 	default:
 		if r.BrowserFallback {
 			fmt.Fprintf(&b, "The hybrid offer was dropped, so this was retried without it, the way a browser does. ")
 		}
-		fmt.Fprintf(&b, "The best handshake we completed was %s with %s. That is not post-quantum. Someone recording your traffic today could read it once quantum computers arrive (\"harvest now, decrypt later\").", version, group)
+		fmt.Fprintf(&b, "The best handshake we completed was %s with %s. That is not a hybrid post-quantum group. Traffic recorded from this visit could be decrypted later if a large enough quantum computer is ever built.", version, group)
 	}
 	if note := certNote(r.CertSignature); note != "" {
 		b.WriteByte(' ')
@@ -85,7 +85,7 @@ func certNote(sig string) string {
 	if pqSig(sig) {
 		return "The certificate signature is " + sig + ", which is post-quantum. That is rare."
 	}
-	return "The certificate signature is " + sig + ", which is classical. Almost every site is in the same spot. A classical certificate does not by itself let someone decrypt recorded traffic. The harvest-now risk is the key exchange."
+	return "The certificate signature is " + sig + ", which is classical. Almost every site is in the same spot. A classical certificate does not by itself decrypt recorded traffic. The part a future quantum computer would attack is the key exchange."
 }
 
 func pqSig(sig string) bool {
@@ -103,7 +103,7 @@ func scope(r probe.Result) string {
 	if r.IP != "" {
 		where = "One IP (" + r.IP + "), one edge, port 443, key exchange only."
 	}
-	return where + " Not a security audit. Another city, an app, or mail can differ. The browser-like offer is X25519MLKEM768, X25519, P-256, and P-384 with ALPN h2. If that offer is dropped, it is retried once without the hybrid. It is not a byte-for-byte Chrome ClientHello."
+	return where + " Checked from one network location. Another edge, city, or app can differ. Not a security audit. The browser-like offer is X25519MLKEM768, X25519, P-256, and P-384 with ALPN h2. If that offer is dropped, it is retried once without the hybrid. It is not a byte-for-byte Chrome ClientHello."
 }
 
 func legacyList(r probe.Result) string {

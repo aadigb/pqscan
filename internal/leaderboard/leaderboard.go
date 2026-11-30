@@ -59,6 +59,7 @@ type File struct {
 // SwitchRow is one top-site handshake.
 type SwitchRow struct {
 	Host        string `json:"host"`
+	CheckedHost string `json:"checked_host,omitempty"`
 	Status      string `json:"status"`
 	QuantumSafe bool   `json:"quantum_safe"`
 	TLSVersion  string `json:"tls_version,omitempty"`
@@ -69,20 +70,22 @@ type SwitchRow struct {
 
 // SwitchFile is the latest top-site counter.
 type SwitchFile struct {
-	Source      string      `json:"source"`
-	ListID      string      `json:"list_id"`
-	ListDate    string      `json:"list_date,omitempty"`
-	ListURL     string      `json:"list_url"`
-	Depth       int         `json:"depth"`
-	ScannedAt   time.Time   `json:"scanned_at"`
-	Attempted   int         `json:"attempted"`
-	Completed   int         `json:"completed"`
-	Failed      int         `json:"failed"`
-	QuantumSafe int         `json:"quantum_safe"`
-	Pct         float64     `json:"pct"`
-	PctKnown    bool        `json:"pct_known"`
-	Note        string      `json:"note"`
-	Results     []SwitchRow `json:"results"`
+	Source       string      `json:"source"`
+	ListID       string      `json:"list_id"`
+	ListDate     string      `json:"list_date,omitempty"`
+	ListURL      string      `json:"list_url"`
+	Depth        int         `json:"depth"`
+	ScannedAt    time.Time   `json:"scanned_at"`
+	Attempted    int         `json:"attempted"`
+	Completed    int         `json:"completed"`
+	Failed       int         `json:"failed"`
+	RetriedWWW   int         `json:"retried_www,omitempty"`
+	RecoveredWWW int         `json:"recovered_www,omitempty"`
+	QuantumSafe  int         `json:"quantum_safe"`
+	Pct          float64     `json:"pct"`
+	PctKnown     bool        `json:"pct_known"`
+	Note         string      `json:"note"`
+	Results      []SwitchRow `json:"results"`
 }
 
 // SwitchPoint is one day of the counter, for the sparkline.

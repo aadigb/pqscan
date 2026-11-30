@@ -2,7 +2,7 @@
 
 Is your bank quantum-safe?
 
-pqscan connects to a public hostname on port 443 and reports what the TLS handshake actually negotiated. A **yes** means a Chrome-like client got a hybrid post-quantum key exchange on that one edge. A **no** means someone recording the traffic today could read it once a cryptographically relevant quantum computer exists ("harvest now, decrypt later").
+pqscan connects to a public hostname on port 443 and reports what the TLS handshake actually negotiated. A **yes** means a Chrome-like client negotiated a hybrid post-quantum key exchange on that one edge. A **no** means the handshake was classical, so traffic recorded from that visit could be decrypted later if a large enough quantum computer is ever built.
 
 There is no model in the verdict. The optional Explain button is off unless you set an API key, and it is not allowed to change the grade.
 
@@ -75,7 +75,9 @@ Each permalink is `/check/<host>`. The Open Graph image is `/og/<host>.png` ("ch
 
 A second pass handshakes the **Tranco top 500** (pay-level domains). [Tranco](https://tranco-list.eu/) combines Chrome CrUX, Farsight, Majestic, Cloudflare Radar, and Cisco Umbrella. The scan records the list id and date.
 
-Five hundred, not one thousand: the curated list already does four handshakes per host, and a daily job that also waits on a long tail of slow sites should finish in one runner. The page says "top 500". The percentage is among hosts that **finished** a handshake. Failures are counted beside it and are not called classical.
+Five hundred, not one thousand: the curated list already does four handshakes per host, and a daily job that also waits on a long tail of slow sites should finish in one runner. The page says "top 500". If the bare domain does not finish, the scan tries `www.` once before counting it as unfinished. The percentage is among hosts that **finished** a handshake. Failures are counted beside it and are not called classical. The homepage is "Still classical" and "Already hybrid".
+
+The scan committed in this repo (Tranco list `648JX`, 2026-11-29) finished **355 of 500**. **222 of those 355** negotiated a hybrid (62.5%). **25** of the 355 finished only after a `www.` retry (14 hybrid, 11 classical). **145** still did not finish and are not counted as classical. 114 of those 145 still had no host record on the bare name or on `www`.
 
 `data/switch.json` is the latest counter. `data/switch_history.json` is one point per day for the sparkline. A single point is drawn as a dot.
 

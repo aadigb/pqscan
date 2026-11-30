@@ -35,10 +35,10 @@ type Resolver interface {
 // It does not resolve anything.
 func Normalize(raw string) (string, error) {
 	s := strings.TrimSpace(raw)
-	if s == "" || len(s) > 512 {
+	if s == "" || len(s) > 253 || len(raw) > 300 {
 		return "", ErrBadName
 	}
-	if strings.ContainsAny(s, " \t\r\n") {
+	if strings.ContainsAny(s, " \t\r\n") || strings.ContainsRune(s, 0) {
 		return "", ErrBadName
 	}
 	lower := strings.ToLower(s)

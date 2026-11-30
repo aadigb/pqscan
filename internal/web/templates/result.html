@@ -15,13 +15,19 @@
   {{if .SourceNote}}<p class="trust">{{.SourceNote}}</p>{{end}}
 </section>
 
+<section class="section tested" id="how">
+  <p class="kicker">How we tested</p>
+  <p>One TLS handshake to one edge server, from one network location, on port 443. The lines above are what that handshake negotiated, and when. Another edge, city, or app can differ. This is not a security audit.</p>
+  <p><a href="https://github.com/aadigb/pqscan/issues/new">Something off? Open a correction</a></p>
+</section>
+
 {{if eq .Result.Status "ok"}}
 <section class="section">
   <div class="compare" id="compare">
     <p class="kicker">{{.Compare.Kicker}}</p>
     <p class="num">{{.Compare.Big}}</p>
     <h2>{{.Compare.Line}}</h2>
-    {{if .Compare.ShowBar}}<div class="bar" role="img" aria-label="{{.Compare.Big}}"><span {{.WidthAttr}}></span></div>{{end}}
+    {{if .Compare.ShowBar}}<div class="bar" role="img" aria-label="{{.Compare.Big}}"><span class="{{.WidthClass}}"></span></div>{{end}}
     <p class="fine">{{.Compare.Detail}}</p>
   </div>
   <div class="doom">

@@ -70,15 +70,15 @@ type switchView struct {
 	Note        string
 	Spark       template.HTML
 	HistoryNote string
-	WidthAttr   template.HTMLAttr
+	WidthClass  string
 }
 
 type catView struct {
-	Name      string
-	Pct       string
-	Ratio     string
-	WidthAttr template.HTMLAttr
-	Known     bool
+	Name       string
+	Pct        string
+	Ratio      string
+	WidthClass string
+	Known      bool
 }
 
 type groupView struct {
@@ -117,7 +117,7 @@ type resultView struct {
 	Source     string
 	SourceNote string
 	Compare    compare.Card
-	WidthAttr  template.HTMLAttr
+	WidthClass string
 	Clock      doomsday.Clock
 	Story      history.Story
 	ShareURL   string
@@ -158,7 +158,7 @@ func homeData(base string, board leaderboard.File, sw leaderboard.SwitchFile, pt
 			ratio = "none finished"
 		}
 		v.Categories = append(v.Categories, catView{
-			Name: c.Name, Pct: pct, Ratio: ratio, Known: c.PctKnown, WidthAttr: widthAttr(c.Pct),
+			Name: c.Name, Pct: pct, Ratio: ratio, Known: c.PctKnown, WidthClass: widthClass(c.Pct),
 		})
 	}
 	shame := map[string][]cardView{}
@@ -227,7 +227,7 @@ func buildSwitch(sw leaderboard.SwitchFile, pts []leaderboard.SwitchPoint) switc
 	big := "—"
 	label := "no handshake finished, so there is no percentage"
 	if sw.PctKnown {
-		big = strconv.FormatFloat(sw.Pct, 'f', 0, 64)
+		big = strconv.FormatFloat(sw.Pct, 'f', 1, 64)
 		label = "of the hosts that completed a handshake"
 	}
 	note := "One scan so far."
@@ -239,7 +239,7 @@ func buildSwitch(sw leaderboard.SwitchFile, pts []leaderboard.SwitchPoint) switc
 		Completed: sw.Completed, Failed: sw.Failed, Attempted: sw.Attempted, QuantumSafe: sw.QuantumSafe,
 		When: stamp(sw.ScannedAt), ListID: sw.ListID, ListDate: sw.ListDate, ListURL: sw.ListURL,
 		Depth: sw.Depth, Note: sw.Note, Spark: template.HTML(sparkSVG(pts)), HistoryNote: note,
-		WidthAttr: widthAttr(sw.Pct),
+		WidthClass: widthClass(sw.Pct),
 	}
 }
 
@@ -307,14 +307,15 @@ func humanDay(day string) string {
 	return t.Format("2 Jan 2006")
 }
 
-func widthAttr(pct float64) template.HTMLAttr {
-	if pct < 0 {
-		pct = 0
+func widthClass(pct float64) string {
+	n := int(pct + 0.5)
+	if n < 0 {
+		n = 0
 	}
-	if pct > 100 {
-		pct = 100
+	if n > 100 {
+		n = 100
 	}
-	return template.HTMLAttr(fmt.Sprintf(`style="width:%.1f%%"`, pct))
+	return fmt.Sprintf("w%d", n)
 }
 
 func sparkSVG(pts []leaderboard.SwitchPoint) string {

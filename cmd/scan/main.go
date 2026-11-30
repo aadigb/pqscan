@@ -9,6 +9,7 @@ import (
 	"log"
 	"os"
 	"runtime"
+	"strings"
 	"sync"
 	"time"
 
@@ -27,6 +28,7 @@ func main() {
 	switchPath := flag.String("switch", "data/switch.json", "top-site counter")
 	switchHistPath := flag.String("switch-history", "data/switch_history.json", "counter history")
 	skipSwitch := flag.Bool("skip-switch", false, "do not scan the Tranco list")
+	onlySwitch := flag.Bool("only-switch", false, "only scan the Tranco list")
 	trancoN := flag.Int("tranco-n", 500, "how many Tranco domains to scan")
 	trancoList := flag.String("tranco-list", "", "Tranco list id (default: latest)")
 	curatedN := flag.Int("concurrency", 12, "parallel curated scans")
@@ -45,6 +47,13 @@ func main() {
 	full.Timeout = 12 * time.Second
 	quick := probe.NewChecker()
 	quick.Timeout = 8 * time.Second
+
+	if *onlySwitch {
+		if err := scanTranco(ctx, quick, *trancoList, *trancoN, *switchN, *switchPath, *switchHistPath, time.Now().UTC()); err != nil {
+			log.Fatal(err)
+		}
+		return
+	}
 
 	log.Printf("scanning %d curated hosts", len(targets))
 	results := make([]probe.Result, len(targets))
@@ -143,9 +152,23 @@ func scanTranco(ctx context.Context, c *probe.Checker, listID string, n, workers
 			defer wg.Done()
 			defer func() { <-sem }()
 			res := c.Quick(ctx, host)
+			checked := host
+			viaWWW := false
+			if res.Status != probe.StatusOK && !strings.HasPrefix(host, "www.") {
+				altHost := "www." + host
+				alt := c.Quick(ctx, altHost)
+				if alt.Status == probe.StatusOK {
+					res = alt
+					checked = altHost
+					viaWWW = true
+				}
+			}
 			row := leaderboard.SwitchRow{
 				Host: host, Status: res.Status, QuantumSafe: res.Status == probe.StatusOK && res.QuantumSafe,
 				TLSVersion: res.Browser.TLSVersion, Group: res.Browser.Group, Error: res.Error, IP: res.IP,
+			}
+			if viaWWW {
+				row.CheckedHost = checked
 			}
 			if res.Status == probe.StatusBlocked {
 				row.Status = probe.StatusError
@@ -172,6 +195,12 @@ func scanTranco(ctx context.Context, c *probe.Checker, listID string, n, workers
 		sw.ListURL = "https://tranco-list.eu/list/" + list.ID
 	}
 	for _, row := range rows {
+		if row.CheckedHost != "" {
+			sw.RetriedWWW++
+			sw.RecoveredWWW++
+		} else if row.Status != probe.StatusOK && !strings.HasPrefix(row.Host, "www.") {
+			sw.RetriedWWW++
+		}
 		if row.Status != probe.StatusOK {
 			sw.Failed++
 			continue
@@ -184,8 +213,8 @@ func scanTranco(ctx context.Context, c *probe.Checker, listID string, n, workers
 	pct, known := leaderboard.PctOfCompleted(sw.QuantumSafe, sw.Completed)
 	sw.Pct, sw.PctKnown = pct, known
 	sw.Note = fmt.Sprintf(
-		"Share of Tranco top %d pay-level domains whose browser-like TLS handshake negotiated X25519MLKEM768, SecP256r1MLKEM768, or SecP384r1MLKEM1024. Counted only among hosts that finished (%d of %d). The other %d are unscanned, not classical. List %s, dated %s. https://tranco-list.eu/list/%s",
-		sw.Depth, sw.Completed, sw.Attempted, sw.Failed, sw.ListID, orDash(sw.ListDate), sw.ListID,
+		"Share of Tranco top %d pay-level domains whose browser-like TLS handshake negotiated X25519MLKEM768, SecP256r1MLKEM768, or SecP384r1MLKEM1024. If the bare name did not finish, the scan tried www.<domain> once. Counted only among hosts that finished (%d of %d). %d of those finished on www instead of the bare name. The other %d are still unscanned, not classical. List %s, dated %s. https://tranco-list.eu/list/%s",
+		sw.Depth, sw.Completed, sw.Attempted, sw.RecoveredWWW, sw.Failed, sw.ListID, orDash(sw.ListDate), sw.ListID,
 	)
 	if err := leaderboard.WriteJSON(switchPath, sw); err != nil {
 		return err

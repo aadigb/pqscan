@@ -7,7 +7,7 @@
   <p class="sub">One handshake. A straight answer. Then the ones that still fail.</p>
   <form class="drop" action="/check" method="get">
     <label class="sr" for="host">Hostname</label>
-    <input id="host" name="host" type="text" placeholder="chase.com" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" required>
+    <input id="host" name="host" type="text" inputmode="url" maxlength="253" placeholder="chase.com" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" required>
     <input type="hidden" name="fresh" value="1">
     <div><button type="submit">Check</button></div>
     <p class="hint">press enter · port 443 · one edge</p>
@@ -21,7 +21,7 @@
   <div class="switch">
     <p class="giant num">{{.Switch.Big}}{{if ne .Switch.Big "—"}}<span class="unit">%</span>{{end}}</p>
     <p class="sub">{{.Switch.PctLabel}}. Tranco top {{.Switch.Depth}}, browser-like handshake, hybrid post-quantum or not.</p>
-    {{if .Switch.WidthAttr}}<div class="bar" role="img" aria-label="{{.Switch.Big}} percent"><span {{.Switch.WidthAttr}}></span></div>{{end}}
+    <div class="bar" role="img" aria-label="{{.Switch.Big}} percent"><span class="{{.Switch.WidthClass}}"></span></div>
     {{.Switch.Spark}}
     <p class="meta-row">{{.Switch.HistoryNote}} Scanned {{.Switch.When}}. {{.Switch.QuantumSafe}} of {{.Switch.Completed}} reachable negotiated a hybrid. {{.Switch.Failed}} of {{.Switch.Attempted}} did not finish and are not counted as classical.</p>
     <p class="meta-row">List <a href="{{.Switch.ListURL}}">{{.Switch.ListID}}</a>{{if .Switch.ListDate}} · {{.Switch.ListDate}}{{end}}. <a href="https://tranco-list.eu/">Tranco</a> combines CrUX, Farsight, Majestic, Cloudflare Radar, and Cisco Umbrella.</p>
@@ -43,7 +43,7 @@
       <strong>{{.Name}}</strong>
       <div class="num">{{.Pct}}</div>
       <p>{{.Ratio}} finished</p>
-      {{if .Known}}<div class="bar"><span {{.WidthAttr}}></span></div>{{end}}
+      {{if .Known}}<div class="bar"><span class="{{.WidthClass}}"></span></div>{{end}}
     </div>
     {{end}}
   </div>
@@ -62,7 +62,7 @@
 
 <section class="section" id="wall">
   <div class="hof-header">
-    <h2>Wall of Shame</h2>
+    <h2>Still classical</h2>
     <p class="fine">A Chrome-like client did not get a hybrid post-quantum key exchange.</p>
   </div>
   {{if not .Shame}}<p class="center fine">{{if .HasScan}}Nobody on the finished list failed.{{else}}Run the scanner. The wall stays empty until it does.{{end}}</p>{{end}}
@@ -81,7 +81,7 @@
   {{end}}
 
   <div class="hof-header" style="margin-top:3rem">
-    <h2>Wall of Fame</h2>
+    <h2>Already hybrid</h2>
     <p class="fine">The browser-like handshake got a hybrid. A is clean. B still allows TLS 1.0 or 1.1.</p>
   </div>
   {{if not .Fame}}<p class="center fine">None of the finished scans negotiated a hybrid.</p>{{end}}

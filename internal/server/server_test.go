@@ -4,9 +4,11 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"net"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
@@ -51,6 +53,9 @@ func TestHomeBlocksPrivateAndLeavesExplainOff(t *testing.T) {
 	if rec.Code != 200 || !strings.Contains(rec.Body.String(), "quantum-safe") || !strings.Contains(rec.Body.String(), "chase.com") {
 		t.Fatalf("home %d", rec.Code)
 	}
+	if !strings.Contains(rec.Body.String(), `class="w0"`) || !strings.Contains(rec.Body.String(), "Still classical") {
+		t.Fatal("bar class or renamed wall missing")
+	}
 
 	rec = httptest.NewRecorder()
 	s.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/api/check?host=127.0.0.1", nil))
@@ -82,11 +87,90 @@ func TestHomeBlocksPrivateAndLeavesExplainOff(t *testing.T) {
 	if !strings.Contains(body, "Nag your bank") {
 		t.Fatal("missing nag")
 	}
+	if strings.Contains(body, "data-explain") {
+		t.Fatal("explain button rendered without a key")
+	}
+	if !strings.Contains(body, "How we tested") || !strings.Contains(body, "github.com/aadigb/pqscan/issues/new") {
+		t.Fatal("missing testing note or correction link")
+	}
+	if strings.Contains(body, "could read it") {
+		t.Fatal("overclaim still on the page")
+	}
+	if !strings.Contains(body, "decrypted later if a large enough quantum computer is ever built") {
+		t.Fatal("softened sentence missing")
+	}
 	if !strings.Contains(body, "First scanned") {
 		t.Fatal("missing history line")
 	}
 	if dialed {
 		t.Fatal("leaderboard permalink dialed")
 	}
+
+	rec = httptest.NewRecorder()
+	s.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/badge/chase.com.svg", nil))
+	if rec.Code != 200 || !strings.Contains(rec.Header().Get("Content-Type"), "image/svg+xml") {
+		t.Fatalf("badge %d %s", rec.Code, rec.Header().Get("Content-Type"))
+	}
+	if !strings.Contains(rec.Body.String(), ">NO<") || !strings.Contains(rec.Body.String(), "chase.com") {
+		t.Fatal(rec.Body.String())
+	}
+	if dialed {
+		t.Fatal("badge dialed a leaderboard host")
+	}
+
+	rec = httptest.NewRecorder()
+	var bulk strings.Builder
+	for i := 0; i < 21; i++ {
+		fmt.Fprintf(&bulk, "h%d.example\n", i)
+	}
+	req = httptest.NewRequest(http.MethodPost, "/list", strings.NewReader("hosts="+url.QueryEscape(bulk.String())))
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	s.ServeHTTP(rec, req)
+	if !strings.Contains(rec.Body.String(), "20 hostnames") {
+		t.Fatal("bulk cap missing")
+	}
+	if dialed {
+		t.Fatal("oversized list dialed")
+	}
 	_ = time.Second
+}
+
+func TestRateLimitPerIP(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, "targets.json"), []byte("[]"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	dials := 0
+	s, err := New(Config{DataDir: dir, Checker: &probe.Checker{
+		Resolver: ipStub{net.ParseIP("8.8.8.8")},
+		Dial: func(context.Context, string, string) (net.Conn, error) {
+			dials++
+			return nil, errors.New("stop")
+		},
+		Timeout: time.Second,
+	}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i := 0; i < 8; i++ {
+		rec := httptest.NewRecorder()
+		s.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/api/check?host=example.com&fresh=1", nil))
+		if rec.Code == http.StatusTooManyRequests {
+			t.Fatalf("limited too early at %d", i)
+		}
+	}
+	rec := httptest.NewRecorder()
+	s.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/api/check?host=example.com&fresh=1", nil))
+	if rec.Code != http.StatusTooManyRequests {
+		t.Fatalf("9th code %d", rec.Code)
+	}
+	if dials == 0 {
+		t.Fatal("never dialed")
+	}
+}
+
+type ipStub struct{ ip net.IP }
+
+func (s ipStub) LookupIPAddr(context.Context, string) ([]net.IPAddr, error) {
+	return []net.IPAddr{{IP: s.ip}}, nil
 }

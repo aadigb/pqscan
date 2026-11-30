@@ -143,6 +143,45 @@ func (s stubRes) LookupIPAddr(context.Context, string) ([]net.IPAddr, error) {
 	return out, nil
 }
 
+func TestBlocksULAAndLinkLocalBeforeDial(t *testing.T) {
+	for _, ip := range []string{"fc00::1", "fd12:3456::1", "fe80::1", "169.254.169.254", "::ffff:127.0.0.1"} {
+		dialed := false
+		c := &Checker{
+			Resolver: stubRes{ips: []net.IP{net.ParseIP(ip)}},
+			Dial: func(context.Context, string, string) (net.Conn, error) {
+				dialed = true
+				return nil, errors.New("should not dial")
+			},
+		}
+		res := c.Check(context.Background(), "evil.example")
+		if res.Status != StatusBlocked {
+			t.Fatalf("%s: %s %s", ip, res.Status, res.Error)
+		}
+		if dialed {
+			t.Fatalf("dialed %s", ip)
+		}
+	}
+}
+
+func TestHandshakeRespectsTimeout(t *testing.T) {
+	c := &Checker{
+		Resolver: stubRes{ips: []net.IP{net.ParseIP("8.8.8.8")}},
+		Dial: func(ctx context.Context, _, _ string) (net.Conn, error) {
+			<-ctx.Done()
+			return nil, ctx.Err()
+		},
+		Timeout: 200 * time.Millisecond,
+	}
+	start := time.Now()
+	res := c.Check(context.Background(), "example.com")
+	if time.Since(start) > 3*time.Second {
+		t.Fatal("timeout did not fire")
+	}
+	if res.Status != StatusError {
+		t.Fatalf("%s %s", res.Status, res.Error)
+	}
+}
+
 func TestBlocksPrivateBeforeDial(t *testing.T) {
 	var dialed bool
 	c := &Checker{

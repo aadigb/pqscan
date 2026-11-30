@@ -85,7 +85,7 @@ func For(quantumSafe bool, group, sig string) Clock {
 		}
 	}
 	return Clock{
-		Headline: "Traffic recorded today could be readable around 2035–2040.",
+		Headline: "Traffic recorded today could be decrypted later, around 2035–2040, if a large enough quantum computer is built.",
 		Detail:   "Estimate, not a fact. The range is from a 2025 expert survey about breaking RSA-2048, not from a test of this server. This connection used " + group + ".",
 		Note:     "Estimate, not a fact.",
 		How: "The Global Risk Institute's Quantum Threat Timeline Report 2025 (written by evolutionQ, 26 experts) asked how likely it is that a quantum computer able to factor RSA-2048 in under 24 hours gets built. A pessimistic reading of their likelihood bins averages about 28% within 10 years and about 51% at the 15-year mark. An optimistic reading averages about 49% within a decade. The report also says a cryptographically relevant quantum computer by 2035 is now a widespread view. The page shows 2035–2040 because 2035 is the year the report names and 2040 is 15 years after the report year, 2025. The report itself does not print the year 2040. " +

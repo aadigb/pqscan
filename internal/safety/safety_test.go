@@ -3,8 +3,26 @@ package safety
 import (
 	"context"
 	"net"
+	"strings"
 	"testing"
 )
+
+func TestNormalizeRejectsLongAndNull(t *testing.T) {
+	long := strings.Repeat("a", 250) + ".com"
+	if len(long) < 254 {
+		t.Fatal(len(long))
+	}
+	if _, err := Normalize(long); err == nil {
+		t.Fatal("long name accepted")
+	}
+	if _, err := Normalize("chase.com\x00.example"); err == nil {
+		t.Fatal("null accepted")
+	}
+	huge := strings.Repeat("a", 400)
+	if _, err := Normalize(huge); err == nil {
+		t.Fatal("huge paste accepted")
+	}
+}
 
 func TestNormalizeRejectsInternalAndIPs(t *testing.T) {
 	bad := []string{

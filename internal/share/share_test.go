@@ -22,7 +22,7 @@ func TestNagRequiresVerifiedHandleAndAFailure(t *testing.T) {
 }
 
 func TestBlurb(t *testing.T) {
-	if got := Blurb("chase.com", "https://x", false); got != "chase.com is NOT quantum-safe. Someone could record it now and read it later. Check yours: https://x" {
+	if got := Blurb("chase.com", "https://x", false); got != "chase.com is NOT quantum-safe. Recorded traffic could be decrypted later if a large enough quantum computer is built. Check yours: https://x" {
 		t.Fatal(got)
 	}
 	if got := Blurb("cloudflare.com", "https://x", true); got != "cloudflare.com is quantum-safe. Check yours: https://x" {

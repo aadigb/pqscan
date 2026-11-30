@@ -1,0 +1,25 @@
+{{define "page"}}
+<a class="logo" href="/"><span class="mark">pq</span> pqscan</a>
+<section class="section" style="margin-top:28px">
+  <p class="kicker">Check a list</p>
+  <h1 style="font-size:clamp(2.2rem,5vw,3.4rem)">Up to 20.</h1>
+  <p class="sub">One hostname per line. Same handshake as the box on the home page. Public names only.</p>
+  <form class="drop" action="/list" method="post">
+    <label class="sr" for="hosts">Hostnames</label>
+    <textarea id="hosts" name="hosts" rows="8" maxlength="4000" placeholder="chase.com&#10;irs.gov" required>{{.Raw}}</textarea>
+    <div><button type="submit">Check the list</button></div>
+  </form>
+  {{if .Err}}<p class="sub">{{.Err}}</p>{{end}}
+  {{if .Rows}}
+  <div class="grid" style="margin-top:1.6rem">
+    {{range .Rows}}
+    <a class="card" href="{{.Href}}">
+      <div class="card-top"><span class="domain">{{.Host}}</span>{{if .Grade}}<span class="grade">{{.Grade}}</span>{{end}}</div>
+      <p class="word num {{if .Safe}}yes{{else}}no{{end}}">{{.Word}}</p>
+      <p class="meta">{{.Meta}}</p>
+    </a>
+    {{end}}
+  </div>
+  {{end}}
+</section>
+{{end}}

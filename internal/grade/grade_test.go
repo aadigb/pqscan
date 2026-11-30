@@ -27,7 +27,10 @@ func TestClassicalTLS13IsD(t *testing.T) {
 	if r.Grade != "D" || r.QuantumSafe || !strings.Contains(r.Verdict, "NO") {
 		t.Fatalf("%s %v %s", r.Grade, r.QuantumSafe, r.Verdict)
 	}
-	if !strings.Contains(r.Plain, "harvest now, decrypt later") {
+	if !strings.Contains(r.Plain, "decrypted later if a large enough quantum computer is ever built") {
+		t.Fatal(r.Plain)
+	}
+	if strings.Contains(r.Plain, "could read it") {
 		t.Fatal(r.Plain)
 	}
 	if !strings.Contains(r.Plain, "classical") {
@@ -46,8 +49,8 @@ func TestBrowserPQIsA(t *testing.T) {
 	if r.Grade != "A" || !r.QuantumSafe || !strings.Contains(r.Verdict, "YES") {
 		t.Fatalf("%s %v %s", r.Grade, r.QuantumSafe, r.Verdict)
 	}
-	if strings.Contains(r.Plain, "harvest now, decrypt later") {
-		t.Fatal("yes result should not use the harvest sentence as the verdict")
+	if strings.Contains(r.Plain, "decrypted later") {
+		t.Fatal("yes result should not use the later-decryption sentence")
 	}
 }
 

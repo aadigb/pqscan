@@ -59,6 +59,7 @@ type Server struct {
 	checkAll   *limit.Limiter
 	explains   *limit.Limiter
 	explainAll *limit.Limiter
+	bulk       *limit.Limiter
 	mux        *http.ServeMux
 	pages      map[string]*template.Template
 
@@ -88,11 +89,12 @@ func New(cfg Config) (*Server, error) {
 		checkAll:   limit.New(60, time.Minute),
 		explains:   limit.New(6, 10*time.Minute),
 		explainAll: limit.New(30, time.Minute),
+		bulk:       limit.New(2, time.Minute),
 		mux:        http.NewServeMux(),
 		pages:      map[string]*template.Template{},
 		targets:    map[string]leaderboard.Target{},
 	}
-	for _, name := range []string{"home.html", "result.html", "changes.html", "message.html"} {
+	for _, name := range []string{"home.html", "result.html", "changes.html", "message.html", "list.html"} {
 		t, err := template.New("layout.html").Funcs(templateFuncs).ParseFS(web.Files, "templates/layout.html", "templates/"+name)
 		if err != nil {
 			return nil, err
@@ -106,6 +108,9 @@ func New(cfg Config) (*Server, error) {
 	s.mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServer(http.FS(static))))
 	s.mux.HandleFunc("GET /{$}", s.home)
 	s.mux.HandleFunc("GET /changes", s.changes)
+	s.mux.HandleFunc("GET /list", s.listPage)
+	s.mux.HandleFunc("POST /list", s.listPage)
+	s.mux.HandleFunc("GET /badge/{file}", s.badge)
 	s.mux.HandleFunc("GET /check", s.checkQuery)
 	s.mux.HandleFunc("GET /check/{host}", s.checkPage)
 	s.mux.HandleFunc("GET /og/{file}", s.ogImage)
@@ -212,6 +217,7 @@ func (s *Server) checkPage(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.decorate(&res)
+	res = present(res)
 	data := s.resultData(r, res, source)
 	w.Header().Set("Cache-Control", "no-store")
 	s.render(w, "result.html", data)
@@ -220,7 +226,7 @@ func (s *Server) checkPage(w http.ResponseWriter, r *http.Request) {
 func (s *Server) apiCheck(w http.ResponseWriter, r *http.Request) {
 	res, _, code := s.measure(r.Context(), r.URL.Query().Get("host"), r.URL.Query().Get("fresh") == "1", clientIP(r, s.cfg.TrustProxy))
 	s.decorate(&res)
-	writeJSON(w, code, res)
+	writeJSON(w, code, present(res))
 }
 
 func (s *Server) apiLeaderboard(w http.ResponseWriter, r *http.Request) {
@@ -451,7 +457,7 @@ func (s *Server) resultData(r *http.Request, res probe.Result, source string) re
 			OGImage: base + "/og/" + res.Host + ".png", OGAlt: alt,
 		},
 		Result: res, When: stamp(res.CheckedAt), Source: source, SourceNote: note,
-		Compare: card, WidthAttr: widthAttr(card.Pct), Clock: clock, Story: story,
+		Compare: card, WidthClass: widthClass(card.Pct), Clock: clock, Story: story,
 		ShareURL: shareURL, NagURL: nagURL, NagOK: nagOK, ExplainOn: s.explain.Enabled(),
 		News: bundle,
 	}
