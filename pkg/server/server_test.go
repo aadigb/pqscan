@@ -2,7 +2,6 @@ package server
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"net"
@@ -15,11 +14,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/aadigb/pqscan/pkg/explain"
 	"github.com/aadigb/pqscan/pkg/probe"
 )
 
-func TestHomeBlocksPrivateAndLeavesExplainOff(t *testing.T) {
+func TestHomeBlocksPrivateAndExplainsInPlainWords(t *testing.T) {
 	dir := t.TempDir()
 	write := func(name, body string) {
 		t.Helper()
@@ -53,8 +51,15 @@ func TestHomeBlocksPrivateAndLeavesExplainOff(t *testing.T) {
 	if rec.Code != 200 || !strings.Contains(rec.Body.String(), "quantum-safe") || !strings.Contains(rec.Body.String(), "chase.com") {
 		t.Fatalf("home %d", rec.Code)
 	}
-	if !strings.Contains(rec.Body.String(), `class="w0"`) || !strings.Contains(rec.Body.String(), "Still classical") {
-		t.Fatal("bar class or renamed wall missing")
+	home := rec.Body.String()
+	if strings.Contains(home, "Still classical") || strings.Contains(home, "Already hybrid") {
+		t.Fatal("card wall is still on the home page")
+	}
+	if !strings.Contains(home, "Banks 0/1") || !strings.Contains(home, ">NO<") || !strings.Contains(home, "/static/board.js") {
+		t.Fatal("compact list missing")
+	}
+	if !strings.Contains(home, "https://www.isitquantumsafe.com") {
+		t.Fatal("default canonical is not www")
 	}
 
 	rec = httptest.NewRecorder()
@@ -67,15 +72,9 @@ func TestHomeBlocksPrivateAndLeavesExplainOff(t *testing.T) {
 	}
 
 	rec = httptest.NewRecorder()
-	req := httptest.NewRequest(http.MethodPost, "/api/explain", strings.NewReader(`{"host":"chase.com"}`))
-	req.Header.Set("Content-Type", "application/json")
-	s.ServeHTTP(rec, req)
-	var ex explain.Result
-	if err := json.Unmarshal(rec.Body.Bytes(), &ex); err != nil {
-		t.Fatal(err, rec.Body.String())
-	}
-	if ex.Available || ex.Text != "" || !strings.Contains(ex.Note, "off") {
-		t.Fatalf("%+v", ex)
+	s.ServeHTTP(rec, httptest.NewRequest(http.MethodPost, "/api/explain", strings.NewReader(`{"host":"chase.com"}`)))
+	if rec.Code != http.StatusNotFound {
+		t.Fatalf("explain route still mounted: %d", rec.Code)
 	}
 
 	rec = httptest.NewRecorder()
@@ -87,8 +86,14 @@ func TestHomeBlocksPrivateAndLeavesExplainOff(t *testing.T) {
 	if !strings.Contains(body, "Nag your bank") {
 		t.Fatal("missing nag")
 	}
-	if strings.Contains(body, "data-explain") {
-		t.Fatal("explain button rendered without a key")
+	if strings.Contains(body, "data-explain") || strings.Contains(body, "SURPLUS_API_KEY") {
+		t.Fatal("explain UI still on the result page")
+	}
+	if !strings.Contains(body, `href="/learn"`) {
+		t.Fatal("result page missing the explainer")
+	}
+	if !strings.Contains(body, "https://www.isitquantumsafe.com/badge/chase.com.svg") {
+		t.Fatal("badge embed snippet is not on the default origin")
 	}
 	if !strings.Contains(body, "How we tested") || !strings.Contains(body, "github.com/aadigb/pqscan/issues/new") {
 		t.Fatal("missing testing note or correction link")
@@ -123,7 +128,7 @@ func TestHomeBlocksPrivateAndLeavesExplainOff(t *testing.T) {
 	for i := 0; i < 21; i++ {
 		fmt.Fprintf(&bulk, "h%d.example\n", i)
 	}
-	req = httptest.NewRequest(http.MethodPost, "/list", strings.NewReader("hosts="+url.QueryEscape(bulk.String())))
+	req := httptest.NewRequest(http.MethodPost, "/list", strings.NewReader("hosts="+url.QueryEscape(bulk.String())))
 	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 	s.ServeHTTP(rec, req)
 	if !strings.Contains(rec.Body.String(), "20 hostnames") {
@@ -133,6 +138,73 @@ func TestHomeBlocksPrivateAndLeavesExplainOff(t *testing.T) {
 		t.Fatal("oversized list dialed")
 	}
 	_ = time.Second
+}
+
+func TestPublicURLFeedsCanonicalPages(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, "targets.json"), []byte("[]"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	const origin = "https://preview.example"
+	s, err := New(Config{DataDir: dir, PublicURL: origin})
+	if err != nil {
+		t.Fatal(err)
+	}
+	req := httptest.NewRequest(http.MethodGet, "http://evil.example/learn", nil)
+	rec := httptest.NewRecorder()
+	s.ServeHTTP(rec, req)
+	body := rec.Body.String()
+	if rec.Code != 200 {
+		t.Fatalf("learn %d", rec.Code)
+	}
+	for _, want := range []string{
+		origin + "/learn",
+		origin + "/og/learn.png",
+		"Shor",
+		"harvest-now-decrypt-later",
+		"NIST IR 8547",
+		"CNSA 2.0",
+		"Is my bank hacked?",
+		"Does this test my computer?",
+		"evil.example",
+	} {
+		if want == "evil.example" {
+			if strings.Contains(body, want) {
+				t.Fatal("canonical used the request host")
+			}
+			continue
+		}
+		if !strings.Contains(body, want) {
+			t.Fatalf("learn missing %q", want)
+		}
+	}
+
+	rec = httptest.NewRecorder()
+	s.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/compare", nil))
+	body = rec.Body.String()
+	if rec.Code != 200 || !strings.Contains(body, origin+"/compare") || !strings.Contains(body, "PQC Toolbox") || !strings.Contains(body, "Where they do more") {
+		t.Fatalf("compare %d", rec.Code)
+	}
+	if !strings.Contains(body, origin+"/og/compare.png") {
+		t.Fatal("compare OG image is not under PUBLIC_URL")
+	}
+
+	rec = httptest.NewRecorder()
+	s.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/sitemap.xml", nil))
+	if rec.Code != 200 || !strings.Contains(rec.Body.String(), origin+"/learn") || !strings.Contains(rec.Body.String(), origin+"/compare") {
+		t.Fatalf("sitemap %s", rec.Body.String())
+	}
+	rec = httptest.NewRecorder()
+	s.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/robots.txt", nil))
+	if !strings.Contains(rec.Body.String(), "Sitemap: "+origin+"/sitemap.xml") {
+		t.Fatal(rec.Body.String())
+	}
+	rec = httptest.NewRecorder()
+	s.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/", nil))
+	home := rec.Body.String()
+	if !strings.Contains(home, "Why it matters") || !strings.Contains(home, "Is it") || !strings.Contains(home, origin+"/og/home.png") {
+		t.Fatal("home missing the brand, the strip, or the public OG url")
+	}
 }
 
 func TestRateLimitPerIP(t *testing.T) {

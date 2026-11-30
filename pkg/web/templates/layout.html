@@ -5,13 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{.Title}}</title>
   <meta name="description" content="{{.Desc}}">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" href="/static/icon-512.png" type="image/png" sizes="512x512">
   <link rel="stylesheet" href="/static/style.css">
   {{if .Canonical}}<link rel="canonical" href="{{.Canonical}}">{{end}}
   <meta property="og:title" content="{{.Title}}">
   <meta property="og:description" content="{{.Desc}}">
   {{if .Canonical}}<meta property="og:url" content="{{.Canonical}}">{{end}}
-  <meta property="og:site_name" content="pqscan">
+  <meta property="og:site_name" content="Is it quantum-safe?">
   <meta property="og:type" content="website">
   {{if .OGImage}}
   <meta property="og:image" content="{{.OGImage}}">
@@ -30,14 +33,25 @@
     {{template "page" .}}
     <footer class="site-footer">
       <a href="/">Check</a><span class="dot">·</span>
+      <a href="/learn">Why it matters</a><span class="dot">·</span>
+      <a href="/compare">Compare</a><span class="dot">·</span>
       <a href="/list">Check a list</a><span class="dot">·</span>
-      <a href="/#wall">Wall</a><span class="dot">·</span>
       <a href="/changes">Changed this week</a><span class="dot">·</span>
       <a href="https://github.com/aadigb/pqscan/issues/new">Correction</a>
-      <p>Public hostnames. Real handshakes. Nothing you look up is kept past a short memory cache.</p>
+      <p>Public hostnames. Real handshakes. Nothing you look up is kept past a short memory cache. The checker is <a href="https://github.com/aadigb/pqscan">pqscan</a>.</p>
+      <p class="credit">Built by <a href="https://x.com/aparjey" target="_blank" rel="noopener">aparjey on X</a></p>
     </footer>
   </main>
-  <script src="/static/app.js"></script>
 </body>
 </html>
+{{end}}
+
+{{define "brand"}}
+<a class="logo" href="/"><img src="/static/logo.svg" width="36" height="36" alt=""> Is it quantum-safe?</a>
+<nav class="nav" aria-label="Pages">
+  <a href="/learn">Why it matters</a>
+  <a href="/compare">Compare</a>
+  <a href="/list">A list</a>
+  <a href="/changes">This week</a>
+</nav>
 {{end}}

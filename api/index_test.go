@@ -14,13 +14,18 @@ func TestHandlerServesEmbeddedRoutes(t *testing.T) {
 		path   string
 		substr string
 	}{
-		{path: "/", substr: "quantum-safe"},
+		{path: "/", substr: "Why it matters"},
+		{path: "/learn", substr: "harvest-now-decrypt-later"},
+		{path: "/compare", substr: "PQC Toolbox"},
 		{path: "/check/cloudflare.com", substr: "cloudflare.com"},
 		{path: "/list", substr: "Check a list"},
 		{path: "/changes", substr: "Changed this week"},
 		{path: "/static/style.css", substr: "body"},
 		{path: "/badge/chase.com.svg", substr: "<svg"},
 		{path: "/og/leaderboard.png", substr: "\x89PNG"},
+		{path: "/og/learn.png", substr: "\x89PNG"},
+		{path: "/sitemap.xml", substr: "/learn"},
+		{path: "/robots.txt", substr: "Sitemap:"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.path, func(t *testing.T) {

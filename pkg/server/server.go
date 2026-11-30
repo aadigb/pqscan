@@ -19,7 +19,6 @@ import (
 	"github.com/aadigb/pqscan/pkg/cache"
 	"github.com/aadigb/pqscan/pkg/compare"
 	"github.com/aadigb/pqscan/pkg/doomsday"
-	"github.com/aadigb/pqscan/pkg/explain"
 	"github.com/aadigb/pqscan/pkg/grade"
 	"github.com/aadigb/pqscan/pkg/history"
 	"github.com/aadigb/pqscan/pkg/leaderboard"
@@ -32,41 +31,34 @@ import (
 	"github.com/aadigb/pqscan/pkg/web"
 )
 
-// Config is process configuration. The Surplus key stays on the server.
+// Config is process configuration.
 type Config struct {
 	DataDir string
 	// DataFS, when set, is the only place scan JSON is read. The server never
 	// writes it. Vercel uses the embedded copy because the function has no
 	// durable disk.
-	DataFS       fs.FS
-	PublicURL    string
-	TrustProxy   bool
-	SurplusKey   string
-	SurplusModel string
-	SurplusBase  string
-	Checker      *probe.Checker
+	DataFS     fs.FS
+	PublicURL  string
+	TrustProxy bool
+	Checker    *probe.Checker
 	// WarmNews refreshes curated-company feeds in the background.
 	WarmNews bool
 }
 
 // Server serves HTML and JSON.
 type Server struct {
-	cfg        Config
-	data       fs.FS
-	checker    *probe.Checker
-	news       *news.Fetcher
-	explain    explain.Service
-	results    *cache.TTL[probe.Result]
-	stories    *cache.TTL[news.Bundle]
-	written    *cache.TTL[explain.Result]
-	pngs       *cache.TTL[[]byte]
-	checks     *limit.Limiter
-	checkAll   *limit.Limiter
-	explains   *limit.Limiter
-	explainAll *limit.Limiter
-	bulk       *limit.Limiter
-	mux        *http.ServeMux
-	pages      map[string]*template.Template
+	cfg      Config
+	data     fs.FS
+	checker  *probe.Checker
+	news     *news.Fetcher
+	results  *cache.TTL[probe.Result]
+	stories  *cache.TTL[news.Bundle]
+	pngs     *cache.TTL[[]byte]
+	checks   *limit.Limiter
+	checkAll *limit.Limiter
+	bulk     *limit.Limiter
+	mux      *http.ServeMux
+	pages    map[string]*template.Template
 
 	mu       sync.Mutex
 	targets  map[string]leaderboard.Target
@@ -82,25 +74,21 @@ func New(cfg Config) (*Server, error) {
 		cfg.Checker = probe.NewChecker()
 	}
 	s := &Server{
-		cfg:        cfg,
-		data:       cfg.DataFS,
-		checker:    cfg.Checker,
-		news:       &news.Fetcher{},
-		explain:    explain.Service{Key: strings.TrimSpace(cfg.SurplusKey), Model: cfg.SurplusModel, BaseURL: cfg.SurplusBase},
-		results:    cache.New[probe.Result](512),
-		stories:    cache.New[news.Bundle](512),
-		written:    cache.New[explain.Result](512),
-		pngs:       cache.New[[]byte](256),
-		checks:     limit.New(8, time.Minute),
-		checkAll:   limit.New(60, time.Minute),
-		explains:   limit.New(6, 10*time.Minute),
-		explainAll: limit.New(30, time.Minute),
-		bulk:       limit.New(2, time.Minute),
-		mux:        http.NewServeMux(),
-		pages:      map[string]*template.Template{},
-		targets:    map[string]leaderboard.Target{},
+		cfg:      cfg,
+		data:     cfg.DataFS,
+		checker:  cfg.Checker,
+		news:     &news.Fetcher{},
+		results:  cache.New[probe.Result](512),
+		stories:  cache.New[news.Bundle](512),
+		pngs:     cache.New[[]byte](256),
+		checks:   limit.New(8, time.Minute),
+		checkAll: limit.New(60, time.Minute),
+		bulk:     limit.New(2, time.Minute),
+		mux:      http.NewServeMux(),
+		pages:    map[string]*template.Template{},
+		targets:  map[string]leaderboard.Target{},
 	}
-	for _, name := range []string{"home.html", "result.html", "changes.html", "message.html", "list.html"} {
+	for _, name := range []string{"home.html", "result.html", "changes.html", "message.html", "list.html", "learn.html", "compare.html"} {
 		t, err := template.New("layout.html").Funcs(templateFuncs).ParseFS(web.Files, "templates/layout.html", "templates/"+name)
 		if err != nil {
 			return nil, err
@@ -114,13 +102,19 @@ func New(cfg Config) (*Server, error) {
 	s.mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServer(http.FS(static))))
 	s.mux.HandleFunc("GET /{$}", s.home)
 	s.mux.HandleFunc("GET /changes", s.changes)
+	s.mux.HandleFunc("GET /learn", s.learn)
+	s.mux.HandleFunc("GET /compare", s.comparePage)
 	s.mux.HandleFunc("GET /list", s.listPage)
 	s.mux.HandleFunc("POST /list", s.listPage)
 	s.mux.HandleFunc("GET /badge/{file}", s.badge)
 	s.mux.HandleFunc("GET /check", s.checkQuery)
 	s.mux.HandleFunc("GET /check/{host}", s.checkPage)
 	s.mux.HandleFunc("GET /og/{file}", s.ogImage)
-	s.mux.HandleFunc("GET /favicon.svg", s.favicon)
+	s.mux.HandleFunc("GET /favicon.svg", s.staticFile("favicon.svg", "image/svg+xml"))
+	s.mux.HandleFunc("GET /favicon.ico", s.staticFile("favicon.ico", "image/x-icon"))
+	s.mux.HandleFunc("GET /apple-touch-icon.png", s.staticFile("apple-touch-icon.png", "image/png"))
+	s.mux.HandleFunc("GET /robots.txt", s.robots)
+	s.mux.HandleFunc("GET /sitemap.xml", s.sitemap)
 	s.mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)
 		_, _ = w.Write([]byte("ok"))
@@ -128,7 +122,6 @@ func New(cfg Config) (*Server, error) {
 	s.mux.HandleFunc("GET /api/check", s.apiCheck)
 	s.mux.HandleFunc("GET /api/leaderboard", s.apiLeaderboard)
 	s.mux.HandleFunc("GET /api/switch", s.apiSwitch)
-	s.mux.HandleFunc("POST /api/explain", s.apiExplain)
 	if cfg.WarmNews {
 		go s.refreshNews()
 	}
@@ -243,50 +236,6 @@ func (s *Server) apiSwitch(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, 200, s.switchFile())
 }
 
-func (s *Server) apiExplain(w http.ResponseWriter, r *http.Request) {
-	if !s.explain.Enabled() {
-		writeJSON(w, http.StatusOK, explain.Result{Available: false, Note: "Explain is off on this server."})
-		return
-	}
-	if origin := r.Header.Get("Origin"); origin != "" && origin != s.base(r) {
-		writeJSON(w, http.StatusForbidden, explain.Result{Note: "Explain stays on this site."})
-		return
-	}
-	var body struct {
-		Host   string `json:"host"`
-		Source string `json:"source"`
-	}
-	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4096)).Decode(&body); err != nil {
-		writeJSON(w, http.StatusBadRequest, explain.Result{Note: "Bad request."})
-		return
-	}
-	ip := clientIP(r, s.cfg.TrustProxy)
-	if !s.explains.Allow(ip) || !s.explainAll.Allow("all") {
-		writeJSON(w, http.StatusTooManyRequests, explain.Result{Available: s.explain.Enabled(), Note: "Too many explanations. Try again in a few minutes."})
-		return
-	}
-	// Explain the result already on the page. fresh=false uses the cache or the
-	// daily scan and does not start another handshake unless neither exists.
-	res, _, code := s.measure(r.Context(), body.Host, false, ip)
-	if code == http.StatusBadRequest || code == http.StatusTooManyRequests {
-		writeJSON(w, code, explain.Result{Note: res.Error})
-		return
-	}
-	s.decorate(&res)
-	bundle := s.headlines(r.Context(), res)
-	key := explain.CacheKey(res, bundle)
-	if cached, ok := s.written.Get(key); ok {
-		cached.Cached = true
-		writeJSON(w, 200, cached)
-		return
-	}
-	out, _ := s.explain.Run(r.Context(), res, bundle)
-	if out.Text != "" {
-		s.written.Set(key, out, 24*time.Hour)
-	}
-	writeJSON(w, 200, out)
-}
-
 func (s *Server) ogImage(w http.ResponseWriter, r *http.Request) {
 	file := r.PathValue("file")
 	if file == "home.png" {
@@ -301,10 +250,18 @@ func (s *Server) ogImage(w http.ResponseWriter, r *http.Request) {
 		s.writeCard(w, s.listCard(r), "list|"+r.URL.RawQuery)
 		return
 	}
+	if file == "learn.png" {
+		s.writeCard(w, og.Card{Host: "Is it", Line: "quantum-safe?", Accent: "quantum-safe?", Sub: "what the word means"}, "learn")
+		return
+	}
+	if file == "compare.png" {
+		s.writeCard(w, og.Card{Host: "How this check", Line: "compares", Sub: "and where others do more"}, "compare")
+		return
+	}
 	host := strings.TrimSuffix(file, ".png")
 	res, _, code := s.measure(r.Context(), host, false, clientIP(r, s.cfg.TrustProxy))
 	if code == http.StatusBadRequest {
-		s.writeCard(w, og.Card{Host: "pqscan", Line: "public hostnames only"}, "blocked")
+		s.writeCard(w, og.Card{Host: "Public names", Line: "only"}, "blocked")
 		return
 	}
 	card := og.ResultCard(res.Host, res.Status, res.QuantumSafe)
@@ -318,6 +275,9 @@ func (s *Server) writeCard(w http.ResponseWriter, card og.Card, key string) {
 		_, _ = w.Write(png)
 		return
 	}
+	if card.Footer == "" {
+		card.Footer = s.cardFooter()
+	}
 	png, err := og.RenderPNG(card)
 	if err != nil {
 		http.Error(w, "image failed", http.StatusInternalServerError)
@@ -329,14 +289,11 @@ func (s *Server) writeCard(w http.ResponseWriter, card og.Card, key string) {
 	_, _ = w.Write(png)
 }
 
-func (s *Server) favicon(w http.ResponseWriter, r *http.Request) {
-	b, err := web.Files.ReadFile("static/favicon.svg")
-	if err != nil {
-		http.NotFound(w, r)
-		return
+func (s *Server) cardFooter() string {
+	if host := s.brandHost(); host != "" {
+		return host
 	}
-	w.Header().Set("Content-Type", "image/svg+xml")
-	_, _ = w.Write(b)
+	return "Is it quantum-safe?"
 }
 
 func (s *Server) measure(ctx context.Context, raw string, fresh bool, ipKey string) (probe.Result, string, int) {
@@ -472,8 +429,9 @@ func (s *Server) resultData(r *http.Request, res probe.Result, source string) re
 		},
 		Result: res, When: stamp(res.CheckedAt), Source: source, SourceNote: note,
 		Compare: card, WidthClass: widthClass(card.Pct), Clock: clock, Story: story,
-		ShareURL: shareURL, NagURL: nagURL, NagOK: nagOK, ExplainOn: s.explain.Enabled(),
-		News: bundle,
+		ShareURL: shareURL, NagURL: nagURL, NagOK: nagOK,
+		BadgeURL: base + "/badge/" + res.Host + ".svg",
+		News:     bundle,
 	}
 }
 
@@ -540,15 +498,15 @@ func (s *Server) message(w http.ResponseWriter, code int, title, body string) {
 	}
 }
 
+// defaultPublicURL is the live site. The apex redirects to www.
+// PUBLIC_URL overrides this for previews and local runs.
+const defaultPublicURL = "https://www.isitquantumsafe.com"
+
 func (s *Server) base(r *http.Request) string {
 	if s.cfg.PublicURL != "" {
-		return s.cfg.PublicURL
+		return strings.TrimRight(s.cfg.PublicURL, "/")
 	}
-	scheme := "http"
-	if r.TLS != nil || (s.cfg.TrustProxy && r.Header.Get("X-Forwarded-Proto") == "https") {
-		scheme = "https"
-	}
-	return scheme + "://" + r.Host
+	return defaultPublicURL
 }
 
 func (s *Server) board() leaderboard.File {

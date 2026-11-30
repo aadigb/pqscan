@@ -1,10 +1,14 @@
-# pqscan
-
-Is your bank quantum-safe?
+# Is it quantum-safe?
 
 One handshake. A straight answer.
 
-![pqscan home: is your bank quantum-safe, and 62.5 percent of finished Tranco handshakes negotiated a hybrid](docs/hero.png)
+The public name is **Is it quantum-safe?** The checker in this repo is still `pqscan`.
+
+![Variant A, the mark on the site: corner brackets, a dashed frame, and a question mark](docs/logo-a.png)
+
+![Variant B, the alternate: a scan line through the same frame](docs/logo-b.png)
+
+![Home: Is it quantum-safe, with the why-it-matters strip above the numbers](docs/hero.png)
 
 **30 Nov 2026:** 77 of 114 curated banks, exchanges, agencies, and schools negotiated a hybrid. On the Tranco top 500 (list 648JX, 29 Nov 2026), 222 of 355 finished handshakes did too (62.5%). Chase did not.
 
@@ -45,7 +49,7 @@ One IP, one edge, one network location, port 443, key exchange only. Another cit
 
 If a result is wrong, open an issue: https://github.com/aadigb/pqscan/issues/new
 
-There is no model in the verdict. The optional Explain button is off unless you set an API key, and it is not allowed to change the grade.
+There is no model in the verdict. The grade is the handshake.
 
 ## What it checks
 
@@ -122,20 +126,12 @@ Results are cached in memory for three hours. The server refreshes the curated n
 
 Google's RSS terms restrict how that feed may be used. If you run this publicly, read them and switch the fetcher off if you need to.
 
-## Explain (optional, off by default)
-
-Set `SURPLUS_API_KEY` to show an "Explain this" button. The server calls the OpenAI-compatible API at `https://api.surplusintelligence.ai/v1` with `github.com/openai/openai-go` (`option.WithBaseURL`). The model defaults to `claude-sonnet-4.6` and can be changed with `SURPLUS_MODEL`.
-
-The key stays on the server. The prompt contains the finished scan fields and the news headlines only, and it tells the model the grade is already decided. Outputs are cached in memory by domain plus result, rate-limited, and dropped with the process. If the call fails, the page says explain is unavailable. It never invents a grade.
-
-Without the key, the button is not shown. A line says explain is off.
-
 ## Safety
 
 - Public hostnames only. Raw IPs, localhost, single-label names, and suffixes such as `.local`, `.internal`, `.home`, `.corp` are refused.
 - DNS answers that include any non-public address are refused (private, loopback, link-local, CGNAT, documentation, reserved, IPv6 ULA).
 - The TCP connection is pinned to the address that passed that check, so a rebinding answer cannot swap in a private IP at dial time. The dialer checks the IP again.
-- 8 checks per minute per client IP, 60 per minute overall. Explain is tighter.
+- 8 checks per minute per client IP, 60 per minute overall.
 - Successful checks are cached in memory for 15 minutes. Errors for 2 minutes. Nothing else is stored.
 - User lookups are not written to the access log; the path is redacted.
 
@@ -154,7 +150,7 @@ go run ./cmd/pqscan
 
 Open http://localhost:8080. The form runs a live check. Wall cards open the daily result.
 
-Environment is in `.env.example`. `PUBLIC_URL` is optional; without it, permalinks and Open Graph URLs use the request host.
+Environment is in `.env.example`. Canonical links, Open Graph image URLs, `/sitemap.xml`, `/robots.txt`, and badge snippets use `https://www.isitquantumsafe.com` unless `PUBLIC_URL` is set. The apex name redirects to www. Set `PUBLIC_URL` (no trailing slash) to override that for a preview or for local links.
 
 ## Deploy on Vercel
 
@@ -168,7 +164,7 @@ Create the Vercel project from this GitHub repo after the config is on `main`. L
 | Root directory | repository root (`.`) |
 | Build command | empty. Leave the install command empty too. Vercel builds `api/index.go` itself. The Go version comes from the `go` line in `go.mod` (`1.27.4`). |
 | Output / install | leave empty |
-| Environment variables | `PUBLIC_URL` = the production URL, no trailing slash. `TRUSTED_PROXY` = `1` (also turned on automatically when Vercel sets `VERCEL=1`). Leave `SURPLUS_API_KEY` unset so Explain stays off. |
+| Environment variables | `PUBLIC_URL` = `https://www.isitquantumsafe.com` with no trailing slash. `TRUSTED_PROXY` = `1` (also turned on automatically when Vercel sets `VERCEL=1`). |
 
 `vercel.json` sets `maxDuration` to 60 seconds. A single check uses an 8 second handshake budget plus at most a few seconds for news, inside a 20 second request limit, so it finishes inside the function. A list of many hostnames that are not already in the saved scan can still run long; that page is the one that can hit the limit.
 
@@ -183,7 +179,6 @@ The daily GitHub Action scans and commits `data/*.json` to `main`. If the Vercel
 - `cmd/scan` and any other write to the scan JSON. Use the GitHub Action.
 - A shared rate limit or cache across instances.
 - The background news warmer. News is fetched when a result page asks, then kept in that instance.
-- Explain, unless you later set `SURPLUS_API_KEY`. The key is optional and stays off the browser.
 - A bulk list of hosts the scan has never seen, if they are all slow. One check is sized to finish; twenty cold handshakes might not.
 
 ### Fly.io
@@ -193,9 +188,7 @@ One container is enough: the Go process serves the pages, the API, and the image
 ```bash
 # Install flyctl, then from this directory:
 fly launch --no-deploy   # keep the fly.toml in the repo, or let Fly write one
-fly secrets set PUBLIC_URL=https://<your-app>.fly.dev TRUSTED_PROXY=1
-# optional:
-fly secrets set SURPLUS_API_KEY=inf_... SURPLUS_MODEL=claude-sonnet-4.6
+fly secrets set PUBLIC_URL=https://www.isitquantumsafe.com TRUSTED_PROXY=1
 fly deploy
 ```
 
@@ -203,7 +196,7 @@ fly deploy
 
 ### Render
 
-`render.yaml` is a Docker web service on the free plan. In the dashboard, create the service from the repo, set `PUBLIC_URL` to the Render URL, leave `TRUSTED_PROXY` at `1`, and set `SURPLUS_API_KEY` only if you want Explain. Do not put the key in the file.
+`render.yaml` is a Docker web service on the free plan. In the dashboard, create the service from the repo, set `PUBLIC_URL` to `https://www.isitquantumsafe.com`, and leave `TRUSTED_PROXY` at `1`.
 
 ### Daily scan
 

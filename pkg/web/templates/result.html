@@ -2,7 +2,7 @@
 <section class="frame">
   <span class="bracket tl"></span><span class="bracket tr"></span>
   <span class="bracket bl"></span><span class="bracket br"></span>
-  <a class="logo" href="/"><span class="mark">pq</span> pqscan</a>
+  {{template "brand" .}}
   <p class="kicker" style="margin-top:28px">{{.Result.Host}}</p>
   {{if eq .Result.Status "ok"}}
   <h1>Quantum-safe encryption:<br>{{if .Result.QuantumSafe}}<span class="yes">YES</span>{{else}}<span class="no">NO</span>{{end}}</h1>
@@ -17,7 +17,8 @@
 
 <section class="section tested" id="how">
   <p class="kicker">How we tested</p>
-  <p>One TLS handshake to one edge server, from one network location, on port 443. The lines above are what that handshake negotiated, and when. Another edge, city, or app can differ. This is not a security audit.</p>
+  <p>One TLS handshake to one edge server, from one network location, on port 443. The lines above are what that handshake negotiated, and when. Another edge, city, or app can differ. This is not a security audit. <a href="/learn">What quantum-safe means, and what it is safe against</a>.</p>
+  {{if .BadgeURL}}<p class="fine">Embed <code>&lt;img src="{{.BadgeURL}}" alt="{{.Result.Host}}"&gt;</code></p>{{end}}
   <p><a href="https://github.com/aadigb/pqscan/issues/new">Something off? Open a correction</a></p>
 </section>
 
@@ -93,14 +94,6 @@
   </ul>
   <p class="fine">From {{.News.SourceFeed}}. Titles, sources, and dates as the feed sent them.</p>
   {{end}}
-  <div class="explain">
-    {{if .ExplainOn}}
-    <button type="button" data-explain="{{.Result.Host}}" data-source="{{.Source}}">Explain this</button>
-    <p id="explain-out" class="fine">The grade above stays the handshake's. This button only restates it.</p>
-    {{else}}
-    <p class="fine">Explain is off on this server. Set SURPLUS_API_KEY to turn it on. The grade does not come from a model.</p>
-    {{end}}
-  </div>
 </section>
 {{else}}
 <section class="section">

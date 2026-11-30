@@ -55,6 +55,8 @@ type Card struct {
 	Line   string
 	Accent string
 	Sub    string
+	// Footer is the small line at the bottom. Empty becomes the brand.
+	Footer string
 }
 
 // RenderPNG draws a 1200x630 card.
@@ -72,9 +74,15 @@ func RenderPNG(card Card) ([]byte, error) {
 	brackets(img, frame.Inset(-10), blue, 28, 4)
 
 	mark := image.Rect(frame.Min.X+36, frame.Min.Y+32, frame.Min.X+36+46, frame.Min.Y+32+46)
+	brackets(img, mark.Inset(-6), blue, 10, 3)
 	dashedRect(img, mark, blue, 4, 3, 2)
-	drawCentered(img, faceBold, 16, "pq", mark, blue)
-	drawText(img, faceBold, 22, mark.Max.X+14, mark.Min.Y+32, "pqscan", blue)
+	drawCentered(img, faceBold, 22, "?", mark, blue)
+	brand := "Is it quantum-safe?"
+	brandSize := 22.0
+	for brandSize > 14 && measure(faceBold, brandSize, brand) > frame.Dx()-160 {
+		brandSize -= 1
+	}
+	drawText(img, faceBold, brandSize, mark.Max.X+14, mark.Min.Y+32, brand, blue)
 
 	hostFace := faceBold
 	hostSize := 72.0
@@ -97,7 +105,10 @@ func RenderPNG(card Card) ([]byte, error) {
 		drawCenteredAt(img, faceReg, subSize, card.Sub, cx, hostY+156, muted)
 	}
 
-	footer := "pqscan"
+	footer := card.Footer
+	if footer == "" {
+		footer = "Is it quantum-safe?"
+	}
 	drawCenteredAt(img, faceReg, 22, footer, cx, frame.Max.Y-36, blue)
 
 	var buf bytes.Buffer
@@ -182,7 +193,7 @@ func drawCentered(img *image.RGBA, f *opentype.Font, size float64, s string, box
 // LeaderboardCard uses counts from a finished scan. total 0 means there is no scan.
 func LeaderboardCard(safe, total int, sub string) Card {
 	if total <= 0 {
-		return Card{Host: "pqscan", Line: "no scan yet"}
+		return Card{Host: "Is it quantum-safe?", Line: "no scan yet"}
 	}
 	return Card{
 		Host:   fmt.Sprintf("%d of %d", safe, total),
@@ -283,7 +294,7 @@ func set(img *image.RGBA, x, y int, col color.Color) {
 
 // HomeCard is the default share image.
 func HomeCard() Card {
-	return Card{Host: "is your bank", Line: "quantum-safe?", Accent: "quantum-safe?"}
+	return Card{Host: "Is it", Line: "quantum-safe?", Accent: "quantum-safe?"}
 }
 
 // ResultCard phrases a finished check the way the share text does.
