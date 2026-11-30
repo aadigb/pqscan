@@ -90,6 +90,23 @@ type Result struct {
 	CertSignature   string    `json:"cert_signature,omitempty"`
 	CertPublicKey   string    `json:"cert_public_key,omitempty"`
 	CertNote        string    `json:"cert_note,omitempty"`
+	// CheckedHost is the hostname the grade came from when several names were probed.
+	CheckedHost string `json:"checked_host,omitempty"`
+	// Hosts is every name probed for this site. Empty on a single-host result.
+	Hosts []HostLine `json:"hosts,omitempty"`
+}
+
+// HostLine is one hostname tried while grading a site.
+// A timeout stays status "error". It is not a quantum-safe no.
+type HostLine struct {
+	Host        string `json:"host"`
+	Role        string `json:"role"`
+	Status      string `json:"status"`
+	QuantumSafe bool   `json:"quantum_safe"`
+	Grade       string `json:"grade,omitempty"`
+	TLSVersion  string `json:"tls_version,omitempty"`
+	Group       string `json:"group,omitempty"`
+	Error       string `json:"error,omitempty"`
 }
 
 // IsHybridPQ reports whether id is one of the three hybrid groups this

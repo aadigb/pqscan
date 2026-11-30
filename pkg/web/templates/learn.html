@@ -51,6 +51,12 @@
   <p>If you run a site: enable the hybrid on the CDN or server that answers on port 443. Then <a href="/">check the hostname</a> people actually type. One edge is not the mobile app, the mail server, or the other coast.</p>
 </section>
 
+<section class="section prose" id="api">
+  <p class="kicker">Check from a script</p>
+  <h2>One site, as JSON.</h2>
+  <p><code>GET /api/check?domain=chase.com</code> returns the grade, the host it came from, and every name we probed. <code>host</code> means the same thing as <code>domain</code>. Eight checks a minute per IP address. A timeout is unreachable, not a no. Nothing from the call is written down.</p>
+</section>
+
 <section class="section prose" id="faq">
   <p class="kicker">FAQ</p>
   <h2>Is my bank hacked?</h2>

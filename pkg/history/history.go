@@ -17,6 +17,7 @@ type Snapshot struct {
 	Grade        string `json:"grade,omitempty"`
 	TLSVersion   string `json:"tls_version,omitempty"`
 	BrowserGroup string `json:"browser_group,omitempty"`
+	CheckedHost  string `json:"checked_host,omitempty"`
 	Error        string `json:"error,omitempty"`
 }
 
@@ -55,6 +56,7 @@ func SnapshotFrom(day string, r probe.Result) Snapshot {
 		Grade:        r.Grade,
 		TLSVersion:   r.Browser.TLSVersion,
 		BrowserGroup: r.Browser.Group,
+		CheckedHost:  r.CheckedHost,
 		Error:        r.Error,
 	}
 }
@@ -75,8 +77,8 @@ func Apply(f File, day string, rows map[string]Snapshot, names map[string]string
 		snap := rows[host]
 		snap.Date = day
 		h := f.Hosts[host]
-		prev, _ := lastOKBefore(h.Checks, day)
-		h.Checks = upsert(h.Checks, snap)
+		prev, _ := lastOK(h.Checks)
+		h.Checks = place(h.Checks, snap)
 		if len(h.Checks) > maxRows {
 			h.Checks = h.Checks[len(h.Checks)-maxRows:]
 		}
@@ -89,17 +91,36 @@ func Apply(f File, day string, rows map[string]Snapshot, names map[string]string
 	return f, events
 }
 
-func upsert(checks []Snapshot, s Snapshot) []Snapshot {
+func place(checks []Snapshot, s Snapshot) []Snapshot {
 	for i := range checks {
-		if checks[i].Date == s.Date {
+		if checks[i].Date != s.Date {
+			continue
+		}
+		// A later measurement the same day that disagrees is kept.
+		// A repeat of the same verdict replaces the row.
+		if checks[i].Status == s.Status && checks[i].QuantumSafe == s.QuantumSafe && checks[i].Grade == s.Grade && checks[i].CheckedHost == s.CheckedHost {
 			checks[i] = s
-			sort.Slice(checks, func(a, b int) bool { return checks[a].Date < checks[b].Date })
 			return checks
 		}
 	}
 	checks = append(checks, s)
-	sort.Slice(checks, func(a, b int) bool { return checks[a].Date < checks[b].Date })
+	sort.SliceStable(checks, func(a, b int) bool {
+		return checks[a].Date < checks[b].Date
+	})
 	return checks
+}
+
+func lastOK(checks []Snapshot) (Snapshot, bool) {
+	var found Snapshot
+	ok := false
+	for _, c := range checks {
+		if c.Status != probe.StatusOK {
+			continue
+		}
+		found = c
+		ok = true
+	}
+	return found, ok
 }
 
 func lastOKBefore(checks []Snapshot, day string) (Snapshot, bool) {

@@ -89,7 +89,7 @@ func TestHomeBlocksPrivateAndExplainsInPlainWords(t *testing.T) {
 	if rec.Code != 200 || !strings.Contains(body, "Chase is not one of them") || !strings.Contains(body, "Estimate, not a fact") {
 		t.Fatalf("result page %d missing comparison", rec.Code)
 	}
-	if !strings.Contains(body, "Nag your bank") {
+	if !strings.Contains(body, "Tell them to fix it") {
 		t.Fatal("missing nag")
 	}
 	if strings.Contains(body, "data-explain") || strings.Contains(body, "SURPLUS_API_KEY") {

@@ -42,8 +42,34 @@ func Apply(r probe.Result) probe.Result {
 	}
 	r.CertNote = certNote(r.CertSignature)
 	r.Plain = plain(r)
+	if r.CheckedHost != "" && r.CheckedHost != r.Host {
+		r.Plain += " Graded on " + r.CheckedHost + ", the best host that finished."
+	}
 	r.Scope = scope(r)
 	return r
+}
+
+// Means is the plain line for a person reading the grade.
+func Means(r probe.Result) string {
+	if r.Status != probe.StatusOK {
+		return "We could not finish a handshake, so there is no grade. That is not a no, and it does not mean the site is safe."
+	}
+	switch r.Grade {
+	case "A", "B":
+		return "A normal browser got a hybrid key exchange on the host we graded. A recording of that visit does not hand a future quantum computer the session key."
+	case "C":
+		return "This server can do a hybrid, but a normal browser was given the older key exchange. That visit can still be recorded and unlocked later."
+	default:
+		return "The connection we graded still uses classical key exchange. Someone can record it now and unlock it later if a large enough quantum computer is built. It does not mean the site is hacked today, or that your password is weak."
+	}
+}
+
+// Fix is the short note for the person who runs the site, when the grade is not a hybrid.
+func Fix(r probe.Result) string {
+	if r.Status != probe.StatusOK || r.QuantumSafe {
+		return ""
+	}
+	return "Turn on the hybrid named X25519MLKEM768 where visitors actually connect. It is a setting on the CDN or the server, not a new certificate. Then check the hostname again."
 }
 
 func plain(r probe.Result) string {

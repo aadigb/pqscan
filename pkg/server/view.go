@@ -15,6 +15,7 @@ import (
 	"github.com/aadigb/pqscan/pkg/news"
 	"github.com/aadigb/pqscan/pkg/probe"
 	"github.com/aadigb/pqscan/pkg/share"
+	"github.com/aadigb/pqscan/pkg/sites"
 )
 
 var templateFuncs = template.FuncMap{
@@ -96,6 +97,7 @@ type scanRow struct {
 	TLS        string
 	Grade      string
 	Href       string
+	Detail     string
 	Safe       bool
 	Rank       int
 }
@@ -142,6 +144,8 @@ type resultView struct {
 	ShareURL   string
 	NagURL     string
 	NagOK      bool
+	Means      string
+	Fix        string
 	BadgeURL   string
 	News       news.Bundle
 }
@@ -197,10 +201,10 @@ func homeData(base string, board leaderboard.File, sw leaderboard.SwitchFile, pt
 		}
 		row := scanRow{
 			Host: r.Host, Name: displayName(r), Category: cat, CategoryID: r.Category,
-			Href: "/check/" + r.Host,
+			Href: "/site/" + r.Host, Detail: sites.Summary(r.Hosts),
 		}
 		if r.Status != probe.StatusOK {
-			row.Word, row.Group, row.TLS, row.Grade = "—", "did not finish", "—", "—"
+			row.Word, row.Group, row.TLS, row.Grade = "—", "unreachable", "—", "—"
 			row.Rank = 2
 			v.Failed = append(v.Failed, failView{Host: r.Host, Name: r.Name, Error: r.Error, Href: row.Href})
 		} else {

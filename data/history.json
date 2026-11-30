@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T08:11:58.704523258Z",
+  "updated_at": "2026-11-30T23:50:09.077734844Z",
   "hosts": {
     "53.com": {
       "checks": [
@@ -10,6 +10,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "53.com"
         }
       ]
     },
@@ -22,6 +31,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "adobe.com"
         }
       ]
     },
@@ -34,6 +52,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "airbnb.com"
         }
       ]
     },
@@ -46,6 +73,15 @@
           "grade": "F",
           "tls_version": "TLS 1.2",
           "browser_group": "CurveP256"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "www.ally.com"
         }
       ]
     },
@@ -58,6 +94,15 @@
           "grade": "D",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "www.amazon.com"
         }
       ]
     },
@@ -70,6 +115,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "americanexpress.com"
         }
       ]
     },
@@ -82,6 +136,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "apple.com"
         }
       ]
     },
@@ -94,6 +157,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "bankofamerica.com"
         }
       ]
     },
@@ -106,6 +178,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "berkeley.edu"
         }
       ]
     },
@@ -118,6 +199,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "binance.com"
         }
       ]
     },
@@ -130,6 +220,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "bitfinex.com"
         }
       ]
     },
@@ -142,6 +241,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "bitstamp.net"
         }
       ]
     },
@@ -154,6 +262,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "blockchain.com"
         }
       ]
     },
@@ -166,6 +283,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "bybit.com"
         }
       ]
     },
@@ -188,6 +314,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "capitalone.com"
         }
       ]
     },
@@ -200,6 +335,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "cash.app"
         }
       ]
     },
@@ -212,6 +356,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "cdc.gov"
         }
       ]
     },
@@ -224,6 +377,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "cfpb.gov"
         }
       ]
     },
@@ -236,6 +398,15 @@
           "grade": "D",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "www.chase.com"
         }
       ]
     },
@@ -248,6 +419,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "cia.gov"
         }
       ]
     },
@@ -260,6 +440,15 @@
           "grade": "F",
           "tls_version": "TLS 1.2",
           "browser_group": "X25519"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": false,
+          "grade": "F",
+          "tls_version": "TLS 1.2",
+          "browser_group": "X25519",
+          "checked_host": "citi.com"
         }
       ]
     },
@@ -272,6 +461,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "citizensbank.com"
         }
       ]
     },
@@ -284,6 +482,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "cloudflare.com"
         }
       ]
     },
@@ -296,6 +503,15 @@
           "grade": "F",
           "tls_version": "TLS 1.2",
           "browser_group": "CurveP256"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": false,
+          "grade": "F",
+          "tls_version": "TLS 1.2",
+          "browser_group": "CurveP256",
+          "checked_host": "cmu.edu"
         }
       ]
     },
@@ -308,6 +524,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "coinbase.com"
         }
       ]
     },
@@ -320,6 +545,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "columbia.edu"
         }
       ]
     },
@@ -342,6 +576,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "congress.gov"
         }
       ]
     },
@@ -354,6 +597,15 @@
           "grade": "F",
           "tls_version": "TLS 1.2",
           "browser_group": "CurveP256"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "www.cornell.edu"
         }
       ]
     },
@@ -366,6 +618,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "crypto.com"
         }
       ]
     },
@@ -378,6 +639,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "defense.gov"
         }
       ]
     },
@@ -390,6 +660,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "dhs.gov"
         }
       ]
     },
@@ -402,6 +681,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "discover.com"
         }
       ]
     },
@@ -414,6 +702,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "dol.gov"
         }
       ]
     },
@@ -426,6 +723,15 @@
           "grade": "D",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": false,
+          "grade": "D",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519",
+          "checked_host": "dropbox.com"
         }
       ]
     },
@@ -438,6 +744,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "eastwestbank.com"
         }
       ]
     },
@@ -450,6 +765,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "ed.gov"
         }
       ]
     },
@@ -472,6 +796,15 @@
           "grade": "D",
           "tls_version": "TLS 1.3",
           "browser_group": "CurveP256"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "www.epa.gov"
         }
       ]
     },
@@ -484,6 +817,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "fbi.gov"
         }
       ]
     },
@@ -496,6 +838,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "fcc.gov"
         }
       ]
     },
@@ -508,6 +859,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "fdic.gov"
         }
       ]
     },
@@ -520,6 +880,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "federalreserve.gov"
         }
       ]
     },
@@ -532,6 +901,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "fidelity.com"
         }
       ]
     },
@@ -544,6 +922,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "firsthorizon.com"
         }
       ]
     },
@@ -556,6 +943,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "frostbank.com"
         }
       ]
     },
@@ -568,6 +964,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "ftc.gov"
         }
       ]
     },
@@ -580,6 +985,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "gemini.com"
         }
       ]
     },
@@ -592,6 +1006,15 @@
           "grade": "D",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": false,
+          "grade": "D",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519",
+          "checked_host": "github.com"
         }
       ]
     },
@@ -604,6 +1027,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "goldmansachs.com"
         }
       ]
     },
@@ -616,6 +1048,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "google.com"
         }
       ]
     },
@@ -628,6 +1069,15 @@
           "grade": "D",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": false,
+          "grade": "D",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519",
+          "checked_host": "harvard.edu"
         }
       ]
     },
@@ -640,6 +1090,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "huntington.com"
         }
       ]
     },
@@ -652,6 +1111,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "ibm.com"
         }
       ]
     },
@@ -664,6 +1132,15 @@
           "grade": "F",
           "tls_version": "TLS 1.2",
           "browser_group": "CurveP384"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "www.irs.gov"
         }
       ]
     },
@@ -676,6 +1153,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "justice.gov"
         }
       ]
     },
@@ -688,6 +1174,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "key.com"
         }
       ]
     },
@@ -700,6 +1195,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "kraken.com"
         }
       ]
     },
@@ -712,6 +1216,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "kucoin.com"
         }
       ]
     },
@@ -724,6 +1237,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "linkedin.com"
         }
       ]
     },
@@ -736,6 +1258,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "meta.com"
         }
       ]
     },
@@ -748,6 +1279,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "microsoft.com"
         }
       ]
     },
@@ -760,6 +1300,15 @@
           "grade": "F",
           "tls_version": "TLS 1.2",
           "browser_group": "X25519"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": false,
+          "grade": "F",
+          "tls_version": "TLS 1.2",
+          "browser_group": "X25519",
+          "checked_host": "mit.edu"
         }
       ]
     },
@@ -772,6 +1321,15 @@
           "grade": "F",
           "tls_version": "TLS 1.2",
           "browser_group": "X25519"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": false,
+          "grade": "F",
+          "tls_version": "TLS 1.2",
+          "browser_group": "X25519",
+          "checked_host": "morganstanley.com"
         }
       ]
     },
@@ -784,6 +1342,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "mtb.com"
         }
       ]
     },
@@ -796,6 +1363,15 @@
           "grade": "D",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": false,
+          "grade": "D",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519",
+          "checked_host": "nasa.gov"
         }
       ]
     },
@@ -808,6 +1384,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "navyfederal.org"
         }
       ]
     },
@@ -820,6 +1405,15 @@
           "grade": "D",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": false,
+          "grade": "D",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519",
+          "checked_host": "netflix.com"
         }
       ]
     },
@@ -832,6 +1426,15 @@
           "grade": "F",
           "tls_version": "TLS 1.2",
           "browser_group": "CurveP256"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "www.nih.gov"
         }
       ]
     },
@@ -854,6 +1457,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "nsa.gov"
         }
       ]
     },
@@ -866,6 +1478,15 @@
           "grade": "F",
           "tls_version": "TLS 1.2",
           "browser_group": "CurveP256"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "www.nvidia.com"
         }
       ]
     },
@@ -878,6 +1499,15 @@
           "grade": "D",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "www.okx.com"
         }
       ]
     },
@@ -890,6 +1520,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "oracle.com"
         }
       ]
     },
@@ -902,6 +1541,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "paypal.com"
         }
       ]
     },
@@ -914,6 +1562,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "pnc.com"
         }
       ]
     },
@@ -926,6 +1583,15 @@
           "grade": "F",
           "tls_version": "TLS 1.2",
           "browser_group": "CurveP256"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "www.princeton.edu"
         }
       ]
     },
@@ -938,6 +1604,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "reddit.com"
         }
       ]
     },
@@ -950,6 +1625,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "regions.com"
         }
       ]
     },
@@ -962,6 +1646,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "robinhood.com"
         }
       ]
     },
@@ -974,6 +1667,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "salesforce.com"
         }
       ]
     },
@@ -986,6 +1688,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "santanderbank.com"
         }
       ]
     },
@@ -998,6 +1709,15 @@
           "grade": "D",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "www.schwab.com"
         }
       ]
     },
@@ -1010,6 +1730,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "sec.gov"
         }
       ]
     },
@@ -1022,6 +1751,15 @@
           "grade": "D",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": false,
+          "grade": "D",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519",
+          "checked_host": "slack.com"
         }
       ]
     },
@@ -1034,6 +1772,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "sofi.com"
         }
       ]
     },
@@ -1056,6 +1803,15 @@
           "grade": "F",
           "tls_version": "TLS 1.2",
           "browser_group": "CurveP256"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": false,
+          "grade": "D",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519",
+          "checked_host": "www.stanford.edu"
         }
       ]
     },
@@ -1068,6 +1824,15 @@
           "grade": "D",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "www.state.gov"
         }
       ]
     },
@@ -1080,6 +1845,15 @@
           "grade": "D",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": false,
+          "grade": "D",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519",
+          "checked_host": "stripe.com"
         }
       ]
     },
@@ -1092,6 +1866,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "synchrony.com"
         }
       ]
     },
@@ -1104,6 +1887,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "td.com"
         }
       ]
     },
@@ -1116,6 +1908,15 @@
           "grade": "F",
           "tls_version": "TLS 1.2",
           "browser_group": "CurveP256"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "www.treasury.gov"
         }
       ]
     },
@@ -1128,6 +1929,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "truist.com"
         }
       ]
     },
@@ -1140,6 +1950,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "uber.com"
         }
       ]
     },
@@ -1152,6 +1971,15 @@
           "grade": "D",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "www.uchicago.edu"
         }
       ]
     },
@@ -1164,6 +1992,15 @@
           "grade": "F",
           "tls_version": "TLS 1.2",
           "browser_group": "CurveP256"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": false,
+          "grade": "F",
+          "tls_version": "TLS 1.2",
+          "browser_group": "CurveP256",
+          "checked_host": "uci.edu"
         }
       ]
     },
@@ -1176,6 +2013,15 @@
           "grade": "F",
           "tls_version": "TLS 1.2",
           "browser_group": "CurveP256"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "www.ucla.edu"
         }
       ]
     },
@@ -1188,6 +2034,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "umich.edu"
         }
       ]
     },
@@ -1200,6 +2055,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "upenn.edu"
         }
       ]
     },
@@ -1212,6 +2076,15 @@
           "grade": "D",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "www.usa.gov"
         }
       ]
     },
@@ -1224,6 +2097,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "usaa.com"
         }
       ]
     },
@@ -1236,6 +2118,15 @@
           "grade": "D",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "www.usbank.com"
         }
       ]
     },
@@ -1248,6 +2139,15 @@
           "grade": "F",
           "tls_version": "TLS 1.2",
           "browser_group": "CurveP256"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "www.usda.gov"
         }
       ]
     },
@@ -1260,6 +2160,15 @@
           "grade": "F",
           "tls_version": "TLS 1.2",
           "browser_group": "CurveP256"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "www.usps.com"
         }
       ]
     },
@@ -1272,6 +2181,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "utexas.edu"
         }
       ]
     },
@@ -1284,6 +2202,15 @@
           "grade": "F",
           "tls_version": "TLS 1.2",
           "browser_group": "CurveP256"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": false,
+          "grade": "F",
+          "tls_version": "TLS 1.2",
+          "browser_group": "CurveP256",
+          "checked_host": "va.gov"
         }
       ]
     },
@@ -1296,6 +2223,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "vanguard.com"
         }
       ]
     },
@@ -1308,6 +2244,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "wellsfargo.com"
         }
       ]
     },
@@ -1320,6 +2265,15 @@
           "grade": "D",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": false,
+          "grade": "D",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519",
+          "checked_host": "whitehouse.gov"
         }
       ]
     },
@@ -1332,6 +2286,15 @@
           "grade": "D",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": false,
+          "grade": "D",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519",
+          "checked_host": "wikipedia.org"
         }
       ]
     },
@@ -1344,6 +2307,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "www.caltech.edu"
         }
       ]
     },
@@ -1356,6 +2328,15 @@
           "grade": "F",
           "tls_version": "TLS 1.2",
           "browser_group": "CurveP256"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "www.53.com"
         }
       ]
     },
@@ -1368,6 +2349,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "www.energy.gov"
         }
       ]
     },
@@ -1380,6 +2370,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "www.noaa.gov"
         }
       ]
     },
@@ -1392,6 +2391,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "www.ssa.gov"
         }
       ]
     },
@@ -1404,6 +2412,15 @@
           "grade": "F",
           "tls_version": "TLS 1.2",
           "browser_group": "X25519"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": false,
+          "grade": "F",
+          "tls_version": "TLS 1.2",
+          "browser_group": "X25519",
+          "checked_host": "yale.edu"
         }
       ]
     },
@@ -1416,6 +2433,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "zoom.us"
         }
       ]
     }

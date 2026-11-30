@@ -24,12 +24,13 @@ var Names = map[string]string{
 
 // Target is one curated hostname.
 type Target struct {
-	Host     string `json:"host"`
-	Name     string `json:"name"`
-	Short    string `json:"short"`
-	Category string `json:"category"`
-	X        string `json:"x,omitempty"`
-	News     string `json:"news,omitempty"`
+	Host     string   `json:"host"`
+	Name     string   `json:"name"`
+	Short    string   `json:"short"`
+	Category string   `json:"category"`
+	X        string   `json:"x,omitempty"`
+	News     string   `json:"news,omitempty"`
+	Also     []string `json:"also,omitempty"`
 }
 
 // Category is the tally for one group.

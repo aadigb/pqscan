@@ -18,6 +18,7 @@ import (
 	"github.com/aadigb/pqscan/pkg/leaderboard"
 	"github.com/aadigb/pqscan/pkg/probe"
 	"github.com/aadigb/pqscan/pkg/share"
+	"github.com/aadigb/pqscan/pkg/sites"
 	"github.com/aadigb/pqscan/pkg/tranco"
 )
 
@@ -65,7 +66,9 @@ func main() {
 		go func(i int, t leaderboard.Target) {
 			defer wg.Done()
 			defer func() { <-sem }()
-			res := full.Check(ctx, t.Host)
+			res := sites.Scan(ctx, full, t.Host, t.Also)
+			// Keep the curated name as the row key so history stays on the same host.
+			res.Host = t.Host
 			res.Name = t.Name
 			res.Short = t.Short
 			res.Category = t.Category
@@ -74,7 +77,7 @@ func main() {
 			res = grade.Apply(res)
 			results[i] = res
 			if res.Status == probe.StatusOK {
-				log.Printf("  %s %s %s %s", t.Host, res.Grade, res.Browser.TLSVersion, res.Browser.Group)
+				log.Printf("  %s via %s %s %s %s", t.Host, res.CheckedHost, res.Grade, res.Browser.TLSVersion, res.Browser.Group)
 			} else {
 				log.Printf("  %s %s %s", t.Host, res.Status, res.Error)
 			}

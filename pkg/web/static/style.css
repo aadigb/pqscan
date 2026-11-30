@@ -354,6 +354,8 @@ details p { color: var(--text); font-size: .95rem; }
 .notsafe { margin-top: 1.6rem; }
 .notsafe h2 { margin-top: 0; font-size: clamp(1.35rem, 2.4vw, 1.7rem); }
 .notsafe p { max-width: 42rem; }
+.kicker.gap { margin-top: 28px; }
+.hostline { display: block; margin-top: .25rem; color: var(--muted); font-size: .78rem; }
 
 .chips { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1rem; }
 .chip {

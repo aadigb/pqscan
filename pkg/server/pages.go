@@ -32,6 +32,9 @@ func (s *Server) sitemap(w http.ResponseWriter, r *http.Request) {
 	for _, path := range []string{"/", "/learn", "/list", "/changes"} {
 		fmt.Fprintf(w, "  <url><loc>%s</loc></url>\n", xmlEscape(base+path))
 	}
+	for _, row := range s.board().Results {
+		fmt.Fprintf(w, "  <url><loc>%s</loc></url>\n", xmlEscape(base+"/site/"+row.Host))
+	}
 	fmt.Fprintf(w, "</urlset>\n")
 }
 
