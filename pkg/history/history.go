@@ -6,7 +6,7 @@ import (
 	"sort"
 	"time"
 
-	"github.com/aadigb/pqscan/internal/probe"
+	"github.com/aadigb/pqscan/pkg/probe"
 )
 
 // Snapshot is one day's measurement.

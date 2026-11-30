@@ -213,7 +213,7 @@ On Vercel, that push to `main` starts a new production deploy. The function comp
 
 ## Layout
 
-Pages are server-rendered so the Open Graph tags are in the first HTML response. Static files live in `internal/web` and are embedded in the binary. The Open Graph card is drawn with the [Inter](https://github.com/rsms/inter) font, which is under the SIL Open Font License (`internal/og/fonts/OFL.txt`).
+Pages are server-rendered so the Open Graph tags are in the first HTML response. Static files live in `pkg/web` and are embedded in the binary. The Open Graph card is drawn with the [Inter](https://github.com/rsms/inter) font, which is under the SIL Open Font License (`pkg/og/fonts/OFL.txt`).
 
 ## License
 

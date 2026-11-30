@@ -7,7 +7,7 @@ import (
 	"sort"
 	"time"
 
-	"github.com/aadigb/pqscan/internal/probe"
+	"github.com/aadigb/pqscan/pkg/probe"
 )
 
 // Order is the category order on the page.

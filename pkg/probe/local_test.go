@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/aadigb/pqscan/internal/safety"
+	"github.com/aadigb/pqscan/pkg/safety"
 )
 
 func testCert(t *testing.T) tls.Certificate {

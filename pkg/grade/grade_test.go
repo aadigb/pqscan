@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/aadigb/pqscan/internal/probe"
+	"github.com/aadigb/pqscan/pkg/probe"
 )
 
 func okResult() probe.Result {
