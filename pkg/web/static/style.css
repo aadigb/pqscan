@@ -351,6 +351,9 @@ details p { color: var(--text); font-size: .95rem; }
 .site-footer a { text-decoration: none; }
 .site-footer .dot { margin: 0 .4rem; }
 .credit { margin-top: .8rem; }
+.notsafe { margin-top: 1.6rem; }
+.notsafe h2 { margin-top: 0; font-size: clamp(1.35rem, 2.4vw, 1.7rem); }
+.notsafe p { max-width: 42rem; }
 
 .chips { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1rem; }
 .chip {

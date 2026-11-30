@@ -88,7 +88,7 @@ func New(cfg Config) (*Server, error) {
 		pages:    map[string]*template.Template{},
 		targets:  map[string]leaderboard.Target{},
 	}
-	for _, name := range []string{"home.html", "result.html", "changes.html", "message.html", "list.html", "learn.html", "compare.html"} {
+	for _, name := range []string{"home.html", "result.html", "changes.html", "message.html", "list.html", "learn.html"} {
 		t, err := template.New("layout.html").Funcs(templateFuncs).ParseFS(web.Files, "templates/layout.html", "templates/"+name)
 		if err != nil {
 			return nil, err
@@ -103,7 +103,6 @@ func New(cfg Config) (*Server, error) {
 	s.mux.HandleFunc("GET /{$}", s.home)
 	s.mux.HandleFunc("GET /changes", s.changes)
 	s.mux.HandleFunc("GET /learn", s.learn)
-	s.mux.HandleFunc("GET /compare", s.comparePage)
 	s.mux.HandleFunc("GET /list", s.listPage)
 	s.mux.HandleFunc("POST /list", s.listPage)
 	s.mux.HandleFunc("GET /badge/{file}", s.badge)
@@ -252,10 +251,6 @@ func (s *Server) ogImage(w http.ResponseWriter, r *http.Request) {
 	}
 	if file == "learn.png" {
 		s.writeCard(w, og.Card{Host: "Is it", Line: "quantum-safe?", Accent: "quantum-safe?", Sub: "what the word means"}, "learn")
-		return
-	}
-	if file == "compare.png" {
-		s.writeCard(w, og.Card{Host: "How this check", Line: "compares", Sub: "and where others do more"}, "compare")
 		return
 	}
 	host := strings.TrimSuffix(file, ".png")
