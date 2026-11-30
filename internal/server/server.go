@@ -34,7 +34,11 @@ import (
 
 // Config is process configuration. The Surplus key stays on the server.
 type Config struct {
-	DataDir      string
+	DataDir string
+	// DataFS, when set, is the only place scan JSON is read. The server never
+	// writes it. Vercel uses the embedded copy because the function has no
+	// durable disk.
+	DataFS       fs.FS
 	PublicURL    string
 	TrustProxy   bool
 	SurplusKey   string
@@ -48,6 +52,7 @@ type Config struct {
 // Server serves HTML and JSON.
 type Server struct {
 	cfg        Config
+	data       fs.FS
 	checker    *probe.Checker
 	news       *news.Fetcher
 	explain    explain.Service
@@ -78,6 +83,7 @@ func New(cfg Config) (*Server, error) {
 	}
 	s := &Server{
 		cfg:        cfg,
+		data:       cfg.DataFS,
 		checker:    cfg.Checker,
 		news:       &news.Fetcher{},
 		explain:    explain.Service{Key: strings.TrimSpace(cfg.SurplusKey), Model: cfg.SurplusModel, BaseURL: cfg.SurplusBase},
@@ -547,29 +553,43 @@ func (s *Server) base(r *http.Request) string {
 
 func (s *Server) board() leaderboard.File {
 	var f leaderboard.File
-	_, _ = leaderboard.ReadJSON(filepath.Join(s.cfg.DataDir, "leaderboard.json"), &f)
+	s.loadJSON("leaderboard.json", &f)
 	return f
 }
 
 func (s *Server) switchFile() leaderboard.SwitchFile {
 	var f leaderboard.SwitchFile
-	_, _ = leaderboard.ReadJSON(filepath.Join(s.cfg.DataDir, "switch.json"), &f)
+	s.loadJSON("switch.json", &f)
 	return f
 }
 
 func (s *Server) switchHistory() []leaderboard.SwitchPoint {
 	var pts []leaderboard.SwitchPoint
-	_, _ = leaderboard.ReadJSON(filepath.Join(s.cfg.DataDir, "switch_history.json"), &pts)
+	s.loadJSON("switch_history.json", &pts)
 	return pts
 }
 
 func (s *Server) history() history.File {
 	var f history.File
-	_, _ = leaderboard.ReadJSON(filepath.Join(s.cfg.DataDir, "history.json"), &f)
+	s.loadJSON("history.json", &f)
 	if f.Hosts == nil {
 		f.Hosts = map[string]history.Host{}
 	}
 	return f
+}
+
+// loadJSON reads a scan file from the embedded FS or from DataDir.
+// Missing files leave v untouched. Nothing is written.
+func (s *Server) loadJSON(name string, v any) {
+	if s.data != nil {
+		b, err := fs.ReadFile(s.data, name)
+		if err != nil || len(b) == 0 {
+			return
+		}
+		_ = json.Unmarshal(b, v)
+		return
+	}
+	_, _ = leaderboard.ReadJSON(filepath.Join(s.cfg.DataDir, name), v)
 }
 
 func (s *Server) names() map[string]string {
@@ -590,6 +610,21 @@ func (s *Server) target(host string) (leaderboard.Target, bool) {
 }
 
 func (s *Server) targetMap() map[string]leaderboard.Target {
+	if s.data != nil {
+		s.mu.Lock()
+		defer s.mu.Unlock()
+		if len(s.targets) > 0 {
+			return s.targets
+		}
+		var list []leaderboard.Target
+		s.loadJSON("targets.json", &list)
+		m := map[string]leaderboard.Target{}
+		for _, t := range list {
+			m[t.Host] = t
+		}
+		s.targets = m
+		return m
+	}
 	path := filepath.Join(s.cfg.DataDir, "targets.json")
 	info, err := os.Stat(path)
 	s.mu.Lock()
