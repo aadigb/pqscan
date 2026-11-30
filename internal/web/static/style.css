@@ -1,10 +1,10 @@
 :root {
   --bg: #fff;
   --text: #222;
-  --muted: #8a8a8a;
-  --faint: #a3a3a3;
+  --muted: #3d3d3d;
+  --faint: #454545;
   --border: #ddd;
-  --accent: #1976d2;
+  --accent: #0b57c0;
   --yes: #1b7f3b;
   --no: #c62828;
   --amber: #b86e00;
@@ -22,7 +22,21 @@ body {
 }
 a { color: var(--accent); }
 img, svg { max-width: 100%; }
-button, input { font: inherit; }
+button, input, textarea { font: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -48px;
+  background: #fff;
+  color: var(--accent);
+  padding: 8px 12px;
+  z-index: 2;
+}
+.skip:focus { top: 12px; }
 
 .sr {
   position: absolute;

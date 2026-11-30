@@ -287,6 +287,14 @@ func (s *Server) ogImage(w http.ResponseWriter, r *http.Request) {
 		s.writeCard(w, og.HomeCard(), "home")
 		return
 	}
+	if file == "leaderboard.png" {
+		s.writeCard(w, s.leaderboardCard(), "leaderboard")
+		return
+	}
+	if file == "list.png" {
+		s.writeCard(w, s.listCard(r), "list|"+r.URL.RawQuery)
+		return
+	}
 	host := strings.TrimSuffix(file, ".png")
 	res, _, code := s.measure(r.Context(), host, false, clientIP(r, s.cfg.TrustProxy))
 	if code == http.StatusBadRequest {

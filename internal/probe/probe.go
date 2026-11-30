@@ -83,6 +83,8 @@ type Result struct {
 	Browser         Outcome   `json:"browser"`
 	BrowserFallback bool      `json:"browser_fallback,omitempty"`
 	PQOnly          Outcome   `json:"pq_only"`
+	GroupsAccepted  []string  `json:"groups_accepted,omitempty"`
+	KeyShareNote    string    `json:"key_share_note,omitempty"`
 	Legacy10        string    `json:"legacy_tls10,omitempty"`
 	Legacy11        string    `json:"legacy_tls11,omitempty"`
 	CertSignature   string    `json:"cert_signature,omitempty"`
@@ -264,10 +266,31 @@ func (c *Checker) probe(ctx context.Context, host, addr string, forceSkip bool) 
 		if browser.Error != "" {
 			res.Error = browser.Error
 		} else {
-			res.Error = "TLS handshake failed"
+			res.Error = "The handshake failed."
+		}
+		return res
+	}
+	// Extra measurements only after a normal handshake worked, so a dead host
+	// is not probed seven more times. Failures here are omitted, not guessed.
+	for _, id := range PQCurves {
+		out, _, _ := c.handshake(ctx, addr, singleGroupConfig(host, skip, id))
+		if out.OK && out.GroupPQ {
+			res.GroupsAccepted = append(res.GroupsAccepted, out.Group)
 		}
 	}
+	res.KeyShareNote = c.peekKeyShare(ctx, addr, host)
 	return res
+}
+
+func singleGroupConfig(host string, skip bool, id tls.CurveID) *tls.Config {
+	return &tls.Config{
+		ServerName:         host,
+		MinVersion:         tls.VersionTLS13,
+		MaxVersion:         tls.VersionTLS13,
+		CurvePreferences:   []tls.CurveID{id},
+		NextProtos:         []string{"h2", "http/1.1"},
+		InsecureSkipVerify: skip,
+	}
 }
 
 func browserConfig(host string, skip bool) *tls.Config {
@@ -405,21 +428,21 @@ func cleanErr(err error) string {
 		return ""
 	}
 	if errors.Is(err, context.DeadlineExceeded) {
-		return "timed out"
+		return "The handshake timed out. The server may be slow, or this network can't reach it."
 	}
 	var ne net.Error
 	if errors.As(err, &ne) && ne.Timeout() {
-		return "timed out"
+		return "The handshake timed out. The server may be slow, or this network can't reach it."
 	}
 	msg := err.Error()
 	switch {
 	case strings.Contains(msg, "certificate"):
-		return "certificate was not trusted"
+		return "The certificate was not trusted."
 	case strings.Contains(msg, "handshake failure"), strings.Contains(msg, "protocol version"):
-		return "handshake failed"
+		return "The server rejected the handshake."
 	case strings.Contains(msg, "no such host"):
-		return "no such host"
+		return "No DNS record for that name."
 	default:
-		return "connection failed"
+		return "The connection failed."
 	}
 }
