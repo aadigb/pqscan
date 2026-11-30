@@ -10,6 +10,7 @@
     <div><button type="submit">Check the list</button></div>
   </form>
   {{if .Err}}<p class="sub">{{.Err}}</p>{{end}}
+  {{if .ShareURL}}<p class="trust"><a href="{{.ShareURL}}">Share this list on X →</a></p>{{end}}
   {{if .Rows}}
   <div class="grid" style="margin-top:1.6rem">
     {{range .Rows}}

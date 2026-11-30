@@ -3,6 +3,7 @@
 package share
 
 import (
+	"fmt"
 	"net/url"
 	"regexp"
 	"strings"
@@ -27,15 +28,50 @@ func Nag(handle, host, permalink string, safe bool) (string, bool) {
 	if h == "" || safe || host == "" || permalink == "" {
 		return "", false
 	}
-	return "@" + h + " why isn't " + host + " quantum-safe yet? " + permalink, true
+	return fit("@"+h+" why isn't "+host+" quantum-safe yet?", permalink), true
 }
 
-// Blurb is the share text for a finished verdict.
+// Blurb is the share text for a finished verdict. It stays under 280 characters
+// including the permalink.
 func Blurb(host, permalink string, safe bool) string {
 	if safe {
-		return host + " is quantum-safe. Check yours: " + permalink
+		return fit(host+" IS quantum-safe. Hybrid key exchange on this edge.", permalink)
 	}
-	return host + " is NOT quantum-safe. Recorded traffic could be decrypted later if a large enough quantum computer is built. Check yours: " + permalink
+	return fit(host+" is NOT quantum-safe. Classical key exchange on this edge.", permalink)
+}
+
+// Wall is the leaderboard share. Counts must come from a real scan.
+func Wall(safe, total int, permalink string) string {
+	return fit(fmt.Sprintf("%d of %d finished scans negotiated a hybrid. See the wall.", safe, total), permalink)
+}
+
+// List is the share text for a list the caller just checked.
+func List(safe, total int, permalink string) string {
+	return fit(fmt.Sprintf("%d of %d on this list are quantum-safe.", safe, total), permalink)
+}
+
+func fit(text, permalink string) string {
+	if permalink == "" {
+		if len(text) > 280 {
+			return text[:279] + "…"
+		}
+		return text
+	}
+	budget := 280 - 1 - len(permalink)
+	if budget < 16 {
+		if len(permalink) <= 280 {
+			return permalink
+		}
+		return permalink[:280]
+	}
+	if len(text) > budget {
+		text = strings.TrimSpace(text[:budget-1]) + "…"
+	}
+	out := text + " " + permalink
+	if len(out) > 280 {
+		return out[:280]
+	}
+	return out
 }
 
 // Intent is an X web intent for text.

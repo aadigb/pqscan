@@ -52,6 +52,8 @@
   <dl class="facts">
     <div><dt>Browser-like</dt><dd>{{.Result.Browser.TLSVersion}} · {{.Result.Browser.Group}}{{if .Result.Browser.Cipher}} · {{.Result.Browser.Cipher}}{{end}}</dd></div>
     <div><dt>Post-quantum only</dt><dd>{{if .Result.PQOnly.OK}}accepted {{.Result.PQOnly.Group}}{{else}}not accepted{{if .Result.PQOnly.Error}} · {{.Result.PQOnly.Error}}{{end}}{{end}}</dd></div>
+    {{if .Result.GroupsAccepted}}<div><dt>Accepted alone</dt><dd>{{range $i, $g := .Result.GroupsAccepted}}{{if $i}}, {{end}}{{$g}}{{end}}</dd></div>{{end}}
+    {{if .Result.KeyShareNote}}<div><dt>Key share</dt><dd>{{.Result.KeyShareNote}}</dd></div>{{end}}
     <div><dt>TLS 1.0</dt><dd>{{.Result.Legacy10}}</dd></div>
     <div><dt>TLS 1.1</dt><dd>{{.Result.Legacy11}}</dd></div>
     <div><dt>Certificate</dt><dd>{{if .Result.CertSignature}}{{.Result.CertSignature}}{{else}}not recorded{{end}}{{if .Result.CertPublicKey}} · key {{.Result.CertPublicKey}}{{end}}</dd></div>

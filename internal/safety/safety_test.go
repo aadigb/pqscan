@@ -46,7 +46,6 @@ func TestNormalizeRejectsInternalAndIPs(t *testing.T) {
 		"singlelabel",
 		"https://user:pass@chase.com/",
 		"https://chase.com:8443/",
-		"https://chase.com/path",
 		"chase.com:22",
 		"0.0.0.0",
 		"::ffff:127.0.0.1",
@@ -58,8 +57,24 @@ func TestNormalizeRejectsInternalAndIPs(t *testing.T) {
 	if err != nil || got != "chase.com" {
 		t.Fatalf("chase.com. => %q %v", got, err)
 	}
-	if _, err = Normalize("https://www.Chase.com/login"); err == nil {
-		t.Fatal("path should fail")
+	got, err = Normalize("https://www.Chase.com/login?x=1#top")
+	if err != nil || got != "www.chase.com" {
+		t.Fatalf("pasted url => %q %v", got, err)
+	}
+	got, err = Normalize("HTTPS://CHASE.COM:443/")
+	if err != nil || got != "chase.com" {
+		t.Fatalf("port 443 url => %q %v", got, err)
+	}
+	if _, err = Normalize("https://chase.com:8443/"); err != ErrPort {
+		t.Fatalf("bad port: %v", err)
+	}
+	got, err = Normalize("münchen.de")
+	if err != nil || got != "xn--mnchen-3ya.de" {
+		t.Fatalf("idn => %q %v", got, err)
+	}
+	got, err = Normalize("xn--mnchen-3ya.de.")
+	if err != nil || got != "xn--mnchen-3ya.de" {
+		t.Fatalf("punycode => %q %v", got, err)
 	}
 	got, err = Normalize("https://WWW.Chase.com")
 	if err != nil || got != "www.chase.com" {

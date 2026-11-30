@@ -4,6 +4,7 @@ package og
 
 import (
 	"bytes"
+	"fmt"
 	"image"
 	"image/color"
 	"image/draw"
@@ -53,6 +54,7 @@ type Card struct {
 	Host   string
 	Line   string
 	Accent string
+	Sub    string
 }
 
 // RenderPNG draws a 1200x630 card.
@@ -87,6 +89,13 @@ func RenderPNG(card Card) ([]byte, error) {
 	hostY := 300
 	drawCenteredAt(img, hostFace, hostSize, card.Host, cx, hostY, ink)
 	drawAccentLine(img, hostFace, lineSize, card.Line, card.Accent, cx, hostY+86)
+	if card.Sub != "" {
+		subSize := 28.0
+		for subSize > 18 && measure(faceReg, subSize, card.Sub) > frame.Dx()-160 {
+			subSize -= 2
+		}
+		drawCenteredAt(img, faceReg, subSize, card.Sub, cx, hostY+156, muted)
+	}
 
 	footer := "pqscan"
 	drawCenteredAt(img, faceReg, 22, footer, cx, frame.Max.Y-36, blue)
@@ -168,7 +177,30 @@ func drawCentered(img *image.RGBA, f *opentype.Font, size float64, s string, box
 	x := box.Min.X + (box.Dx()-w)/2
 	y := box.Min.Y + (box.Dy()+int(size*0.72))/2
 	drawText(img, f, size, x, y, s, col)
-	_ = muted
+}
+
+// LeaderboardCard uses counts from a finished scan. total 0 means there is no scan.
+func LeaderboardCard(safe, total int, sub string) Card {
+	if total <= 0 {
+		return Card{Host: "pqscan", Line: "no scan yet"}
+	}
+	return Card{
+		Host:   fmt.Sprintf("%d of %d", safe, total),
+		Line:   "negotiated a hybrid",
+		Accent: "",
+		Sub:    sub,
+	}
+}
+
+// ListCard summarizes one list the server actually checked.
+func ListCard(safe, total int) Card {
+	if total <= 0 {
+		return Card{Host: "check a list", Line: "up to 20 hostnames"}
+	}
+	return Card{
+		Host: fmt.Sprintf("%d of %d", safe, total),
+		Line: "on this list are hybrid",
+	}
 }
 
 func dashedRect(img *image.RGBA, r image.Rectangle, col color.Color, dash, gap, thick int) {

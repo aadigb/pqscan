@@ -14,16 +14,17 @@ import (
 	"net/url"
 	"strings"
 	"time"
-	"unicode"
+
+	"golang.org/x/net/idna"
 )
 
 const publicOnly = "pqscan only checks public hostnames"
 
 var (
 	ErrPublicOnly = errors.New(publicOnly)
-	ErrNotFound   = errors.New("no such host")
-	ErrBadName    = errors.New("that is not a hostname")
-	ErrPort       = errors.New("pqscan only checks port 443")
+	ErrNotFound   = errors.New("No DNS record for that name.")
+	ErrBadName    = errors.New("That doesn't look like a hostname.")
+	ErrPort       = errors.New("pqscan only checks port 443.")
 )
 
 // Resolver is the subset of net.Resolver the checker uses. Tests stub it.
@@ -35,7 +36,7 @@ type Resolver interface {
 // It does not resolve anything.
 func Normalize(raw string) (string, error) {
 	s := strings.TrimSpace(raw)
-	if s == "" || len(s) > 253 || len(raw) > 300 {
+	if s == "" || len(raw) > 2048 {
 		return "", ErrBadName
 	}
 	if strings.ContainsAny(s, " \t\r\n") || strings.ContainsRune(s, 0) {
@@ -54,15 +55,10 @@ func Normalize(raw string) (string, error) {
 		if u.User != nil {
 			return "", ErrPublicOnly
 		}
-		if u.Path != "" && u.Path != "/" {
-			return "", ErrBadName
-		}
-		if u.RawQuery != "" || u.Fragment != "" {
-			return "", ErrBadName
-		}
 		if u.Port() != "" && u.Port() != "443" {
 			return "", ErrPort
 		}
+		// A pasted URL is the hostname people meant. The path is not part of the TLS check.
 		s = u.Hostname()
 	}
 	s = strings.TrimSuffix(strings.ToLower(strings.TrimSpace(s)), ".")
@@ -81,11 +77,11 @@ func Normalize(raw string) (string, error) {
 	if net.ParseIP(s) != nil {
 		return "", ErrPublicOnly
 	}
-	for _, r := range s {
-		if r > unicode.MaxASCII {
-			return "", ErrBadName
-		}
+	ascii, err := idna.Lookup.ToASCII(s)
+	if err != nil || ascii == "" {
+		return "", ErrBadName
 	}
+	s = strings.TrimSuffix(strings.ToLower(ascii), ".")
 	if !validDNS(s) || blockedName(s) {
 		return "", ErrPublicOnly
 	}

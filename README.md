@@ -2,7 +2,48 @@
 
 Is your bank quantum-safe?
 
-pqscan connects to a public hostname on port 443 and reports what the TLS handshake actually negotiated. A **yes** means a Chrome-like client negotiated a hybrid post-quantum key exchange on that one edge. A **no** means the handshake was classical, so traffic recorded from that visit could be decrypted later if a large enough quantum computer is ever built.
+One handshake. A straight answer.
+
+![pqscan home: is your bank quantum-safe, and 62.5 percent of finished Tranco handshakes negotiated a hybrid](docs/hero.png)
+
+**30 Nov 2026:** 77 of 114 curated banks, exchanges, agencies, and schools negotiated a hybrid. On the Tranco top 500 (list 648JX, 29 Nov 2026), 222 of 355 finished handshakes did too (62.5%). Chase did not.
+
+pqscan connects to port 443 and reports the key exchange the handshake actually negotiated. A yes is a hybrid post-quantum group on that one edge. A no is classical, so traffic from that visit could be decrypted later if a large enough quantum computer is ever built. The grade is not a model.
+
+## How it works
+
+Paste a hostname, or a URL (`https://chase.com/login` is fine). pqscan does the TLS handshakes, grades the result, and links a permalink with a share card. The wall is the daily scan of a fixed list. Nothing you look up is written to disk.
+
+## How to run
+
+Go 1.27 or newer:
+
+```bash
+go test ./...
+go run ./cmd/pqscan
+```
+
+Open http://localhost:8080. `go test -short ./...` skips the two live handshakes. Deploy notes are further down. This repo does not deploy itself.
+
+## How grading works
+
+| Grade | Meaning |
+| --- | --- |
+| A | Browser-like client got a hybrid. TLS 1.0 and 1.1 did not complete. |
+| B | Browser-like client got a hybrid, and TLS 1.0 or 1.1 still completed. |
+| C | A hybrid worked only when it was the only thing offered. |
+| D | TLS 1.3, classical key exchange. |
+| F | The best finished handshake was older than TLS 1.3. |
+
+A failed handshake is not a grade.
+
+## Limitations
+
+One IP, one edge, one network location, port 443, key exchange only. Another city, app, or mail server can differ. Not a security audit. Certificates are still classical almost everywhere; that signature does not decrypt recorded traffic.
+
+## Corrections
+
+If a result is wrong, open an issue: https://github.com/aadigb/pqscan/issues/new
 
 There is no model in the verdict. The optional Explain button is off unless you set an API key, and it is not allowed to change the grade.
 
@@ -16,6 +57,8 @@ Every check is a real handshake. Nothing is inferred from a vendor list.
 | Post-quantum only | `X25519MLKEM768`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024` | Can the server do a hybrid at all? |
 | Legacy | TLS 1.0, then TLS 1.1, Go's default cipher suites | Does this edge still answer old TLS? |
 | Certificate | Leaf signature and public key | Still classical, almost everywhere |
+| Each hybrid alone | One of the three hybrids, by itself | Which hybrids this edge will actually negotiate |
+| Key share | Hybrid groups advertised, only an X25519 key share sent | Did the server HelloRetryRequest, or pick X25519 immediately? |
 
 Go 1.26+ implements all three hybrids in `crypto/tls`. This repo is built with Go 1.27.
 
@@ -23,21 +66,7 @@ The browser-like offer is the hybrid Chrome has shipped since late 2024, plus th
 
 Old TLS probes do not offer RC4 or export ciphers. A server that only speaks those will look like it rejected TLS 1.0.
 
-### Grades
-
-| Grade | Meaning |
-| --- | --- |
-| A | Browser got a hybrid. TLS 1.0 and 1.1 did not complete. |
-| B | Browser got a hybrid, and TLS 1.0 or 1.1 still completed. |
-| C | The post-quantum-only probe worked, but the browser-like probe got a classical group. |
-| D | TLS 1.3 with a classical key exchange. |
-| F | The best finished handshake was worse than TLS 1.3. |
-
-A failed handshake is not a grade and is not counted as classical.
-
-### What it does not check
-
-One IP, one edge, port 443, key exchange only. Not the mobile app, not mail, not a second city, not the certificate's long-term signature migration, not a security audit. The certificate line is there because people mix it up with the key exchange: a classical signature does not let an attacker decrypt recorded traffic. The harvest-now risk is the key exchange.
+A failed handshake is not a grade and is not counted as classical. The "accepted alone" line and the key-share note are extra measurements. If either one cannot be parsed, it is left off the page rather than filled in.
 
 ## Doomsday clock
 

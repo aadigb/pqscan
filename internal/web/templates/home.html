@@ -1,7 +1,7 @@
 {{define "page"}}
 <section class="frame">
-  <span class="bracket tl"></span><span class="bracket tr"></span>
-  <span class="bracket bl"></span><span class="bracket br"></span>
+  <span class="bracket tl" aria-hidden="true"></span><span class="bracket tr" aria-hidden="true"></span>
+  <span class="bracket bl" aria-hidden="true"></span><span class="bracket br" aria-hidden="true"></span>
   <a class="logo" href="/"><span class="mark">pq</span> pqscan</a>
   <h1>is your bank<br><span>quantum-safe?</span></h1>
   <p class="sub">One handshake. A straight answer. Then the ones that still fail.</p>
@@ -13,6 +13,7 @@
     <p class="hint">press enter · port 443 · one edge</p>
   </form>
   <p class="trust">Public hostnames only. Lookups stay in memory for a few minutes, then they're gone. Not a security audit.</p>
+  {{if .ShareURL}}<p class="trust"><a href="{{.ShareURL}}">Share the wall on X →</a></p>{{end}}
 </section>
 
 <section class="section" id="switch">

@@ -7,9 +7,13 @@ import (
 	"strings"
 	"sync"
 
+	"net/url"
+
 	"github.com/aadigb/pqscan/internal/grade"
+	"github.com/aadigb/pqscan/internal/og"
 	"github.com/aadigb/pqscan/internal/probe"
 	"github.com/aadigb/pqscan/internal/safety"
+	"github.com/aadigb/pqscan/internal/share"
 )
 
 func present(res probe.Result) probe.Result {
@@ -21,9 +25,10 @@ func present(res probe.Result) probe.Result {
 
 type listView struct {
 	Page
-	Raw  string
-	Err  string
-	Rows []cardView
+	Raw      string
+	Err      string
+	Rows     []cardView
+	ShareURL string
 }
 
 func (s *Server) listPage(w http.ResponseWriter, r *http.Request) {
@@ -31,18 +36,23 @@ func (s *Server) listPage(w http.ResponseWriter, r *http.Request) {
 		Title: "Check a list",
 		Desc:  "Up to 20 public hostnames. Same handshake as a single check.",
 	}}
+	raw := ""
 	if r.Method == http.MethodGet {
-		s.render(w, "list.html", view)
-		return
+		raw = r.URL.Query().Get("hosts")
+	} else {
+		r.Body = http.MaxBytesReader(w, r.Body, 5000)
+		if err := r.ParseForm(); err != nil {
+			view.Err = "That form could not be read."
+			s.render(w, "list.html", view)
+			return
+		}
+		raw = r.PostFormValue("hosts")
 	}
-	r.Body = http.MaxBytesReader(w, r.Body, 5000)
-	if err := r.ParseForm(); err != nil {
-		view.Err = "That form could not be read."
-		s.render(w, "list.html", view)
-		return
-	}
-	raw := r.PostFormValue("hosts")
 	view.Raw = raw
+	if strings.TrimSpace(raw) == "" {
+		s.render(w, "list.html", view)
+		return
+	}
 	if len(raw) > 4000 {
 		view.Err = "That list is too long."
 		s.render(w, "list.html", view)
@@ -65,8 +75,58 @@ func (s *Server) listPage(w http.ResponseWriter, r *http.Request) {
 		rows = append(rows, cardView{Host: b, Word: "SKIP", Meta: "not a public hostname", Href: "/"})
 	}
 	view.Rows = rows
+	safe, total := 0, 0
+	var names []string
+	for _, row := range rows {
+		if row.Word != "YES" && row.Word != "NO" {
+			continue
+		}
+		total++
+		names = append(names, row.Host)
+		if row.Safe {
+			safe++
+		}
+	}
+	if total > 0 {
+		q := url.QueryEscape(strings.Join(names, ","))
+		link := s.base(r) + "/list?hosts=" + q
+		view.Canonical = link
+		view.OGImage = s.base(r) + "/og/list.png?hosts=" + q
+		view.OGAlt = fmt.Sprintf("%d of %d on this list are quantum-safe", safe, total)
+		view.ShareURL = share.Intent(share.List(safe, total, link))
+	}
 	w.Header().Set("Cache-Control", "no-store")
 	s.render(w, "list.html", view)
+}
+
+func (s *Server) leaderboardCard() og.Card {
+	board := s.board()
+	sw := s.switchFile()
+	sub := ""
+	if sw.PctKnown {
+		sub = fmt.Sprintf("Tranco top %d: %.1f%% of finished handshakes", sw.Depth, sw.Pct)
+	}
+	return og.LeaderboardCard(board.QuantumSafe, board.Completed, sub)
+}
+
+func (s *Server) listCard(r *http.Request) og.Card {
+	hosts, _, err := splitHosts(r.URL.Query().Get("hosts"))
+	if err != nil || len(hosts) == 0 {
+		return og.ListCard(0, 0)
+	}
+	safe, total := 0, 0
+	for _, host := range hosts {
+		res, _, code := s.measure(r.Context(), host, false, clientIP(r, s.cfg.TrustProxy))
+		if code != http.StatusOK || res.Status != probe.StatusOK {
+			continue
+		}
+		res = present(res)
+		total++
+		if res.QuantumSafe {
+			safe++
+		}
+	}
+	return og.ListCard(safe, total)
 }
 
 func splitHosts(raw string) (good []string, bad []string, err error) {

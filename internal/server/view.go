@@ -14,6 +14,7 @@ import (
 	"github.com/aadigb/pqscan/internal/leaderboard"
 	"github.com/aadigb/pqscan/internal/news"
 	"github.com/aadigb/pqscan/internal/probe"
+	"github.com/aadigb/pqscan/internal/share"
 )
 
 var templateFuncs = template.FuncMap{
@@ -52,6 +53,7 @@ type homeView struct {
 	QuantumSafe int
 	FailedN     int
 	Targets     int
+	ShareURL    string
 }
 
 type switchView struct {
@@ -148,6 +150,11 @@ func homeData(base string, board leaderboard.File, sw leaderboard.SwitchFile, pt
 		QuantumSafe: board.QuantumSafe,
 		FailedN:     board.Failed,
 		Targets:     board.Targets,
+	}
+	if board.Completed > 0 {
+		v.OGImage = base + "/og/leaderboard.png"
+		v.OGAlt = fmt.Sprintf("%d of %d negotiated a hybrid", board.QuantumSafe, board.Completed)
+		v.ShareURL = share.Intent(share.Wall(board.QuantumSafe, board.Completed, base+"/"))
 	}
 	for _, c := range board.Categories {
 		ratio := fmt.Sprintf("%d of %d", c.QuantumSafe, c.Completed)

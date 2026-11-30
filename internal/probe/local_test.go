@@ -12,6 +12,7 @@ import (
 	"io"
 	"math/big"
 	"net"
+	"strings"
 	"testing"
 	"time"
 
@@ -91,6 +92,12 @@ func TestLocalHybridNegotiated(t *testing.T) {
 	if res.CertSignature == "" {
 		t.Fatal("missing cert signature")
 	}
+	if len(res.GroupsAccepted) != 1 || res.GroupsAccepted[0] != "X25519MLKEM768" {
+		t.Fatalf("groups accepted alone: %v", res.GroupsAccepted)
+	}
+	if res.KeyShareNote == "" || !strings.Contains(res.KeyShareNote, "X25519") {
+		t.Fatalf("key share note: %q", res.KeyShareNote)
+	}
 }
 
 func TestLocalClassicalOnly(t *testing.T) {
@@ -111,6 +118,9 @@ func TestLocalClassicalOnly(t *testing.T) {
 	}
 	if res.Browser.TLSVersion != "TLS 1.3" && res.Browser.TLSVersion != "TLS 1.2" {
 		t.Fatalf("version %s", res.Browser.TLSVersion)
+	}
+	if len(res.GroupsAccepted) != 0 {
+		t.Fatalf("classical server accepted a hybrid alone: %v", res.GroupsAccepted)
 	}
 }
 
