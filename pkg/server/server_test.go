@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/aadigb/pqscan/internal/explain"
-	"github.com/aadigb/pqscan/internal/probe"
+	"github.com/aadigb/pqscan/pkg/explain"
+	"github.com/aadigb/pqscan/pkg/probe"
 )
 
 func TestHomeBlocksPrivateAndLeavesExplainOff(t *testing.T) {

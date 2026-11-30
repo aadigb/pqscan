@@ -15,8 +15,8 @@ import (
 	"github.com/openai/openai-go"
 	"github.com/openai/openai-go/option"
 
-	"github.com/aadigb/pqscan/internal/news"
-	"github.com/aadigb/pqscan/internal/probe"
+	"github.com/aadigb/pqscan/pkg/news"
+	"github.com/aadigb/pqscan/pkg/probe"
 )
 
 const systemPrompt = `You explain a finished TLS measurement to a non-expert.

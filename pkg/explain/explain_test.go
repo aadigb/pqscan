@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/aadigb/pqscan/internal/news"
-	"github.com/aadigb/pqscan/internal/probe"
+	"github.com/aadigb/pqscan/pkg/news"
+	"github.com/aadigb/pqscan/pkg/probe"
 )
 
 func sample() probe.Result {

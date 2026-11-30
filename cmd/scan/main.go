@@ -13,12 +13,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/aadigb/pqscan/internal/grade"
-	"github.com/aadigb/pqscan/internal/history"
-	"github.com/aadigb/pqscan/internal/leaderboard"
-	"github.com/aadigb/pqscan/internal/probe"
-	"github.com/aadigb/pqscan/internal/share"
-	"github.com/aadigb/pqscan/internal/tranco"
+	"github.com/aadigb/pqscan/pkg/grade"
+	"github.com/aadigb/pqscan/pkg/history"
+	"github.com/aadigb/pqscan/pkg/leaderboard"
+	"github.com/aadigb/pqscan/pkg/probe"
+	"github.com/aadigb/pqscan/pkg/share"
+	"github.com/aadigb/pqscan/pkg/tranco"
 )
 
 func main() {

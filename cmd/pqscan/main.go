@@ -6,7 +6,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/aadigb/pqscan/internal/server"
+	"github.com/aadigb/pqscan/pkg/server"
 )
 
 func main() {

@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/aadigb/pqscan/internal/probe"
+	"github.com/aadigb/pqscan/pkg/probe"
 )
 
 func snap(day, status string, safe bool) Snapshot {

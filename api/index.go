@@ -11,8 +11,8 @@ import (
 	"time"
 
 	"github.com/aadigb/pqscan/data"
-	"github.com/aadigb/pqscan/internal/probe"
-	"github.com/aadigb/pqscan/internal/server"
+	"github.com/aadigb/pqscan/pkg/probe"
+	"github.com/aadigb/pqscan/pkg/server"
 )
 
 // requestBudget is the most time one invocation will spend. It sits under

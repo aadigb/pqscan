@@ -9,11 +9,11 @@ import (
 
 	"net/url"
 
-	"github.com/aadigb/pqscan/internal/grade"
-	"github.com/aadigb/pqscan/internal/og"
-	"github.com/aadigb/pqscan/internal/probe"
-	"github.com/aadigb/pqscan/internal/safety"
-	"github.com/aadigb/pqscan/internal/share"
+	"github.com/aadigb/pqscan/pkg/grade"
+	"github.com/aadigb/pqscan/pkg/og"
+	"github.com/aadigb/pqscan/pkg/probe"
+	"github.com/aadigb/pqscan/pkg/safety"
+	"github.com/aadigb/pqscan/pkg/share"
 )
 
 func present(res probe.Result) probe.Result {
