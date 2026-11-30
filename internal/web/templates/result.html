@@ -1,0 +1,108 @@
+{{define "page"}}
+<section class="frame">
+  <span class="bracket tl"></span><span class="bracket tr"></span>
+  <span class="bracket bl"></span><span class="bracket br"></span>
+  <a class="logo" href="/"><span class="mark">pq</span> pqscan</a>
+  <p class="kicker" style="margin-top:28px">{{.Result.Host}}</p>
+  {{if eq .Result.Status "ok"}}
+  <h1>Quantum-safe encryption:<br>{{if .Result.QuantumSafe}}<span class="yes">YES</span>{{else}}<span class="no">NO</span>{{end}}</h1>
+  <p class="sub">{{.Result.Plain}}</p>
+  <p class="grade-mark">{{.Result.Grade}}</p>
+  {{else}}
+  <h1>Could not scan<br><span>{{.Result.Host}}</span></h1>
+  <p class="sub">{{.Result.Error}} No grade. A failed handshake is not a no.</p>
+  {{end}}
+  {{if .SourceNote}}<p class="trust">{{.SourceNote}}</p>{{end}}
+</section>
+
+<section class="section tested" id="how">
+  <p class="kicker">How we tested</p>
+  <p>One TLS handshake to one edge server, from one network location, on port 443. The lines above are what that handshake negotiated, and when. Another edge, city, or app can differ. This is not a security audit.</p>
+  <p><a href="https://github.com/aadigb/pqscan/issues/new">Something off? Open a correction</a></p>
+</section>
+
+{{if eq .Result.Status "ok"}}
+<section class="section">
+  <div class="compare" id="compare">
+    <p class="kicker">{{.Compare.Kicker}}</p>
+    <p class="num">{{.Compare.Big}}</p>
+    <h2>{{.Compare.Line}}</h2>
+    {{if .Compare.ShowBar}}<div class="bar" role="img" aria-label="{{.Compare.Big}}"><span class="{{.WidthClass}}"></span></div>{{end}}
+    <p class="fine">{{.Compare.Detail}}</p>
+  </div>
+  <div class="doom">
+    <p class="kicker">Quantum doomsday clock</p>
+    <p class="estimate">{{.Clock.Note}}</p>
+    <h2>{{.Clock.Headline}}</h2>
+    <p class="sub">{{.Clock.Detail}}</p>
+    {{if .Clock.How}}
+    <details>
+      <summary>How we got this</summary>
+      <p>{{.Clock.How}}</p>
+      <ul class="links">
+        {{range .Clock.Links}}<li><a href="{{.URL}}">{{.Label}}</a></li>{{end}}
+      </ul>
+    </details>
+    {{end}}
+  </div>
+</section>
+
+<section class="section">
+  <p class="kicker">The handshakes</p>
+  <dl class="facts">
+    <div><dt>Browser-like</dt><dd>{{.Result.Browser.TLSVersion}} · {{.Result.Browser.Group}}{{if .Result.Browser.Cipher}} · {{.Result.Browser.Cipher}}{{end}}</dd></div>
+    <div><dt>Post-quantum only</dt><dd>{{if .Result.PQOnly.OK}}accepted {{.Result.PQOnly.Group}}{{else}}not accepted{{if .Result.PQOnly.Error}} · {{.Result.PQOnly.Error}}{{end}}{{end}}</dd></div>
+    <div><dt>TLS 1.0</dt><dd>{{.Result.Legacy10}}</dd></div>
+    <div><dt>TLS 1.1</dt><dd>{{.Result.Legacy11}}</dd></div>
+    <div><dt>Certificate</dt><dd>{{if .Result.CertSignature}}{{.Result.CertSignature}}{{else}}not recorded{{end}}{{if .Result.CertPublicKey}} · key {{.Result.CertPublicKey}}{{end}}</dd></div>
+    <div><dt>Edge</dt><dd>{{if .Result.IP}}{{.Result.IP}}{{else}}unknown{{end}}</dd></div>
+  </dl>
+  <p class="fine">{{.Result.Scope}}</p>
+  <p class="fine">{{.Result.CertNote}}</p>
+</section>
+
+<section class="section">
+  <p class="kicker">History</p>
+  <h2>{{.Story.Line}}</h2>
+  {{if .Story.Checks}}
+  <ul class="fails">
+    {{range .Story.Checks}}
+    <li><strong>{{.Date}}</strong> <span>{{if eq .Status "ok"}}{{if .QuantumSafe}}quantum-safe{{else}}not quantum-safe{{end}}{{if .Grade}} · {{.Grade}}{{end}}{{if .BrowserGroup}} · {{.BrowserGroup}}{{end}}{{else}}not scanned · {{.Error}}{{end}}</span></li>
+    {{end}}
+  </ul>
+  {{end}}
+  <div class="actions">
+    {{if .ShareURL}}<a class="textlink" href="{{.ShareURL}}" target="_blank" rel="noopener noreferrer">Share on X →</a>{{end}}
+    {{if .NagOK}}<a class="textlink" href="{{.NagURL}}" target="_blank" rel="noopener noreferrer">Nag your bank →</a>{{end}}
+  </div>
+</section>
+
+<section class="section">
+  <p class="kicker">{{if eq .News.Kind "fallback"}}Post-quantum news{{else if eq .News.Kind "none"}}News{{else}}Security news{{end}}</p>
+  {{if .News.Note}}<p class="fine">{{.News.Note}}</p>{{end}}
+  {{if .News.Articles}}
+  <ul class="news">
+    {{range .News.Articles}}
+    <li>
+      <a href="{{.URL}}" target="_blank" rel="noopener noreferrer">{{.Title}}</a>
+      <span class="by">{{.Source}} · {{fmtTime .Published}}</span>
+    </li>
+    {{end}}
+  </ul>
+  <p class="fine">From {{.News.SourceFeed}}. Titles, sources, and dates as the feed sent them.</p>
+  {{end}}
+  <div class="explain">
+    {{if .ExplainOn}}
+    <button type="button" data-explain="{{.Result.Host}}" data-source="{{.Source}}">Explain this</button>
+    <p id="explain-out" class="fine">The grade above stays the handshake's. This button only restates it.</p>
+    {{else}}
+    <p class="fine">Explain is off on this server. Set SURPLUS_API_KEY to turn it on. The grade does not come from a model.</p>
+    {{end}}
+  </div>
+</section>
+{{else}}
+<section class="section">
+  <p class="fine"><a href="/">Try another hostname</a></p>
+</section>
+{{end}}
+{{end}}

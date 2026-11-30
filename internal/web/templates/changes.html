@@ -1,0 +1,17 @@
+{{define "page"}}
+<a class="logo" href="/"><span class="mark">pq</span> pqscan</a>
+<section class="section" style="margin-top:28px">
+  <p class="kicker">Changed this week</p>
+  <h1 style="font-size:clamp(2.2rem,5vw,3.4rem)">Who flipped.</h1>
+  <p class="sub">{{.ChangeNote}}</p>
+  {{if .Changes}}
+  <ul class="fails" style="margin-top:1.5rem">
+    {{range .Changes}}
+    <li><a href="{{.Href}}">{{.Host}}</a> <span>{{.Sentence}}</span></li>
+    {{end}}
+  </ul>
+  {{else}}
+  <p class="fine">An empty list is a real result. The next daily scan appends a row. This page does not backfill one.</p>
+  {{end}}
+</section>
+{{end}}

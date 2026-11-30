@@ -1,0 +1,6 @@
+/pqscan
+/bin/
+*.exe
+.env
+data/*.tmp
+*.test

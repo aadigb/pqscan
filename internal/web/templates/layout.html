@@ -1,0 +1,42 @@
+{{define "layout"}}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}}</title>
+  <meta name="description" content="{{.Desc}}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  {{if .Canonical}}<link rel="canonical" href="{{.Canonical}}">{{end}}
+  <meta property="og:title" content="{{.Title}}">
+  <meta property="og:description" content="{{.Desc}}">
+  {{if .Canonical}}<meta property="og:url" content="{{.Canonical}}">{{end}}
+  <meta property="og:site_name" content="pqscan">
+  <meta property="og:type" content="website">
+  {{if .OGImage}}
+  <meta property="og:image" content="{{.OGImage}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{.OGAlt}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{.Title}}">
+  <meta name="twitter:description" content="{{.Desc}}">
+  <meta name="twitter:image" content="{{.OGImage}}">
+  {{end}}
+</head>
+<body>
+  <main class="wrap">
+    {{template "page" .}}
+    <footer class="site-footer">
+      <a href="/">Check</a><span class="dot">·</span>
+      <a href="/list">Check a list</a><span class="dot">·</span>
+      <a href="/#wall">Wall</a><span class="dot">·</span>
+      <a href="/changes">Changed this week</a><span class="dot">·</span>
+      <a href="https://github.com/aadigb/pqscan/issues/new">Correction</a>
+      <p>Public hostnames. Real handshakes. Nothing you look up is kept past a short memory cache.</p>
+    </footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
+{{end}}

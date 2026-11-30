@@ -1,0 +1,16 @@
+{
+  "articles": [
+    {
+      "url": "https://www.example.com/pqc",
+      "title": "NIST encryption update covers ML-KEM",
+      "seendate": "20261129T153000Z",
+      "domain": "example.com"
+    },
+    {
+      "url": "ftp://example.com/nope",
+      "title": "ignored scheme",
+      "seendate": "20261129T153000Z",
+      "domain": "example.com"
+    }
+  ]
+}
