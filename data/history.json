@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T23:45:04.796873519Z",
+  "updated_at": "2026-11-30T23:50:09.077734844Z",
   "hosts": {
     "53.com": {
       "checks": [
@@ -302,15 +302,6 @@
           "status": "error",
           "quantum_safe": false,
           "error": "certificate was not trusted"
-        },
-        {
-          "date": "2026-11-30",
-          "status": "ok",
-          "quantum_safe": true,
-          "grade": "A",
-          "tls_version": "TLS 1.3",
-          "browser_group": "X25519MLKEM768",
-          "checked_host": "www.caltech.edu"
         }
       ]
     },
@@ -573,15 +564,6 @@
           "status": "error",
           "quantum_safe": false,
           "error": "certificate was not trusted"
-        },
-        {
-          "date": "2026-11-30",
-          "status": "ok",
-          "quantum_safe": true,
-          "grade": "A",
-          "tls_version": "TLS 1.3",
-          "browser_group": "X25519MLKEM768",
-          "checked_host": "www.53.com"
         }
       ]
     },
@@ -802,15 +784,6 @@
           "status": "error",
           "quantum_safe": false,
           "error": "connection failed"
-        },
-        {
-          "date": "2026-11-30",
-          "status": "ok",
-          "quantum_safe": true,
-          "grade": "A",
-          "tls_version": "TLS 1.3",
-          "browser_group": "X25519MLKEM768",
-          "checked_host": "www.energy.gov"
         }
       ]
     },
@@ -936,7 +909,7 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768",
-          "checked_host": "www.fidelity.com"
+          "checked_host": "fidelity.com"
         }
       ]
     },
@@ -1472,15 +1445,6 @@
           "status": "error",
           "quantum_safe": false,
           "error": "certificate was not trusted"
-        },
-        {
-          "date": "2026-11-30",
-          "status": "ok",
-          "quantum_safe": true,
-          "grade": "A",
-          "tls_version": "TLS 1.3",
-          "browser_group": "X25519MLKEM768",
-          "checked_host": "www.noaa.gov"
         }
       ]
     },
@@ -1827,15 +1791,6 @@
           "status": "error",
           "quantum_safe": false,
           "error": "certificate was not trusted"
-        },
-        {
-          "date": "2026-11-30",
-          "status": "ok",
-          "quantum_safe": true,
-          "grade": "A",
-          "tls_version": "TLS 1.3",
-          "browser_group": "X25519MLKEM768",
-          "checked_host": "www.ssa.gov"
         }
       ]
     },
@@ -2352,6 +2307,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "www.caltech.edu"
         }
       ]
     },
@@ -2364,6 +2328,15 @@
           "grade": "F",
           "tls_version": "TLS 1.2",
           "browser_group": "CurveP256"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "www.53.com"
         }
       ]
     },
@@ -2376,6 +2349,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "www.energy.gov"
         }
       ]
     },
@@ -2388,6 +2370,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "www.noaa.gov"
         }
       ]
     },
@@ -2400,6 +2391,15 @@
           "grade": "A",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519MLKEM768"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
+          "checked_host": "www.ssa.gov"
         }
       ]
     },

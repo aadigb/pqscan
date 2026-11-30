@@ -67,6 +67,8 @@ func main() {
 			defer wg.Done()
 			defer func() { <-sem }()
 			res := sites.Scan(ctx, full, t.Host, t.Also)
+			// Keep the curated name as the row key so history stays on the same host.
+			res.Host = t.Host
 			res.Name = t.Name
 			res.Short = t.Short
 			res.Category = t.Category
