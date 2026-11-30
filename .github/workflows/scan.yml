@@ -1,0 +1,37 @@
+name: daily scan
+
+on:
+  schedule:
+    # 11:15 UTC. The committed JSON is the site's leaderboard until the next deploy.
+    - cron: "15 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pqscan-daily-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.4"
+      - name: Scan curated list and Tranco top 500
+        run: go run ./cmd/scan -tranco-n 500
+      - name: Commit real results
+        run: |
+          git config user.name "pqscan"
+          git config user.email "pqscan@users.noreply.github.com"
+          git add data/leaderboard.json data/history.json data/switch.json data/switch_history.json
+          if git diff --cached --quiet; then
+            echo "no scan changes"
+          else
+            git commit -m "scan: daily post-quantum results"
+            git push
+          fi

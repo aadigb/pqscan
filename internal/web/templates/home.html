@@ -1,0 +1,123 @@
+{{define "page"}}
+<section class="frame">
+  <span class="bracket tl"></span><span class="bracket tr"></span>
+  <span class="bracket bl"></span><span class="bracket br"></span>
+  <a class="logo" href="/"><span class="mark">pq</span> pqscan</a>
+  <h1>is your bank<br><span>quantum-safe?</span></h1>
+  <p class="sub">One handshake. A straight answer. Then the ones that still fail.</p>
+  <form class="drop" action="/check" method="get">
+    <label class="sr" for="host">Hostname</label>
+    <input id="host" name="host" type="text" placeholder="chase.com" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" required>
+    <input type="hidden" name="fresh" value="1">
+    <div><button type="submit">Check</button></div>
+    <p class="hint">press enter · port 443 · one edge</p>
+  </form>
+  <p class="trust">Public hostnames only. Lookups stay in memory for a few minutes, then they're gone. Not a security audit.</p>
+</section>
+
+<section class="section" id="switch">
+  <p class="kicker">The internet's switch</p>
+  {{if .Switch.Ready}}
+  <div class="switch">
+    <p class="giant num">{{.Switch.Big}}{{if ne .Switch.Big "—"}}<span class="unit">%</span>{{end}}</p>
+    <p class="sub">{{.Switch.PctLabel}}. Tranco top {{.Switch.Depth}}, browser-like handshake, hybrid post-quantum or not.</p>
+    {{if .Switch.WidthAttr}}<div class="bar" role="img" aria-label="{{.Switch.Big}} percent"><span {{.Switch.WidthAttr}}></span></div>{{end}}
+    {{.Switch.Spark}}
+    <p class="meta-row">{{.Switch.HistoryNote}} Scanned {{.Switch.When}}. {{.Switch.QuantumSafe}} of {{.Switch.Completed}} reachable negotiated a hybrid. {{.Switch.Failed}} of {{.Switch.Attempted}} did not finish and are not counted as classical.</p>
+    <p class="meta-row">List <a href="{{.Switch.ListURL}}">{{.Switch.ListID}}</a>{{if .Switch.ListDate}} · {{.Switch.ListDate}}{{end}}. <a href="https://tranco-list.eu/">Tranco</a> combines CrUX, Farsight, Majestic, Cloudflare Radar, and Cisco Umbrella.</p>
+    <p class="fine">{{.Switch.Note}}</p>
+  </div>
+  {{else}}
+  <div class="switch"><h2>No top-site scan yet.</h2><p class="fine">The daily job has not written one. Until it does, this number stays blank.</p></div>
+  {{end}}
+</section>
+
+{{if .HasScan}}
+<section class="section">
+  <p class="kicker">Curated list</p>
+  <h2>{{.QuantumSafe}} of {{.Completed}} finished scans are quantum-safe.</h2>
+  <p class="fine">{{.FailedN}} of {{.Targets}} did not finish. Those are listed at the bottom, not graded.</p>
+  <div class="cats">
+    {{range .Categories}}
+    <div class="cat">
+      <strong>{{.Name}}</strong>
+      <div class="num">{{.Pct}}</div>
+      <p>{{.Ratio}} finished</p>
+      {{if .Known}}<div class="bar"><span {{.WidthAttr}}></span></div>{{end}}
+    </div>
+    {{end}}
+  </div>
+</section>
+{{end}}
+
+<section class="section" id="changes">
+  <p class="kicker">Changed this week</p>
+  <p class="fine">{{.ChangeNote}} <a href="/changes">Full page</a></p>
+  {{if .Changes}}
+  <ul class="fails">
+    {{range .Changes}}<li><a href="{{.Href}}">{{.Host}}</a> <span>{{.Sentence}}</span></li>{{end}}
+  </ul>
+  {{end}}
+</section>
+
+<section class="section" id="wall">
+  <div class="hof-header">
+    <h2>Wall of Shame</h2>
+    <p class="fine">A Chrome-like client did not get a hybrid post-quantum key exchange.</p>
+  </div>
+  {{if not .Shame}}<p class="center fine">{{if .HasScan}}Nobody on the finished list failed.{{else}}Run the scanner. The wall stays empty until it does.{{end}}</p>{{end}}
+  {{range .Shame}}
+  <h3 class="group-label">{{.Name}}</h3>
+  <div class="grid">
+    {{range .Cards}}
+    <a class="card" href="{{.Href}}">
+      <div class="card-top"><span class="domain">{{.Host}}</span><span class="grade">{{.Grade}}</span></div>
+      <p class="who">{{.Name}}</p>
+      <p class="word num no">{{.Word}}</p>
+      <p class="meta">{{.Meta}}</p>
+    </a>
+    {{end}}
+  </div>
+  {{end}}
+
+  <div class="hof-header" style="margin-top:3rem">
+    <h2>Wall of Fame</h2>
+    <p class="fine">The browser-like handshake got a hybrid. A is clean. B still allows TLS 1.0 or 1.1.</p>
+  </div>
+  {{if not .Fame}}<p class="center fine">None of the finished scans negotiated a hybrid.</p>{{end}}
+  {{range .Fame}}
+  <h3 class="group-label">{{.Name}}</h3>
+  <div class="grid">
+    {{range .Cards}}
+    <a class="card" href="{{.Href}}">
+      <div class="card-top"><span class="domain">{{.Host}}</span><span class="grade">{{.Grade}}</span></div>
+      <p class="who">{{.Name}}</p>
+      <p class="word num yes">{{.Word}}</p>
+      <p class="meta">{{.Meta}}</p>
+    </a>
+    {{end}}
+  </div>
+  {{end}}
+
+  {{if .Failed}}
+  <h3 class="group-label">Could not scan</h3>
+  <ul class="fails">
+    {{range .Failed}}<li><a href="{{.Href}}">{{.Host}}</a> <span>{{if .Name}}{{.Name}} · {{end}}{{.Error}}</span></li>{{end}}
+  </ul>
+  {{end}}
+  <p class="legend">A browser got a hybrid and old TLS did not answer. B hybrid, but TLS 1.0 or 1.1 still answered. C the server can do post-quantum, a normal client did not get it. D TLS 1.3, classical key exchange. F worse than that.</p>
+</section>
+
+<section class="section about" id="about">
+  <p class="kicker">What this actually checks</p>
+  <h2>Key exchange. One IP. That's the whole trick.</h2>
+  <p>For a public hostname on port 443, pqscan does the handshakes. It does not guess from a list of vendors.</p>
+  <ul class="checks">
+    <li>A Chrome-like offer: X25519MLKEM768, X25519, P-256, P-384, ALPN h2. Did the server pick a hybrid? If that offer gets dropped, one retry without the hybrid, because that is what a browser does.</li>
+    <li>A post-quantum-only offer: X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024. Can it do a hybrid at all?</li>
+    <li>Whether TLS 1.0 or 1.1 still completes, using Go's ordinary cipher suites. Not RC4. Not export ciphers.</li>
+    <li>The certificate signature. It is classical almost everywhere. That does not decrypt recorded traffic. The key exchange does.</li>
+  </ul>
+  <p>A yes means a normal client got a hybrid on this edge. It does not mean the mobile app, the mail server, or the other coast is fine. Certificates being classical is called out because people mix the two up.</p>
+</section>
+{{end}}

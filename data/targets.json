@@ -1,0 +1,908 @@
+[
+  {
+    "host": "chase.com",
+    "name": "JPMorgan Chase",
+    "short": "Chase",
+    "category": "banks",
+    "news": "JPMorgan Chase",
+    "x": "Chase"
+  },
+  {
+    "host": "bankofamerica.com",
+    "name": "Bank of America",
+    "short": "BofA",
+    "category": "banks",
+    "news": "Bank of America",
+    "x": "BankofAmerica"
+  },
+  {
+    "host": "wellsfargo.com",
+    "name": "Wells Fargo",
+    "short": "Wells Fargo",
+    "category": "banks",
+    "news": "Wells Fargo",
+    "x": "WellsFargo"
+  },
+  {
+    "host": "citi.com",
+    "name": "Citibank",
+    "short": "Citi",
+    "category": "banks",
+    "news": "Citibank",
+    "x": "Citi"
+  },
+  {
+    "host": "capitalone.com",
+    "name": "Capital One",
+    "short": "Capital One",
+    "category": "banks",
+    "news": "Capital One",
+    "x": "CapitalOne"
+  },
+  {
+    "host": "usbank.com",
+    "name": "U.S. Bank",
+    "short": "U.S. Bank",
+    "category": "banks",
+    "news": "U.S. Bank",
+    "x": "usbank"
+  },
+  {
+    "host": "pnc.com",
+    "name": "PNC Bank",
+    "short": "PNC",
+    "category": "banks",
+    "news": "PNC Bank",
+    "x": "PNCBank"
+  },
+  {
+    "host": "truist.com",
+    "name": "Truist",
+    "short": "Truist",
+    "category": "banks",
+    "news": "Truist Bank",
+    "x": "Truist"
+  },
+  {
+    "host": "goldmansachs.com",
+    "name": "Goldman Sachs",
+    "short": "Goldman",
+    "category": "banks",
+    "news": "Goldman Sachs",
+    "x": "GoldmanSachs"
+  },
+  {
+    "host": "morganstanley.com",
+    "name": "Morgan Stanley",
+    "short": "Morgan Stanley",
+    "category": "banks",
+    "news": "Morgan Stanley",
+    "x": "MorganStanley"
+  },
+  {
+    "host": "citizensbank.com",
+    "name": "Citizens",
+    "short": "Citizens",
+    "category": "banks",
+    "news": "Citizens Bank",
+    "x": "CitizensBank"
+  },
+  {
+    "host": "53.com",
+    "name": "Fifth Third",
+    "short": "Fifth Third",
+    "category": "banks",
+    "news": "Fifth Third Bank",
+    "x": "FifthThird"
+  },
+  {
+    "host": "regions.com",
+    "name": "Regions Bank",
+    "short": "Regions",
+    "category": "banks",
+    "news": "Regions Bank",
+    "x": "RegionsBank"
+  },
+  {
+    "host": "huntington.com",
+    "name": "Huntington",
+    "short": "Huntington",
+    "category": "banks",
+    "news": "Huntington Bank",
+    "x": "Huntington_Bank"
+  },
+  {
+    "host": "key.com",
+    "name": "KeyBank",
+    "short": "KeyBank",
+    "category": "banks",
+    "news": "KeyBank",
+    "x": "keybank"
+  },
+  {
+    "host": "ally.com",
+    "name": "Ally",
+    "short": "Ally",
+    "category": "banks",
+    "news": "Ally Bank",
+    "x": "Ally"
+  },
+  {
+    "host": "discover.com",
+    "name": "Discover",
+    "short": "Discover",
+    "category": "banks",
+    "news": "Discover card",
+    "x": "Discover"
+  },
+  {
+    "host": "americanexpress.com",
+    "name": "American Express",
+    "short": "Amex",
+    "category": "banks",
+    "news": "American Express",
+    "x": "AmericanExpress"
+  },
+  {
+    "host": "schwab.com",
+    "name": "Charles Schwab",
+    "short": "Schwab",
+    "category": "banks",
+    "news": "Charles Schwab",
+    "x": "CharlesSchwab"
+  },
+  {
+    "host": "fidelity.com",
+    "name": "Fidelity",
+    "short": "Fidelity",
+    "category": "banks",
+    "news": "Fidelity Investments",
+    "x": "Fidelity"
+  },
+  {
+    "host": "vanguard.com",
+    "name": "Vanguard",
+    "short": "Vanguard",
+    "category": "banks",
+    "news": "Vanguard",
+    "x": "Vanguard_Group"
+  },
+  {
+    "host": "td.com",
+    "name": "TD Bank",
+    "short": "TD",
+    "category": "banks",
+    "news": "TD Bank",
+    "x": "TDBank_US"
+  },
+  {
+    "host": "usaa.com",
+    "name": "USAA",
+    "short": "USAA",
+    "category": "banks",
+    "news": "USAA",
+    "x": "USAA"
+  },
+  {
+    "host": "navyfederal.org",
+    "name": "Navy Federal",
+    "short": "Navy Federal",
+    "category": "banks",
+    "news": "Navy Federal Credit Union",
+    "x": "NavyFederal"
+  },
+  {
+    "host": "sofi.com",
+    "name": "SoFi",
+    "short": "SoFi",
+    "category": "banks",
+    "news": "SoFi",
+    "x": "SoFi"
+  },
+  {
+    "host": "synchrony.com",
+    "name": "Synchrony",
+    "short": "Synchrony",
+    "category": "banks",
+    "news": "Synchrony Bank",
+    "x": "synchrony"
+  },
+  {
+    "host": "santanderbank.com",
+    "name": "Santander",
+    "short": "Santander",
+    "category": "banks",
+    "news": "Santander Bank"
+  },
+  {
+    "host": "mtb.com",
+    "name": "M&T Bank",
+    "short": "M&T",
+    "category": "banks",
+    "news": "M&T Bank",
+    "x": "MandT_Bank"
+  },
+  {
+    "host": "frostbank.com",
+    "name": "Frost Bank",
+    "short": "Frost",
+    "category": "banks",
+    "news": "Frost Bank",
+    "x": "FrostBank"
+  },
+  {
+    "host": "www.comerica.com",
+    "name": "Comerica",
+    "short": "Comerica",
+    "category": "banks",
+    "news": "Comerica Bank"
+  },
+  {
+    "host": "eastwestbank.com",
+    "name": "East West Bank",
+    "short": "East West",
+    "category": "banks",
+    "news": "East West Bank",
+    "x": "EastWestBank"
+  },
+  {
+    "host": "firsthorizon.com",
+    "name": "First Horizon",
+    "short": "First Horizon",
+    "category": "banks",
+    "news": "First Horizon Bank"
+  },
+  {
+    "host": "coinbase.com",
+    "name": "Coinbase",
+    "short": "Coinbase",
+    "category": "crypto",
+    "news": "Coinbase",
+    "x": "coinbase"
+  },
+  {
+    "host": "kraken.com",
+    "name": "Kraken",
+    "short": "Kraken",
+    "category": "crypto",
+    "news": "Kraken crypto",
+    "x": "krakenfx"
+  },
+  {
+    "host": "binance.com",
+    "name": "Binance",
+    "short": "Binance",
+    "category": "crypto",
+    "news": "Binance",
+    "x": "binance"
+  },
+  {
+    "host": "gemini.com",
+    "name": "Gemini",
+    "short": "Gemini",
+    "category": "crypto",
+    "news": "Gemini crypto exchange",
+    "x": "Gemini"
+  },
+  {
+    "host": "crypto.com",
+    "name": "Crypto.com",
+    "short": "Crypto.com",
+    "category": "crypto",
+    "news": "Crypto.com",
+    "x": "cryptocom"
+  },
+  {
+    "host": "okx.com",
+    "name": "OKX",
+    "short": "OKX",
+    "category": "crypto",
+    "news": "OKX crypto",
+    "x": "okx"
+  },
+  {
+    "host": "kucoin.com",
+    "name": "KuCoin",
+    "short": "KuCoin",
+    "category": "crypto",
+    "news": "KuCoin",
+    "x": "kucoincom"
+  },
+  {
+    "host": "bybit.com",
+    "name": "Bybit",
+    "short": "Bybit",
+    "category": "crypto",
+    "news": "Bybit",
+    "x": "Bybit_Official"
+  },
+  {
+    "host": "bitstamp.net",
+    "name": "Bitstamp",
+    "short": "Bitstamp",
+    "category": "crypto",
+    "news": "Bitstamp"
+  },
+  {
+    "host": "bitfinex.com",
+    "name": "Bitfinex",
+    "short": "Bitfinex",
+    "category": "crypto",
+    "news": "Bitfinex",
+    "x": "bitfinex"
+  },
+  {
+    "host": "robinhood.com",
+    "name": "Robinhood",
+    "short": "Robinhood",
+    "category": "crypto",
+    "news": "Robinhood",
+    "x": "RobinhoodApp"
+  },
+  {
+    "host": "blockchain.com",
+    "name": "Blockchain.com",
+    "short": "Blockchain.com",
+    "category": "crypto",
+    "news": "Blockchain.com",
+    "x": "blockchain"
+  },
+  {
+    "host": "cash.app",
+    "name": "Cash App",
+    "short": "Cash App",
+    "category": "crypto",
+    "news": "Cash App",
+    "x": "CashApp"
+  },
+  {
+    "host": "paypal.com",
+    "name": "PayPal",
+    "short": "PayPal",
+    "category": "crypto",
+    "news": "PayPal",
+    "x": "PayPal"
+  },
+  {
+    "host": "google.com",
+    "name": "Google",
+    "short": "Google",
+    "category": "tech",
+    "news": "Google",
+    "x": "Google"
+  },
+  {
+    "host": "cloudflare.com",
+    "name": "Cloudflare",
+    "short": "Cloudflare",
+    "category": "tech",
+    "news": "Cloudflare",
+    "x": "Cloudflare"
+  },
+  {
+    "host": "amazon.com",
+    "name": "Amazon",
+    "short": "Amazon",
+    "category": "tech",
+    "news": "Amazon",
+    "x": "amazon"
+  },
+  {
+    "host": "apple.com",
+    "name": "Apple",
+    "short": "Apple",
+    "category": "tech",
+    "news": "Apple",
+    "x": "Apple"
+  },
+  {
+    "host": "microsoft.com",
+    "name": "Microsoft",
+    "short": "Microsoft",
+    "category": "tech",
+    "news": "Microsoft",
+    "x": "Microsoft"
+  },
+  {
+    "host": "meta.com",
+    "name": "Meta",
+    "short": "Meta",
+    "category": "tech",
+    "news": "Meta Platforms",
+    "x": "Meta"
+  },
+  {
+    "host": "netflix.com",
+    "name": "Netflix",
+    "short": "Netflix",
+    "category": "tech",
+    "news": "Netflix",
+    "x": "netflix"
+  },
+  {
+    "host": "github.com",
+    "name": "GitHub",
+    "short": "GitHub",
+    "category": "tech",
+    "news": "GitHub",
+    "x": "github"
+  },
+  {
+    "host": "nvidia.com",
+    "name": "NVIDIA",
+    "short": "NVIDIA",
+    "category": "tech",
+    "news": "NVIDIA",
+    "x": "nvidia"
+  },
+  {
+    "host": "adobe.com",
+    "name": "Adobe",
+    "short": "Adobe",
+    "category": "tech",
+    "news": "Adobe",
+    "x": "Adobe"
+  },
+  {
+    "host": "salesforce.com",
+    "name": "Salesforce",
+    "short": "Salesforce",
+    "category": "tech",
+    "news": "Salesforce",
+    "x": "salesforce"
+  },
+  {
+    "host": "oracle.com",
+    "name": "Oracle",
+    "short": "Oracle",
+    "category": "tech",
+    "news": "Oracle",
+    "x": "Oracle"
+  },
+  {
+    "host": "ibm.com",
+    "name": "IBM",
+    "short": "IBM",
+    "category": "tech",
+    "news": "IBM",
+    "x": "IBM"
+  },
+  {
+    "host": "uber.com",
+    "name": "Uber",
+    "short": "Uber",
+    "category": "tech",
+    "news": "Uber",
+    "x": "Uber"
+  },
+  {
+    "host": "airbnb.com",
+    "name": "Airbnb",
+    "short": "Airbnb",
+    "category": "tech",
+    "news": "Airbnb",
+    "x": "Airbnb"
+  },
+  {
+    "host": "stripe.com",
+    "name": "Stripe",
+    "short": "Stripe",
+    "category": "tech",
+    "news": "Stripe",
+    "x": "stripe"
+  },
+  {
+    "host": "slack.com",
+    "name": "Slack",
+    "short": "Slack",
+    "category": "tech",
+    "news": "Slack",
+    "x": "SlackHQ"
+  },
+  {
+    "host": "zoom.us",
+    "name": "Zoom",
+    "short": "Zoom",
+    "category": "tech",
+    "news": "Zoom Video",
+    "x": "Zoom"
+  },
+  {
+    "host": "dropbox.com",
+    "name": "Dropbox",
+    "short": "Dropbox",
+    "category": "tech",
+    "news": "Dropbox",
+    "x": "Dropbox"
+  },
+  {
+    "host": "reddit.com",
+    "name": "Reddit",
+    "short": "Reddit",
+    "category": "tech",
+    "news": "Reddit",
+    "x": "Reddit"
+  },
+  {
+    "host": "linkedin.com",
+    "name": "LinkedIn",
+    "short": "LinkedIn",
+    "category": "tech",
+    "news": "LinkedIn",
+    "x": "LinkedIn"
+  },
+  {
+    "host": "wikipedia.org",
+    "name": "Wikipedia",
+    "short": "Wikipedia",
+    "category": "tech",
+    "news": "Wikipedia",
+    "x": "Wikipedia"
+  },
+  {
+    "host": "irs.gov",
+    "name": "Internal Revenue Service",
+    "short": "IRS",
+    "category": "government",
+    "news": "IRS",
+    "x": "IRS"
+  },
+  {
+    "host": "www.ssa.gov",
+    "name": "Social Security Administration",
+    "short": "SSA",
+    "category": "government",
+    "news": "Social Security Administration",
+    "x": "SocialSecurity"
+  },
+  {
+    "host": "usa.gov",
+    "name": "USA.gov",
+    "short": "USA.gov",
+    "category": "government",
+    "news": "USA.gov",
+    "x": "USAGov"
+  },
+  {
+    "host": "whitehouse.gov",
+    "name": "The White House",
+    "short": "White House",
+    "category": "government",
+    "news": "White House",
+    "x": "WhiteHouse"
+  },
+  {
+    "host": "congress.gov",
+    "name": "Congress.gov",
+    "short": "Congress",
+    "category": "government",
+    "news": "Congress.gov",
+    "x": "congressdotgov"
+  },
+  {
+    "host": "fbi.gov",
+    "name": "Federal Bureau of Investigation",
+    "short": "FBI",
+    "category": "government",
+    "news": "FBI",
+    "x": "FBI"
+  },
+  {
+    "host": "cia.gov",
+    "name": "Central Intelligence Agency",
+    "short": "CIA",
+    "category": "government",
+    "news": "CIA",
+    "x": "CIA"
+  },
+  {
+    "host": "nsa.gov",
+    "name": "National Security Agency",
+    "short": "NSA",
+    "category": "government",
+    "news": "NSA",
+    "x": "NSAGov"
+  },
+  {
+    "host": "dhs.gov",
+    "name": "Department of Homeland Security",
+    "short": "DHS",
+    "category": "government",
+    "news": "Department of Homeland Security",
+    "x": "DHSgov"
+  },
+  {
+    "host": "state.gov",
+    "name": "Department of State",
+    "short": "State",
+    "category": "government",
+    "news": "State Department",
+    "x": "StateDept"
+  },
+  {
+    "host": "treasury.gov",
+    "name": "Department of the Treasury",
+    "short": "Treasury",
+    "category": "government",
+    "news": "US Treasury",
+    "x": "USTreasury"
+  },
+  {
+    "host": "federalreserve.gov",
+    "name": "Federal Reserve",
+    "short": "the Fed",
+    "category": "government",
+    "news": "Federal Reserve",
+    "x": "federalreserve"
+  },
+  {
+    "host": "sec.gov",
+    "name": "Securities and Exchange Commission",
+    "short": "SEC",
+    "category": "government",
+    "news": "SEC",
+    "x": "SECGov"
+  },
+  {
+    "host": "cfpb.gov",
+    "name": "Consumer Financial Protection Bureau",
+    "short": "CFPB",
+    "category": "government",
+    "news": "CFPB"
+  },
+  {
+    "host": "fdic.gov",
+    "name": "FDIC",
+    "short": "FDIC",
+    "category": "government",
+    "news": "FDIC",
+    "x": "FDICgov"
+  },
+  {
+    "host": "justice.gov",
+    "name": "Department of Justice",
+    "short": "DOJ",
+    "category": "government",
+    "news": "Department of Justice",
+    "x": "TheJusticeDept"
+  },
+  {
+    "host": "va.gov",
+    "name": "Department of Veterans Affairs",
+    "short": "VA",
+    "category": "government",
+    "news": "Department of Veterans Affairs",
+    "x": "DeptVetAffairs"
+  },
+  {
+    "host": "ed.gov",
+    "name": "Department of Education",
+    "short": "Education",
+    "category": "government",
+    "news": "Department of Education",
+    "x": "usedgov"
+  },
+  {
+    "host": "nih.gov",
+    "name": "National Institutes of Health",
+    "short": "NIH",
+    "category": "government",
+    "news": "NIH",
+    "x": "NIH"
+  },
+  {
+    "host": "cdc.gov",
+    "name": "Centers for Disease Control",
+    "short": "CDC",
+    "category": "government",
+    "news": "CDC",
+    "x": "CDCgov"
+  },
+  {
+    "host": "nasa.gov",
+    "name": "NASA",
+    "short": "NASA",
+    "category": "government",
+    "news": "NASA",
+    "x": "NASA"
+  },
+  {
+    "host": "usps.com",
+    "name": "U.S. Postal Service",
+    "short": "USPS",
+    "category": "government",
+    "news": "USPS",
+    "x": "USPS"
+  },
+  {
+    "host": "www.energy.gov",
+    "name": "Department of Energy",
+    "short": "Energy",
+    "category": "government",
+    "news": "Department of Energy",
+    "x": "ENERGY"
+  },
+  {
+    "host": "epa.gov",
+    "name": "Environmental Protection Agency",
+    "short": "EPA",
+    "category": "government",
+    "news": "EPA",
+    "x": "EPA"
+  },
+  {
+    "host": "ftc.gov",
+    "name": "Federal Trade Commission",
+    "short": "FTC",
+    "category": "government",
+    "news": "Federal Trade Commission",
+    "x": "FTC"
+  },
+  {
+    "host": "dol.gov",
+    "name": "Department of Labor",
+    "short": "Labor",
+    "category": "government",
+    "news": "Department of Labor",
+    "x": "USDOL"
+  },
+  {
+    "host": "usda.gov",
+    "name": "Department of Agriculture",
+    "short": "USDA",
+    "category": "government",
+    "news": "USDA",
+    "x": "USDA"
+  },
+  {
+    "host": "www.noaa.gov",
+    "name": "NOAA",
+    "short": "NOAA",
+    "category": "government",
+    "news": "NOAA",
+    "x": "NOAA"
+  },
+  {
+    "host": "fcc.gov",
+    "name": "Federal Communications Commission",
+    "short": "FCC",
+    "category": "government",
+    "news": "FCC",
+    "x": "FCC"
+  },
+  {
+    "host": "defense.gov",
+    "name": "Department of Defense",
+    "short": "Defense",
+    "category": "government",
+    "news": "Department of Defense"
+  },
+  {
+    "host": "uci.edu",
+    "name": "UC Irvine",
+    "short": "UC Irvine",
+    "category": "universities",
+    "news": "UC Irvine",
+    "x": "UCIrvine"
+  },
+  {
+    "host": "mit.edu",
+    "name": "MIT",
+    "short": "MIT",
+    "category": "universities",
+    "news": "MIT",
+    "x": "MIT"
+  },
+  {
+    "host": "stanford.edu",
+    "name": "Stanford",
+    "short": "Stanford",
+    "category": "universities",
+    "news": "Stanford University",
+    "x": "Stanford"
+  },
+  {
+    "host": "harvard.edu",
+    "name": "Harvard",
+    "short": "Harvard",
+    "category": "universities",
+    "news": "Harvard University",
+    "x": "Harvard"
+  },
+  {
+    "host": "berkeley.edu",
+    "name": "UC Berkeley",
+    "short": "Berkeley",
+    "category": "universities",
+    "news": "UC Berkeley",
+    "x": "UCBerkeley"
+  },
+  {
+    "host": "ucla.edu",
+    "name": "UCLA",
+    "short": "UCLA",
+    "category": "universities",
+    "news": "UCLA",
+    "x": "UCLA"
+  },
+  {
+    "host": "umich.edu",
+    "name": "University of Michigan",
+    "short": "Michigan",
+    "category": "universities",
+    "news": "University of Michigan",
+    "x": "UMich"
+  },
+  {
+    "host": "cmu.edu",
+    "name": "Carnegie Mellon",
+    "short": "Carnegie Mellon",
+    "category": "universities",
+    "news": "Carnegie Mellon",
+    "x": "CarnegieMellon"
+  },
+  {
+    "host": "princeton.edu",
+    "name": "Princeton",
+    "short": "Princeton",
+    "category": "universities",
+    "news": "Princeton University",
+    "x": "Princeton"
+  },
+  {
+    "host": "yale.edu",
+    "name": "Yale",
+    "short": "Yale",
+    "category": "universities",
+    "news": "Yale University",
+    "x": "Yale"
+  },
+  {
+    "host": "columbia.edu",
+    "name": "Columbia",
+    "short": "Columbia",
+    "category": "universities",
+    "news": "Columbia University",
+    "x": "Columbia"
+  },
+  {
+    "host": "uchicago.edu",
+    "name": "University of Chicago",
+    "short": "UChicago",
+    "category": "universities",
+    "news": "University of Chicago",
+    "x": "UChicago"
+  },
+  {
+    "host": "www.caltech.edu",
+    "name": "Caltech",
+    "short": "Caltech",
+    "category": "universities",
+    "news": "Caltech",
+    "x": "Caltech"
+  },
+  {
+    "host": "utexas.edu",
+    "name": "UT Austin",
+    "short": "UT Austin",
+    "category": "universities",
+    "news": "University of Texas Austin",
+    "x": "UTAustin"
+  },
+  {
+    "host": "cornell.edu",
+    "name": "Cornell",
+    "short": "Cornell",
+    "category": "universities",
+    "news": "Cornell University",
+    "x": "Cornell"
+  },
+  {
+    "host": "upenn.edu",
+    "name": "University of Pennsylvania",
+    "short": "Penn",
+    "category": "universities",
+    "news": "University of Pennsylvania",
+    "x": "Penn"
+  }
+]

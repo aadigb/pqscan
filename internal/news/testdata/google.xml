@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>sample</title>
+    <item>
+      <title>JPMorgan Chase Customer Data Is Exposed in Latest Hack - The New York Times</title>
+      <link>https://news.google.com/rss/articles/ABC</link>
+      <pubDate>Thu, 19 Nov 2026 08:00:00 GMT</pubDate>
+      <source url="https://www.nytimes.com">The New York Times</source>
+    </item>
+    <item>
+      <title>Chase quarterly earnings beat estimates - Example Business</title>
+      <link>https://news.google.com/rss/articles/DEF</link>
+      <pubDate>Wed, 18 Nov 2026 08:00:00 GMT</pubDate>
+      <source url="https://example.com">Example Business</source>
+    </item>
+    <item>
+      <title>No date should be dropped - Wire</title>
+      <link>https://example.com/story</link>
+      <pubDate></pubDate>
+      <source url="https://example.com">Wire</source>
+    </item>
+    <item>
+      <title>Broken link</title>
+      <link>not a url</link>
+      <pubDate>Tue, 17 Nov 2026 08:00:00 GMT</pubDate>
+      <source url="https://example.com">Wire</source>
+    </item>
+  </channel>
+</rss>
