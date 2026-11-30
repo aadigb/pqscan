@@ -78,10 +78,14 @@ func TestSameDayReplaces(t *testing.T) {
 	f, events := Apply(f, "2026-11-30", map[string]Snapshot{
 		"a.com": {Date: "2026-11-30", Status: probe.StatusOK, QuantumSafe: true, Grade: "A"},
 	}, nil, time.Now())
-	if len(events) != 0 {
-		t.Fatal("same-day replace is not a historical flip")
+	if len(events) != 1 || events[0].Kind != Became {
+		t.Fatal(events)
 	}
-	if len(f.Hosts["a.com"].Checks) != 1 || !f.Hosts["a.com"].Checks[0].QuantumSafe {
+	if len(f.Hosts["a.com"].Checks) != 2 || !f.Hosts["a.com"].Checks[1].QuantumSafe {
 		t.Fatal(f.Hosts["a.com"].Checks)
+	}
+	story := Tell(f.Hosts["a.com"].Checks, "a.com")
+	if story.Line != "Became quantum-safe on 30 Nov 2026." {
+		t.Fatal(story.Line)
 	}
 }

@@ -3,21 +3,30 @@
   <span class="bracket tl"></span><span class="bracket tr"></span>
   <span class="bracket bl"></span><span class="bracket br"></span>
   {{template "brand" .}}
-  <p class="kicker" style="margin-top:28px">{{.Result.Host}}</p>
+  <p class="kicker gap">{{.Result.Host}}</p>
   {{if eq .Result.Status "ok"}}
   <h1>Quantum-safe encryption:<br>{{if .Result.QuantumSafe}}<span class="yes">YES</span>{{else}}<span class="no">NO</span>{{end}}</h1>
   <p class="sub">{{.Result.Plain}}</p>
   <p class="grade-mark">{{.Result.Grade}}</p>
+  {{if .Means}}<p class="sub">{{.Means}}</p>{{end}}
   {{else}}
   <h1>Could not scan<br><span>{{.Result.Host}}</span></h1>
   <p class="sub">{{.Result.Error}} No grade. A failed handshake is not a no.</p>
   {{end}}
+  {{if .Result.CheckedAt}}<p class="trust">Last checked {{.When}}</p>{{end}}
   {{if .SourceNote}}<p class="trust">{{.SourceNote}}</p>{{end}}
 </section>
 
 <section class="section tested" id="how">
   <p class="kicker">How we tested</p>
-  <p>One TLS handshake to one edge server, from one network location, on port 443. The lines above are what that handshake negotiated, and when. Another edge, city, or app can differ. This is not a security audit. <a href="/learn">What quantum-safe means, and what it is safe against</a>.</p>
+  <p>We probe the bare name, www, a login name when we have one, and a host the site redirects to. The grade is the best host that finished. A timeout is unreachable, not a no. One network location, port 443. <a href="/learn">What quantum-safe means</a>.</p>
+  {{if .Result.Hosts}}
+  <ul class="fails">
+    {{range .Result.Hosts}}
+    <li><strong>{{.Host}}</strong> <span>{{if eq .Status "ok"}}{{if .QuantumSafe}}hybrid {{.Group}}{{else}}no {{.Group}}{{end}}{{if .Grade}} · {{.Grade}}{{end}}{{else}}unreachable{{if .Error}} · {{.Error}}{{end}}{{end}}</span></li>
+    {{end}}
+  </ul>
+  {{end}}
   {{if .BadgeURL}}<p class="fine">Embed <code>&lt;img src="{{.BadgeURL}}" alt="{{.Result.Host}}"&gt;</code></p>{{end}}
   <p><a href="https://github.com/aadigb/pqscan/issues/new">Something off? Open a correction</a></p>
 </section>
@@ -74,9 +83,19 @@
     {{end}}
   </ul>
   {{end}}
+  {{if .Fix}}
+  <p class="kicker">How to fix it</p>
+  <p>{{.Fix}}</p>
+  <ul class="links">
+    <li><a href="https://developers.cloudflare.com/ssl/post-quantum-cryptography/">Cloudflare</a></li>
+    <li><a href="https://github.com/openssl/openssl/releases/tag/openssl-3.5.0">OpenSSL 3.5</a> (nginx and similar servers follow it)</li>
+    <li><a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/secure-connections-supported-viewer-protocols-ciphers.html">Amazon CloudFront</a></li>
+    <li><a href="https://go.dev/doc/go1.24">Go 1.24</a></li>
+  </ul>
+  {{end}}
   <div class="actions">
-    {{if .ShareURL}}<a class="textlink" href="{{.ShareURL}}" target="_blank" rel="noopener noreferrer">Share on X →</a>{{end}}
-    {{if .NagOK}}<a class="textlink" href="{{.NagURL}}" target="_blank" rel="noopener noreferrer">Nag your bank →</a>{{end}}
+    {{if .ShareURL}}<a class="textlink" href="{{.ShareURL}}" target="_blank" rel="noopener noreferrer">Share</a>{{end}}
+    {{if .NagOK}}<a class="textlink" href="{{.NagURL}}" target="_blank" rel="noopener noreferrer">Tell them to fix it</a>{{end}}
   </div>
 </section>
 

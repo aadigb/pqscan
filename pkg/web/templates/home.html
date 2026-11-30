@@ -67,7 +67,7 @@
       <tbody>
         {{range .Rows}}
         <tr data-cat="{{.CategoryID}}" data-q="{{.Host}} {{.Name}}">
-          <td data-label="Site"><a href="{{.Href}}">{{.Host}}</a>{{if ne .Name .Host}} <span class="who">{{.Name}}</span>{{end}}</td>
+          <td data-label="Site"><a href="{{.Href}}">{{.Host}}</a>{{if ne .Name .Host}} <span class="who">{{.Name}}</span>{{end}}{{if .Detail}}<span class="hostline">{{.Detail}}</span>{{end}}</td>
           <td data-label="Category">{{.Category}}</td>
           <td data-label="Quantum-safe" class="word {{if eq .Word "YES"}}yes{{else if eq .Word "NO"}}no{{end}}">{{.Word}}</td>
           <td data-label="Key exchange">{{if .Group}}{{.Group}}{{else}}—{{end}}</td>

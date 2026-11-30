@@ -5,7 +5,10 @@
     "short": "Chase",
     "category": "banks",
     "news": "JPMorgan Chase",
-    "x": "Chase"
+    "x": "Chase",
+    "also": [
+      "secure.chase.com"
+    ]
   },
   {
     "host": "bankofamerica.com",
@@ -29,7 +32,10 @@
     "short": "Citi",
     "category": "banks",
     "news": "Citibank",
-    "x": "Citi"
+    "x": "Citi",
+    "also": [
+      "online.citi.com"
+    ]
   },
   {
     "host": "capitalone.com",

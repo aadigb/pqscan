@@ -31,6 +31,15 @@ func Nag(handle, host, permalink string, safe bool) (string, bool) {
 	return fit("@"+h+" why isn't "+host+" quantum-safe yet?", permalink), true
 }
 
+// Tell is the "ask them to fix it" post. It does not post by itself.
+// It is empty when the site is already quantum-safe.
+func Tell(host, permalink string, safe bool) (string, bool) {
+	if safe || host == "" || permalink == "" {
+		return "", false
+	}
+	return fit(host+" still uses classical key exchange. Turn on a hybrid.", permalink), true
+}
+
 // Blurb is the share text for a finished verdict. It stays under 280 characters
 // including the permalink.
 func Blurb(host, permalink string, safe bool) string {

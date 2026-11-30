@@ -28,6 +28,7 @@ import (
 	"github.com/aadigb/pqscan/pkg/probe"
 	"github.com/aadigb/pqscan/pkg/safety"
 	"github.com/aadigb/pqscan/pkg/share"
+	"github.com/aadigb/pqscan/pkg/sites"
 	"github.com/aadigb/pqscan/pkg/web"
 )
 
@@ -108,6 +109,7 @@ func New(cfg Config) (*Server, error) {
 	s.mux.HandleFunc("GET /badge/{file}", s.badge)
 	s.mux.HandleFunc("GET /check", s.checkQuery)
 	s.mux.HandleFunc("GET /check/{host}", s.checkPage)
+	s.mux.HandleFunc("GET /site/{host}", s.checkPage)
 	s.mux.HandleFunc("GET /og/{file}", s.ogImage)
 	s.mux.HandleFunc("GET /favicon.svg", s.staticFile("favicon.svg", "image/svg+xml"))
 	s.mux.HandleFunc("GET /favicon.ico", s.staticFile("favicon.ico", "image/x-icon"))
@@ -222,7 +224,11 @@ func (s *Server) checkPage(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) apiCheck(w http.ResponseWriter, r *http.Request) {
-	res, _, code := s.measure(r.Context(), r.URL.Query().Get("host"), r.URL.Query().Get("fresh") == "1", clientIP(r, s.cfg.TrustProxy))
+	q := r.URL.Query().Get("domain")
+	if q == "" {
+		q = r.URL.Query().Get("host")
+	}
+	res, _, code := s.measure(r.Context(), q, r.URL.Query().Get("fresh") == "1", clientIP(r, s.cfg.TrustProxy))
 	s.decorate(&res)
 	writeJSON(w, code, present(res))
 }
@@ -310,7 +316,11 @@ func (s *Server) measure(ctx context.Context, raw string, fresh bool, ipKey stri
 		}
 		return probe.Result{Host: host, Status: probe.StatusError, Error: "Too many checks. Try again in a minute."}, "limited", http.StatusTooManyRequests
 	}
-	res := s.checker.Check(ctx, host)
+	also := []string{}
+	if t, ok := s.target(host); ok {
+		also = t.Also
+	}
+	res := sites.Scan(ctx, s.checker, host, also)
 	if t, ok := s.target(host); ok {
 		res.Name = t.Name
 		res.Short = t.Short
@@ -375,7 +385,7 @@ func (s *Server) headlines(ctx context.Context, res probe.Result) news.Bundle {
 
 func (s *Server) resultData(r *http.Request, res probe.Result, source string) resultView {
 	base := s.base(r)
-	link := base + "/check/" + res.Host
+	link := base + "/site/" + sites.Apex(res.Host)
 	board := s.board()
 	card := s.compare(res, board)
 	clock := doomsday.Clock{}
@@ -391,6 +401,9 @@ func (s *Server) resultData(r *http.Request, res probe.Result, source string) re
 		blurb = share.Blurb(res.Host, link, res.QuantumSafe)
 		shareURL = share.Intent(blurb)
 		if text, ok := share.Nag(res.X, res.Host, link, res.QuantumSafe); ok {
+			nagURL = share.Intent(text)
+			nagOK = true
+		} else if text, ok := share.Tell(res.Host, link, res.QuantumSafe); ok {
 			nagURL = share.Intent(text)
 			nagOK = true
 		}
@@ -425,7 +438,8 @@ func (s *Server) resultData(r *http.Request, res probe.Result, source string) re
 		Result: res, When: stamp(res.CheckedAt), Source: source, SourceNote: note,
 		Compare: card, WidthClass: widthClass(card.Pct), Clock: clock, Story: story,
 		ShareURL: shareURL, NagURL: nagURL, NagOK: nagOK,
-		BadgeURL: base + "/badge/" + res.Host + ".svg",
+		Means: grade.Means(res), Fix: grade.Fix(res),
+		BadgeURL: base + "/badge/" + sites.Apex(res.Host) + ".svg",
 		News:     bundle,
 	}
 }
@@ -558,7 +572,11 @@ func (s *Server) names() map[string]string {
 }
 
 func (s *Server) target(host string) (leaderboard.Target, bool) {
-	t, ok := s.targetMap()[host]
+	m := s.targetMap()
+	if t, ok := m[host]; ok {
+		return t, true
+	}
+	t, ok := m[sites.Apex(host)]
 	return t, ok
 }
 
@@ -601,8 +619,9 @@ func (s *Server) targetMap() map[string]leaderboard.Target {
 }
 
 func (s *Server) boardResult(host string) (probe.Result, bool) {
+	apex := sites.Apex(host)
 	for _, row := range s.board().Results {
-		if row.Host == host && row.Status == probe.StatusOK {
+		if (row.Host == host || row.Host == apex || sites.Apex(row.Host) == apex) && row.Status == probe.StatusOK {
 			return row, true
 		}
 	}

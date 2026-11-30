@@ -16,7 +16,7 @@ pqscan connects to port 443 and reports the key exchange the handshake actually 
 
 ## How it works
 
-Paste a hostname, or a URL (`https://chase.com/login` is fine). pqscan does the TLS handshakes, grades the result, and links a permalink with a share card. The wall is the daily scan of a fixed list. Nothing you look up is written to disk.
+Paste a hostname, or a URL (`https://chase.com/login` is fine). pqscan probes the bare name, `www`, a known login host when the curated list has one, and a host the site redirects to. The grade is the best host that finished a handshake. A timeout is unreachable, not a no. The permalink is `/site/<domain>`, with a share card. The wall is the daily scan of a fixed list. Nothing you look up is written to disk.
 
 ## How to run
 
@@ -170,7 +170,7 @@ Create the Vercel project from this GitHub repo after the config is on `main`. L
 
 The in-memory cache and the per-IP rate limit live in the function instance. A cold start has an empty cache, and two instances do not share counters. That is expected. Nothing about a lookup is written down.
 
-The daily GitHub Action scans and commits `data/*.json` to `main`. If the Vercel project deploys that branch, the push rebuilds the function with the new JSON. The scanner itself does not run on Vercel: it is too long and it has to write the files.
+The daily GitHub Action scans and commits `data/*.json` to `main`. If the Vercel project deploys that branch, the push rebuilds the function with the new JSON. That is the scheduled re-scan. A Vercel cron cannot finish the wall: each site is several real handshakes, and a function stops at `maxDuration`. The scanner does not run inside the function, and the function does not write the JSON. No extra environment variable is required for the schedule.
 
 `go run ./cmd/pqscan` is unchanged. It reads `data/` from disk and listens on `PORT` (default 8080).
 
