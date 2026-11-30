@@ -15,8 +15,7 @@ func TestHandlerServesEmbeddedRoutes(t *testing.T) {
 		substr string
 	}{
 		{path: "/", substr: "Why it matters"},
-		{path: "/learn", substr: "harvest-now-decrypt-later"},
-		{path: "/compare", substr: "PQC Toolbox"},
+		{path: "/learn", substr: "What does 'not quantum safe' mean?"},
 		{path: "/check/cloudflare.com", substr: "cloudflare.com"},
 		{path: "/list", substr: "Check a list"},
 		{path: "/changes", substr: "Changed this week"},

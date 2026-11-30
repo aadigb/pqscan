@@ -40,49 +40,6 @@
   {{end}}
 </section>
 
-<section class="section" id="versus">
-  <p class="kicker">How this compares</p>
-  <h2>Same kind of handshake. Different job.</h2>
-  <p class="fine">Only what each public page said on 30 Nov 2026. <a href="/compare">The full table</a>.</p>
-  <div class="table-wrap">
-    <table class="cmp home-cmp">
-      <thead>
-        <tr>
-          <th></th>
-          <th>This site</th>
-          <th><a href="https://pqctoolbox.com/">PQC Toolbox</a></th>
-          <th><a href="https://quantumhello.xyz/">QuantumHello</a></th>
-          <th><a href="https://www.certkit.io/tools/post-quantum-tls-checker">CertKit</a></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th>Handshake</th>
-          <td>Yes</td>
-          <td>Yes, plus a <a href="https://pqctoolbox.com/browser-tls/">browser check</a></td>
-          <td>Yes. <a href="https://github.com/singe/QuantumHello">Source is public</a></td>
-          <td>Yes, including pure ML-KEM-768</td>
-        </tr>
-        <tr>
-          <th>Leaderboard</th>
-          <td>Yes, from saved scans</td>
-          <td>Not described</td>
-          <td>Not described</td>
-          <td>Not a public ranking</td>
-        </tr>
-        <tr>
-          <th>Price</th>
-          <td>Free</td>
-          <td>No price shown</td>
-          <td>No price shown</td>
-          <td>Free checker, 10 an hour</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="fine"><a href="https://arkapi.dev/post-quantum-check/">ArkAPI</a> publishes a JSON score and charges 5 sats after 10 checks a day. <a href="https://www.mylesagnew.com/pqctest/">Myles Agnew</a> tests only X25519MLKEM768 and says the hostname is not stored. <a href="/compare">Where each one does more</a>.</p>
-</section>
-
 {{if .HasScan}}
 <section class="section" id="list">
   <p class="kicker">Curated list</p>
@@ -94,6 +51,7 @@
   </div>
   <label class="sr" for="q">Search the list</label>
   <input id="q" class="finder" type="search" placeholder="Search sites" autocomplete="off">
+  {{template "notsafe" .}}
   <div class="table-wrap">
     <table class="board" id="board">
       <thead>

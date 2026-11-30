@@ -34,7 +34,6 @@
     <footer class="site-footer">
       <a href="/">Check</a><span class="dot">·</span>
       <a href="/learn">Why it matters</a><span class="dot">·</span>
-      <a href="/compare">Compare</a><span class="dot">·</span>
       <a href="/list">Check a list</a><span class="dot">·</span>
       <a href="/changes">Changed this week</a><span class="dot">·</span>
       <a href="https://github.com/aadigb/pqscan/issues/new">Correction</a>
@@ -50,8 +49,15 @@
 <a class="logo" href="/"><img src="/static/logo.svg" width="36" height="36" alt=""> Is it quantum-safe?</a>
 <nav class="nav" aria-label="Pages">
   <a href="/learn">Why it matters</a>
-  <a href="/compare">Compare</a>
   <a href="/list">A list</a>
   <a href="/changes">This week</a>
 </nav>
+{{end}}
+
+{{define "notsafe"}}
+<div class="prose notsafe" id="not-quantum-safe">
+  <h2>What does 'not quantum safe' mean?</h2>
+  <p>When we say a site isn't quantum safe, it means the site still sets up its secure connection using older math, called classical key exchange, that a big enough quantum computer could break. It doesn't mean the bank is hacked today, or that your password is weak.</p>
+  <p>The real risk is called "harvest now, decrypt later." Someone can record the encrypted traffic between you and your bank today, and that's cheap and easy to store. Then, years from now, once a strong quantum computer exists, they can unlock that recording and read it. That would expose whatever was sent, like account numbers, balances, transactions, personal info, and possibly login session data. Sites marked "hybrid" add a new post-quantum key exchange (ML-KEM), so recorded traffic stays locked even after quantum computers arrive.</p>
+</div>
 {{end}}

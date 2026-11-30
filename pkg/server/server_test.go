@@ -58,6 +58,12 @@ func TestHomeBlocksPrivateAndExplainsInPlainWords(t *testing.T) {
 	if !strings.Contains(home, "Banks 0/1") || !strings.Contains(home, ">NO<") || !strings.Contains(home, "/static/board.js") {
 		t.Fatal("compact list missing")
 	}
+	if !strings.Contains(home, "What does 'not quantum safe' mean?") || !strings.Contains(home, "When we say a site isn't quantum safe") {
+		t.Fatal("missing the not-quantum-safe explanation")
+	}
+	if strings.Contains(home, "PQC Toolbox") || strings.Contains(home, `href="/compare"`) {
+		t.Fatal("competitor comparison is still on the home page")
+	}
 	if !strings.Contains(home, "https://www.isitquantumsafe.com") {
 		t.Fatal("default canonical is not www")
 	}
@@ -181,17 +187,18 @@ func TestPublicURLFeedsCanonicalPages(t *testing.T) {
 
 	rec = httptest.NewRecorder()
 	s.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/compare", nil))
-	body = rec.Body.String()
-	if rec.Code != 200 || !strings.Contains(body, origin+"/compare") || !strings.Contains(body, "PQC Toolbox") || !strings.Contains(body, "Where they do more") {
-		t.Fatalf("compare %d", rec.Code)
+	if rec.Code != http.StatusNotFound {
+		t.Fatalf("compare still public: %d", rec.Code)
 	}
-	if !strings.Contains(body, origin+"/og/compare.png") {
-		t.Fatal("compare OG image is not under PUBLIC_URL")
+	rec = httptest.NewRecorder()
+	s.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/learn", nil))
+	if !strings.Contains(rec.Body.String(), "What does 'not quantum safe' mean?") {
+		t.Fatal("learn page missing the not-quantum-safe explanation")
 	}
 
 	rec = httptest.NewRecorder()
 	s.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/sitemap.xml", nil))
-	if rec.Code != 200 || !strings.Contains(rec.Body.String(), origin+"/learn") || !strings.Contains(rec.Body.String(), origin+"/compare") {
+	if rec.Code != 200 || !strings.Contains(rec.Body.String(), origin+"/learn") || strings.Contains(rec.Body.String(), "/compare") {
 		t.Fatalf("sitemap %s", rec.Body.String())
 	}
 	rec = httptest.NewRecorder()

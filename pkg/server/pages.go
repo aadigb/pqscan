@@ -19,17 +19,6 @@ func (s *Server) learn(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-func (s *Server) comparePage(w http.ResponseWriter, r *http.Request) {
-	base := s.base(r)
-	s.render(w, "compare.html", Page{
-		Title:     "How this check compares",
-		Desc:      "An honest look at PQC Toolbox, QuantumHello, CertKit, ArkAPI, and Myles Agnew's checker. Only features their public pages described on 30 Nov 2026.",
-		Canonical: base + "/compare",
-		OGImage:   base + "/og/compare.png",
-		OGAlt:     "How this check compares",
-	})
-}
-
 func (s *Server) robots(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 	fmt.Fprintf(w, "User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n", s.base(r))
@@ -40,7 +29,7 @@ func (s *Server) sitemap(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/xml; charset=utf-8")
 	fmt.Fprintf(w, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n")
 	fmt.Fprintf(w, "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n")
-	for _, path := range []string{"/", "/learn", "/compare", "/list", "/changes"} {
+	for _, path := range []string{"/", "/learn", "/list", "/changes"} {
 		fmt.Fprintf(w, "  <url><loc>%s</loc></url>\n", xmlEscape(base+path))
 	}
 	fmt.Fprintf(w, "</urlset>\n")
