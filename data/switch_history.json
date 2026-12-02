@@ -16,5 +16,14 @@
     "quantum_safe": 224,
     "pct": 62.745098039215684,
     "pct_known": true
+  },
+  {
+    "date": "2026-12-02",
+    "list_id": "JZYLY",
+    "depth": 500,
+    "completed": 358,
+    "quantum_safe": 224,
+    "pct": 62.56983240223464,
+    "pct_known": true
   }
 ]
