@@ -1,0 +1,67 @@
+{
+  "checked": "2026-12-05",
+  "context": [
+    {
+      "text": "EMV contact chips have used RSA public-key cryptography since the specification began. EMVCo has also added elliptic-curve cryptography. Both can be broken by a large enough quantum computer. A longer RSA key only slows today's computers.",
+      "url": "https://www.emvco.com/news-publications/emv-chip-specifications-to-support-elliptic-curve-cryptography/",
+      "source_type": "standards guidance",
+      "checked": "2026-12-05"
+    },
+    {
+      "text": "NIST IR 8547 (October 2026) says quantum-vulnerable key establishment, including RSA and elliptic-curve methods, is deprecated after 2030 and disallowed after 2035. Those are transition dates, not a measurement of this organization.",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+      "source_type": "standards guidance",
+      "checked": "2026-12-05"
+    }
+  ],
+  "orgs": [
+    {
+      "hosts": ["chase.com"],
+      "name": "JPMorgan Chase",
+      "claims": [
+        {
+          "text": "JPMorgan Chase's 2025 Form 10-K says the firm could have to invest in quantum-resistant encryption, and that the transition may not be finished before those threats are operational. Third parties that move slower could leave it more exposed.",
+          "url": "https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2025/4th-quarter/corp-10k-2025.pdf",
+          "source_type": "SEC 10-K/annual report",
+          "checked": "2026-12-05"
+        },
+        {
+          "text": "JPMorgan Chase's technology group describes work on a threshold version of ML-DSA, the NIST post-quantum signature, for public distributed ledgers. That is a research result, not a statement that chase.com already uses it.",
+          "url": "https://www.jpmorganchase.com/about/technology/blog/pioneering-advanced-cryptography",
+          "source_type": "official security page",
+          "checked": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "hosts": ["bankofamerica.com"],
+      "name": "Bank of America",
+      "claims": [
+        {
+          "text": "Bank of America's 2025 Form 10-K says advances in quantum computing may introduce cryptography risks that threaten the security of its information and systems, and may strengthen attackers. The filing does not describe a finished post-quantum migration.",
+          "url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings/content/0000070858-26-000157/bac-20251231.htm",
+          "source_type": "SEC 10-K/annual report",
+          "checked": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "hosts": ["citi.com"],
+      "name": "Citibank",
+      "claims": [
+        {
+          "text": "Citigroup's 2025 Form 10-K says cyberattack techniques change rapidly, including from emerging technologies such as AI and quantum computing. That is a risk mention. It is not a published migration plan.",
+          "url": "https://www.citigroup.com/rcs/citigpa/storage/public/citi-2025-10-k-2-20-26.pdf",
+          "source_type": "SEC 10-K/annual report",
+          "checked": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "hosts": ["wellsfargo.com"],
+      "name": "Wells Fargo",
+      "claims": [],
+      "none": "No public post-quantum plan found (as of 5 Dec 2026)."
+    }
+  ]
+}

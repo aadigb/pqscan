@@ -65,31 +65,32 @@ type Outcome struct {
 
 // Result is everything the site is willing to say about one hostname.
 type Result struct {
-	Host            string    `json:"host"`
-	Name            string    `json:"name,omitempty"`
-	Short           string    `json:"short,omitempty"`
-	Category        string    `json:"category,omitempty"`
-	X               string    `json:"x,omitempty"`
-	NewsQuery       string    `json:"news_query,omitempty"`
-	Status          string    `json:"status"`
-	Error           string    `json:"error,omitempty"`
-	CheckedAt       time.Time `json:"checked_at"`
-	IP              string    `json:"ip,omitempty"`
-	QuantumSafe     bool      `json:"quantum_safe"`
-	Grade           string    `json:"grade,omitempty"`
-	Verdict         string    `json:"verdict,omitempty"`
-	Plain           string    `json:"plain,omitempty"`
-	Scope           string    `json:"scope,omitempty"`
-	Browser         Outcome   `json:"browser"`
-	BrowserFallback bool      `json:"browser_fallback,omitempty"`
-	PQOnly          Outcome   `json:"pq_only"`
-	GroupsAccepted  []string  `json:"groups_accepted,omitempty"`
-	KeyShareNote    string    `json:"key_share_note,omitempty"`
-	Legacy10        string    `json:"legacy_tls10,omitempty"`
-	Legacy11        string    `json:"legacy_tls11,omitempty"`
-	CertSignature   string    `json:"cert_signature,omitempty"`
-	CertPublicKey   string    `json:"cert_public_key,omitempty"`
-	CertNote        string    `json:"cert_note,omitempty"`
+	Host            string     `json:"host"`
+	Name            string     `json:"name,omitempty"`
+	Short           string     `json:"short,omitempty"`
+	Category        string     `json:"category,omitempty"`
+	X               string     `json:"x,omitempty"`
+	NewsQuery       string     `json:"news_query,omitempty"`
+	Status          string     `json:"status"`
+	Error           string     `json:"error,omitempty"`
+	CheckedAt       time.Time  `json:"checked_at"`
+	IP              string     `json:"ip,omitempty"`
+	QuantumSafe     bool       `json:"quantum_safe"`
+	Grade           string     `json:"grade,omitempty"`
+	Verdict         string     `json:"verdict,omitempty"`
+	Plain           string     `json:"plain,omitempty"`
+	Scope           string     `json:"scope,omitempty"`
+	Browser         Outcome    `json:"browser"`
+	BrowserFallback bool       `json:"browser_fallback,omitempty"`
+	PQOnly          Outcome    `json:"pq_only"`
+	GroupsAccepted  []string   `json:"groups_accepted,omitempty"`
+	KeyShareNote    string     `json:"key_share_note,omitempty"`
+	Legacy10        string     `json:"legacy_tls10,omitempty"`
+	Legacy11        string     `json:"legacy_tls11,omitempty"`
+	CertSignature   string     `json:"cert_signature,omitempty"`
+	CertPublicKey   string     `json:"cert_public_key,omitempty"`
+	CertNote        string     `json:"cert_note,omitempty"`
+	Chain           []CertFact `json:"chain,omitempty"`
 	// CheckedHost is the hostname the grade came from when several names were probed.
 	CheckedHost string `json:"checked_host,omitempty"`
 	// Hosts is every name probed for this site. Empty on a single-host result.
@@ -226,13 +227,15 @@ func (c *Checker) probe(ctx context.Context, host, addr string, forceSkip bool) 
 
 	var browser, pq Outcome
 	var leaf *x509.Certificate
+	var chain []*x509.Certificate
 	var browserErr error
 	var leg10, leg11 string
 	done := make(chan struct{}, 4)
 	go func() {
-		var cert *x509.Certificate
-		browser, cert, browserErr = c.handshake(ctx, addr, browserConfig(host, skip))
-		leaf = cert
+		browser, chain, browserErr = c.handshake(ctx, addr, browserConfig(host, skip))
+		if len(chain) > 0 {
+			leaf = chain[0]
+		}
 		done <- struct{}{}
 	}()
 	go func() {
@@ -254,11 +257,12 @@ func (c *Checker) probe(ctx context.Context, host, addr string, forceSkip bool) 
 	}
 	fallback := false
 	if !browser.OK && retryClassical(browserErr) {
-		classic, cert, _ := c.handshake(ctx, addr, classicalConfig(host, skip))
+		classic, classicChain, _ := c.handshake(ctx, addr, classicalConfig(host, skip))
 		if classic.OK {
 			browser = classic
-			if cert != nil {
-				leaf = cert
+			if len(classicChain) > 0 {
+				leaf = classicChain[0]
+				chain = classicChain
 			}
 			fallback = true
 		}
@@ -278,6 +282,7 @@ func (c *Checker) probe(ctx context.Context, host, addr string, forceSkip bool) 
 		res.CertSignature = leaf.SignatureAlgorithm.String()
 		res.CertPublicKey = leaf.PublicKeyAlgorithm.String()
 	}
+	res.Chain = DescribeChain(chain)
 	if !browser.OK {
 		res.Status = StatusError
 		if browser.Error != "" {
@@ -353,14 +358,10 @@ func legacyConfig(host string, skip bool, version uint16) *tls.Config {
 	}
 }
 
-func (c *Checker) handshake(ctx context.Context, addr string, cfg *tls.Config) (Outcome, *x509.Certificate, error) {
+func (c *Checker) handshake(ctx context.Context, addr string, cfg *tls.Config) (Outcome, []*x509.Certificate, error) {
 	state, err := c.dialTLS(ctx, addr, cfg)
 	if err != nil {
 		return Outcome{Error: cleanErr(err)}, nil, err
-	}
-	var leaf *x509.Certificate
-	if len(state.PeerCertificates) > 0 {
-		leaf = state.PeerCertificates[0]
 	}
 	return Outcome{
 		OK:         true,
@@ -368,7 +369,22 @@ func (c *Checker) handshake(ctx context.Context, addr string, cfg *tls.Config) (
 		Group:      state.CurveID.String(),
 		GroupPQ:    IsHybridPQ(state.CurveID),
 		Cipher:     tls.CipherSuiteName(state.CipherSuite),
-	}, leaf, nil
+	}, state.PeerCertificates, nil
+}
+
+// Version reports whether host accepts one TLS version. It does not guess.
+func (c *Checker) Version(ctx context.Context, raw string, version uint16) string {
+	host, ip, res := c.prepare(ctx, raw)
+	if res.Status != "" {
+		if res.Status == StatusBlocked {
+			return LegacyUnknown
+		}
+		return LegacyUnknown
+	}
+	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	defer cancel()
+	_, err := c.dialTLS(ctx, net.JoinHostPort(ip.String(), "443"), legacyConfig(host, c.SkipVerify, version))
+	return legacyStatus(err)
 }
 
 // retryClassical is the browser fallback: if the hybrid ClientHello is dropped
