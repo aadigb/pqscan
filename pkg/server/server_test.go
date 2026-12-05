@@ -214,6 +214,27 @@ func TestPublicURLFeedsCanonicalPages(t *testing.T) {
 	}
 }
 
+func TestDisclosuresStayOffTheScore(t *testing.T) {
+	s, err := New(Config{DataDir: "../../data"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	rec := httptest.NewRecorder()
+	s.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/site/chase.com", nil))
+	body := rec.Body.String()
+	if rec.Code != 200 || !strings.Contains(body, "What they've told us") || !strings.Contains(body, "corp-10k-2025.pdf") {
+		t.Fatalf("chase disclosure %d", rec.Code)
+	}
+	if !strings.Contains(body, "Self-reported. Not part of the scan.") {
+		t.Fatal("missing the label")
+	}
+	rec = httptest.NewRecorder()
+	s.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/site/wellsfargo.com", nil))
+	if !strings.Contains(rec.Body.String(), "No public post-quantum plan found (as of 5 Dec 2026).") {
+		t.Fatal("wells missing the not-found line")
+	}
+}
+
 func TestRateLimitPerIP(t *testing.T) {
 	dir := t.TempDir()
 	if err := os.WriteFile(filepath.Join(dir, "targets.json"), []byte("[]"), 0o644); err != nil {

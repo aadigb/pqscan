@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/aadigb/pqscan/pkg/compare"
+	"github.com/aadigb/pqscan/pkg/disclose"
 	"github.com/aadigb/pqscan/pkg/doomsday"
 	"github.com/aadigb/pqscan/pkg/history"
 	"github.com/aadigb/pqscan/pkg/leaderboard"
@@ -133,21 +134,25 @@ type changeView struct {
 
 type resultView struct {
 	Page
-	Result     probe.Result
-	When       string
-	Source     string
-	SourceNote string
-	Compare    compare.Card
-	WidthClass string
-	Clock      doomsday.Clock
-	Story      history.Story
-	ShareURL   string
-	NagURL     string
-	NagOK      bool
-	Means      string
-	Fix        string
-	BadgeURL   string
-	News       news.Bundle
+	Result        probe.Result
+	When          string
+	Source        string
+	SourceNote    string
+	Compare       compare.Card
+	WidthClass    string
+	Clock         doomsday.Clock
+	Story         history.Story
+	ShareURL      string
+	NagURL        string
+	NagOK         bool
+	Means         string
+	Fix           string
+	HNDL          string
+	CipherNote    string
+	Disclosure    disclose.Page
+	HasDisclosure bool
+	BadgeURL      string
+	News          news.Bundle
 }
 
 type messageView struct {

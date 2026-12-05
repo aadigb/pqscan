@@ -18,6 +18,8 @@ import (
 
 	"github.com/aadigb/pqscan/pkg/cache"
 	"github.com/aadigb/pqscan/pkg/compare"
+	"github.com/aadigb/pqscan/pkg/deep"
+	"github.com/aadigb/pqscan/pkg/disclose"
 	"github.com/aadigb/pqscan/pkg/doomsday"
 	"github.com/aadigb/pqscan/pkg/grade"
 	"github.com/aadigb/pqscan/pkg/history"
@@ -54,6 +56,8 @@ type Server struct {
 	news     *news.Fetcher
 	results  *cache.TTL[probe.Result]
 	stories  *cache.TTL[news.Bundle]
+	deep     *cache.TTL[deep.Report]
+	said     disclose.File
 	pngs     *cache.TTL[[]byte]
 	checks   *limit.Limiter
 	checkAll *limit.Limiter
@@ -81,6 +85,7 @@ func New(cfg Config) (*Server, error) {
 		news:     &news.Fetcher{},
 		results:  cache.New[probe.Result](512),
 		stories:  cache.New[news.Bundle](512),
+		deep:     cache.New[deep.Report](256),
 		pngs:     cache.New[[]byte](256),
 		checks:   limit.New(8, time.Minute),
 		checkAll: limit.New(60, time.Minute),
@@ -89,6 +94,7 @@ func New(cfg Config) (*Server, error) {
 		pages:    map[string]*template.Template{},
 		targets:  map[string]leaderboard.Target{},
 	}
+	s.said = s.loadDisclosures()
 	for _, name := range []string{"home.html", "result.html", "changes.html", "message.html", "list.html", "learn.html"} {
 		t, err := template.New("layout.html").Funcs(templateFuncs).ParseFS(web.Files, "templates/layout.html", "templates/"+name)
 		if err != nil {
@@ -121,6 +127,7 @@ func New(cfg Config) (*Server, error) {
 		_, _ = w.Write([]byte("ok"))
 	})
 	s.mux.HandleFunc("GET /api/check", s.apiCheck)
+	s.mux.HandleFunc("GET /api/deep", s.apiDeep)
 	s.mux.HandleFunc("GET /api/leaderboard", s.apiLeaderboard)
 	s.mux.HandleFunc("GET /api/switch", s.apiSwitch)
 	if cfg.WarmNews {
@@ -221,6 +228,48 @@ func (s *Server) checkPage(w http.ResponseWriter, r *http.Request) {
 	data := s.resultData(r, res, source)
 	w.Header().Set("Cache-Control", "no-store")
 	s.render(w, "result.html", data)
+}
+
+func (s *Server) apiDeep(w http.ResponseWriter, r *http.Request) {
+	q := r.URL.Query().Get("domain")
+	if q == "" {
+		q = r.URL.Query().Get("host")
+	}
+	host, err := safety.Normalize(q)
+	if err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": err.Error()})
+		return
+	}
+	host = sites.Apex(host)
+	if rep, ok := s.deep.Get(host); ok {
+		writeJSON(w, http.StatusOK, rep)
+		return
+	}
+	ip := clientIP(r, s.cfg.TrustProxy)
+	if !s.checks.Allow(ip) || !s.checkAll.Allow("all") {
+		writeJSON(w, http.StatusTooManyRequests, map[string]string{"error": "Too many checks. Try again in a minute."})
+		return
+	}
+	graded := host
+	if row, ok := s.boardResult(host); ok && row.CheckedHost != "" {
+		graded = row.CheckedHost
+	}
+	rep := deep.Scan(r.Context(), s.checker, host, graded)
+	s.deep.Set(host, rep, 15*time.Minute)
+	writeJSON(w, http.StatusOK, rep)
+}
+
+func (s *Server) loadDisclosures() disclose.File {
+	if s.data != nil {
+		if f, err := disclose.Load(s.data, "disclosures.json"); err == nil {
+			return f
+		}
+	}
+	f, err := disclose.Load(os.DirFS(s.cfg.DataDir), "disclosures.json")
+	if err != nil {
+		return disclose.File{}
+	}
+	return f
 }
 
 func (s *Server) apiCheck(w http.ResponseWriter, r *http.Request) {
@@ -430,6 +479,7 @@ func (s *Server) resultData(r *http.Request, res probe.Result, source string) re
 		alt = title
 	}
 	note := sourceNote(source, res, board)
+	said, hasSaid := s.said.For(res.Host)
 	return resultView{
 		Page: Page{
 			Title: title, Desc: clip(desc, 200), Canonical: link,
@@ -439,6 +489,9 @@ func (s *Server) resultData(r *http.Request, res probe.Result, source string) re
 		Compare: card, WidthClass: widthClass(card.Pct), Clock: clock, Story: story,
 		ShareURL: shareURL, NagURL: nagURL, NagOK: nagOK,
 		Means: grade.Means(res), Fix: grade.Fix(res),
+		HNDL:       deep.HNDL(res.Status == probe.StatusOK && res.QuantumSafe, res.Browser.Group),
+		CipherNote: deep.CipherNote(res.Browser.Cipher),
+		Disclosure: said, HasDisclosure: hasSaid,
 		BadgeURL: base + "/badge/" + sites.Apex(res.Host) + ".svg",
 		News:     bundle,
 	}

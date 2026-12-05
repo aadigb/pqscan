@@ -61,6 +61,8 @@
   <p class="kicker">The handshakes</p>
   <dl class="facts">
     <div><dt>Browser-like</dt><dd>{{.Result.Browser.TLSVersion}} · {{.Result.Browser.Group}}{{if .Result.Browser.Cipher}} · {{.Result.Browser.Cipher}}{{end}}</dd></div>
+    {{if .HNDL}}<div><dt>Recorded traffic</dt><dd>{{.HNDL}}</dd></div>{{end}}
+    {{if .CipherNote}}<div><dt>Cipher</dt><dd>{{.CipherNote}}</dd></div>{{end}}
     <div><dt>Post-quantum only</dt><dd>{{if .Result.PQOnly.OK}}accepted {{.Result.PQOnly.Group}}{{else}}not accepted{{if .Result.PQOnly.Error}} · {{.Result.PQOnly.Error}}{{end}}{{end}}</dd></div>
     {{if .Result.GroupsAccepted}}<div><dt>Accepted alone</dt><dd>{{range $i, $g := .Result.GroupsAccepted}}{{if $i}}, {{end}}{{$g}}{{end}}</dd></div>{{end}}
     {{if .Result.KeyShareNote}}<div><dt>Key share</dt><dd>{{.Result.KeyShareNote}}</dd></div>{{end}}
@@ -98,6 +100,39 @@
     {{if .NagOK}}<a class="textlink" href="{{.NagURL}}" target="_blank" rel="noopener noreferrer">Tell them to fix it</a>{{end}}
   </div>
 </section>
+
+<section class="section" id="deep">
+  <p class="kicker">Deeper public checks</p>
+  <h2>What else is visible.</h2>
+  <p id="deep-status" class="fine" data-host="{{.Result.Host}}">The key-exchange result above is ready. The certificate chain, other public names, mail, and DNS are still loading.</p>
+  <div id="deep-body"></div>
+</section>
+<script src="/static/deep.js" defer></script>
+
+{{if .HasDisclosure}}
+<section class="section" id="told">
+  <p class="kicker">What they've told us</p>
+  <h2>Self-reported. Not part of the scan.</h2>
+  <p class="fine">These sentences are from public pages and filings. They are not a measurement of {{if .Disclosure.Name}}{{.Disclosure.Name}}{{else}}this site{{end}}, and they do not change the grade.</p>
+  {{if .Disclosure.Claims}}
+  <ul class="fails">
+    {{range .Disclosure.Claims}}
+    <li><a href="{{.URL}}">{{.Text}}</a> <span>{{.SourceType}}{{if .Checked}} · checked {{.Checked}}{{end}}</span></li>
+    {{end}}
+  </ul>
+  {{else if .Disclosure.None}}
+  <p>{{.Disclosure.None}}</p>
+  {{end}}
+  {{if .Disclosure.Context}}
+  <p class="kicker">Context, not this organization</p>
+  <ul class="fails">
+    {{range .Disclosure.Context}}
+    <li><a href="{{.URL}}">{{.Text}}</a> <span>{{.SourceType}}</span></li>
+    {{end}}
+  </ul>
+  {{end}}
+</section>
+{{end}}
 
 <section class="section">
   <p class="kicker">{{if eq .News.Kind "fallback"}}Post-quantum news{{else if eq .News.Kind "none"}}News{{else}}Security news{{end}}</p>
