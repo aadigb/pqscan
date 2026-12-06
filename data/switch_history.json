@@ -52,5 +52,14 @@
     "quantum_safe": 230,
     "pct": 64.42577030812325,
     "pct_known": true
+  },
+  {
+    "date": "2026-12-06",
+    "list_id": "Y82ZG",
+    "depth": 500,
+    "completed": 357,
+    "quantum_safe": 231,
+    "pct": 64.70588235294117,
+    "pct_known": true
   }
 ]
