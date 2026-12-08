@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T00:33:28.003202505Z",
+  "updated_at": "2026-12-08T22:27:03.245235701Z",
   "hosts": {
     "53.com": {
       "checks": [
@@ -9035,6 +9035,15 @@
           "grade": "D",
           "tls_version": "TLS 1.3",
           "browser_group": "X25519",
+          "checked_host": "wikipedia.org"
+        },
+        {
+          "date": "2026-12-08",
+          "status": "ok",
+          "quantum_safe": true,
+          "grade": "A",
+          "tls_version": "TLS 1.3",
+          "browser_group": "X25519MLKEM768",
           "checked_host": "wikipedia.org"
         }
       ]
