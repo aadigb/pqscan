@@ -88,5 +88,14 @@
     "quantum_safe": 236,
     "pct": 65.92178770949721,
     "pct_known": true
+  },
+  {
+    "date": "2026-12-12",
+    "list_id": "5635N",
+    "depth": 500,
+    "completed": 357,
+    "quantum_safe": 235,
+    "pct": 65.82633053221288,
+    "pct_known": true
   }
 ]
