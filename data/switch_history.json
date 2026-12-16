@@ -124,5 +124,14 @@
     "quantum_safe": 236,
     "pct": 66.66666666666666,
     "pct_known": true
+  },
+  {
+    "date": "2026-12-16",
+    "list_id": "XNGGN",
+    "depth": 500,
+    "completed": 354,
+    "quantum_safe": 238,
+    "pct": 67.2316384180791,
+    "pct_known": true
   }
 ]
