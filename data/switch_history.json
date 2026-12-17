@@ -133,5 +133,14 @@
     "quantum_safe": 237,
     "pct": 66.7605633802817,
     "pct_known": true
+  },
+  {
+    "date": "2026-12-17",
+    "list_id": "5QVVN",
+    "depth": 500,
+    "completed": 354,
+    "quantum_safe": 237,
+    "pct": 66.94915254237289,
+    "pct_known": true
   }
 ]
