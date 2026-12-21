@@ -169,5 +169,14 @@
     "quantum_safe": 239,
     "pct": 66.94677871148458,
     "pct_known": true
+  },
+  {
+    "date": "2026-12-21",
+    "list_id": "LGNZ4",
+    "depth": 500,
+    "completed": 356,
+    "quantum_safe": 240,
+    "pct": 67.41573033707866,
+    "pct_known": true
   }
 ]
