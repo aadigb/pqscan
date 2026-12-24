@@ -1,19 +1,19 @@
 {
   "source": "Tranco",
-  "list_id": "WNLP9",
-  "list_date": "2026-12-22",
-  "list_url": "https://tranco-list.eu/list/WNLP9",
+  "list_id": "N4ZGW",
+  "list_date": "2026-12-23",
+  "list_url": "https://tranco-list.eu/list/N4ZGW",
   "depth": 500,
-  "scanned_at": "2026-12-23T17:55:48.299538158Z",
+  "scanned_at": "2026-12-24T17:47:42.368390538Z",
   "attempted": 500,
   "completed": 357,
   "failed": 143,
-  "retried_www": 167,
-  "recovered_www": 24,
+  "retried_www": 169,
+  "recovered_www": 26,
   "quantum_safe": 241,
   "pct": 67.50700280112045,
   "pct_known": true,
-  "note": "Share of Tranco top 500 pay-level domains whose browser-like TLS handshake negotiated X25519MLKEM768, SecP256r1MLKEM768, or SecP384r1MLKEM1024. If the bare name did not finish, the scan tried www.\u003cdomain\u003e once. Counted only among hosts that finished (357 of 500). 24 of those finished on www instead of the bare name. The other 143 are still unscanned, not classical. List WNLP9, dated 2026-12-22. https://tranco-list.eu/list/WNLP9",
+  "note": "Share of Tranco top 500 pay-level domains whose browser-like TLS handshake negotiated X25519MLKEM768, SecP256r1MLKEM768, or SecP384r1MLKEM1024. If the bare name did not finish, the scan tried www.\u003cdomain\u003e once. Counted only among hosts that finished (357 of 500). 26 of those finished on www instead of the bare name. The other 143 are still unscanned, not classical. List N4ZGW, dated 2026-12-23. https://tranco-list.eu/list/N4ZGW",
   "results": [
     {
       "host": "google.com",
@@ -21,7 +21,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "64.233.180.102"
+      "ip": "192.178.129.102"
     },
     {
       "host": "cloudflare.com",
@@ -51,7 +51,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "57.145.2.1"
+      "ip": "157.240.254.35"
     },
     {
       "host": "fbcdn.net",
@@ -59,7 +59,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "57.144.230.1"
+      "ip": "57.144.20.1"
     },
     {
       "host": "centinel-analytica.com",
@@ -67,7 +67,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "172.67.149.37"
+      "ip": "104.21.55.147"
     },
     {
       "host": "googleapis.com",
@@ -75,7 +75,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "172.253.115.104"
+      "ip": "74.125.132.104"
     },
     {
       "host": "youtube.com",
@@ -86,6 +86,14 @@
       "ip": "142.251.154.4"
     },
     {
+      "host": "apple.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "17.253.144.10"
+    },
+    {
       "host": "hicloudcam.com",
       "checked_host": "www.hicloudcam.com",
       "status": "ok",
@@ -93,14 +101,6 @@
       "tls_version": "TLS 1.2",
       "group": "CurveP256",
       "ip": "100.59.157.59"
-    },
-    {
-      "host": "apple.com",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "17.253.144.10"
     },
     {
       "host": "akamai.net",
@@ -114,7 +114,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "150.171.109.115"
+      "ip": "150.171.110.195"
     },
     {
       "host": "instagram.com",
@@ -122,7 +122,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "157.240.254.174"
+      "ip": "57.144.20.34"
     },
     {
       "host": "gstatic.com",
@@ -130,7 +130,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "192.178.155.120"
+      "ip": "192.178.212.120"
     },
     {
       "host": "akamaiedge.net",
@@ -158,7 +158,7 @@
       "quantum_safe": false,
       "tls_version": "TLS 1.3",
       "group": "X25519",
-      "ip": "20.236.44.162"
+      "ip": "20.76.201.171"
     },
     {
       "host": "twitter.com",
@@ -166,7 +166,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "162.159.140.229"
+      "ip": "172.66.0.227"
     },
     {
       "host": "triplinkintl.com",
@@ -174,7 +174,7 @@
       "quantum_safe": false,
       "tls_version": "TLS 1.2",
       "group": "X25519",
-      "ip": "43.107.192.234"
+      "ip": "43.107.189.231"
     },
     {
       "host": "appsflyersdk.com",
@@ -182,7 +182,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "13.226.238.61"
+      "ip": "13.227.87.13"
     },
     {
       "host": "akadns.net",
@@ -197,7 +197,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "64.233.180.104"
+      "ip": "172.217.214.104"
     },
     {
       "host": "googletagmanager.com",
@@ -205,7 +205,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "142.251.111.97"
+      "ip": "192.178.212.97"
     },
     {
       "host": "cloudfront.net",
@@ -219,7 +219,7 @@
       "quantum_safe": false,
       "tls_version": "TLS 1.2",
       "group": "X25519",
-      "ip": "89.221.239.1"
+      "ip": "90.156.232.4"
     },
     {
       "host": "domaincontrol.com",
@@ -247,7 +247,7 @@
       "quantum_safe": false,
       "tls_version": "TLS 1.3",
       "group": "X25519",
-      "ip": "140.82.114.3"
+      "ip": "140.82.113.3"
     },
     {
       "host": "aaplimg.com",
@@ -267,7 +267,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "208.80.154.224"
+      "ip": "208.80.153.224"
     },
     {
       "host": "sharepoint.com",
@@ -294,10 +294,12 @@
       "ip": "207.45.72.1"
     },
     {
-      "host": "gtld-servers.net",
-      "status": "error",
+      "host": "cloud.microsoft",
+      "status": "ok",
       "quantum_safe": false,
-      "error": "No DNS record for that name."
+      "tls_version": "TLS 1.3",
+      "group": "X25519",
+      "ip": "20.236.44.162"
     },
     {
       "host": "fastly.net",
@@ -308,18 +310,24 @@
       "ip": "151.101.1.6"
     },
     {
-      "host": "cloud.microsoft",
-      "status": "ok",
+      "host": "gtld-servers.net",
+      "status": "error",
       "quantum_safe": false,
-      "tls_version": "TLS 1.3",
-      "group": "X25519",
-      "ip": "20.236.44.162"
+      "error": "No DNS record for that name."
     },
     {
       "host": "apple-dns.net",
       "status": "error",
       "quantum_safe": false,
       "error": "No DNS record for that name."
+    },
+    {
+      "host": "whatsapp.net",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "57.144.21.32"
     },
     {
       "host": "office.com",
@@ -330,15 +338,13 @@
       "ip": "13.107.6.156"
     },
     {
-      "host": "whatsapp.net",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "57.145.3.32"
+      "host": "pv-cdn.net",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "No DNS record for that name."
     },
     {
-      "host": "pv-cdn.net",
+      "host": "office.net",
       "status": "error",
       "quantum_safe": false,
       "error": "No DNS record for that name."
@@ -352,18 +358,12 @@
       "ip": "204.79.197.212"
     },
     {
-      "host": "office.net",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "No DNS record for that name."
-    },
-    {
       "host": "x.com",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "162.159.140.229"
+      "ip": "172.66.0.227"
     },
     {
       "host": "bing.com",
@@ -379,14 +379,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "142.251.16.93"
-    },
-    {
-      "host": "windows.net",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "The certificate was not trusted.",
-      "ip": "20.231.239.246"
+      "ip": "74.125.201.91"
     },
     {
       "host": "dotaplabs.net",
@@ -395,20 +388,19 @@
       "error": "No DNS record for that name."
     },
     {
+      "host": "windows.net",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "The certificate was not trusted.",
+      "ip": "20.76.201.171"
+    },
+    {
       "host": "googlesyndication.com",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "192.179.24.104"
-    },
-    {
-      "host": "pinterest.com",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "151.101.0.84"
+      "ip": "173.194.193.99"
     },
     {
       "host": "doubleclick.net",
@@ -416,7 +408,15 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "192.178.155.138"
+      "ip": "74.125.132.100"
+    },
+    {
+      "host": "pinterest.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "151.101.128.84"
     },
     {
       "host": "googleusercontent.com",
@@ -424,15 +424,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "192.179.24.132"
-    },
-    {
-      "host": "cloudflare.net",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "104.17.156.85"
+      "ip": "74.125.69.132"
     },
     {
       "host": "wa.me",
@@ -440,7 +432,15 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "57.144.75.32"
+      "ip": "157.240.254.60"
+    },
+    {
+      "host": "cloudflare.net",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "104.16.208.90"
     },
     {
       "host": "myfritz.net",
@@ -451,14 +451,6 @@
       "ip": "212.42.244.100"
     },
     {
-      "host": "goo.gl",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "142.251.111.139"
-    },
-    {
       "host": "zoom.us",
       "status": "ok",
       "quantum_safe": true,
@@ -467,28 +459,20 @@
       "ip": "170.114.52.2"
     },
     {
+      "host": "goo.gl",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "173.194.206.102"
+    },
+    {
       "host": "whatsapp.com",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "57.144.231.32"
-    },
-    {
-      "host": "tiktok.com",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "23.49.248.136"
-    },
-    {
-      "host": "icloud.com",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "17.253.144.10"
+      "ip": "57.144.195.32"
     },
     {
       "host": "astrumu.io",
@@ -499,12 +483,26 @@
       "ip": "103.224.182.212"
     },
     {
-      "host": "wordpress.org",
+      "host": "icloud.com",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "66.6.42.252"
+      "ip": "17.253.144.10"
+    },
+    {
+      "host": "tiktok.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "23.195.81.152"
+    },
+    {
+      "host": "supertms.com",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "No DNS record for that name."
     },
     {
       "host": "adobe.com",
@@ -512,13 +510,15 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "2.18.67.26"
+      "ip": "23.53.127.196"
     },
     {
-      "host": "supertms.com",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "No DNS record for that name."
+      "host": "wordpress.org",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "66.6.42.252"
     },
     {
       "host": "gvt1.com",
@@ -535,11 +535,10 @@
       "ip": "216.239.32.29"
     },
     {
-      "host": "lsrelayaccess.com",
+      "host": "virginm.net",
       "status": "error",
       "quantum_safe": false,
-      "error": "The handshake timed out. The server may be slow, or this network can't reach it.",
-      "ip": "52.92.233.179"
+      "error": "No DNS record for that name."
     },
     {
       "host": "yahoo.com",
@@ -547,13 +546,7 @@
       "quantum_safe": false,
       "tls_version": "TLS 1.3",
       "group": "X25519",
-      "ip": "74.6.231.20"
-    },
-    {
-      "host": "virginm.net",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "No DNS record for that name."
+      "ip": "74.6.231.21"
     },
     {
       "host": "gandi.net",
@@ -564,13 +557,20 @@
       "ip": "217.70.185.65"
     },
     {
-      "host": "a2z.com",
+      "host": "lsrelayaccess.com",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "The connection failed.",
+      "ip": "16.15.32.240"
+    },
+    {
+      "host": "tiktokcdn.com",
       "status": "error",
       "quantum_safe": false,
       "error": "No DNS record for that name."
     },
     {
-      "host": "tiktokcdn.com",
+      "host": "a2z.com",
       "status": "error",
       "quantum_safe": false,
       "error": "No DNS record for that name."
@@ -601,7 +601,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "3.171.61.65"
+      "ip": "3.170.103.80"
     },
     {
       "host": "spotify.com",
@@ -617,7 +617,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "152.233.22.101"
+      "ip": "143.244.60.196"
     },
     {
       "host": "aws.dev",
@@ -639,7 +639,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "162.159.138.60"
+      "ip": "162.159.128.61"
     },
     {
       "host": "baidu.com",
@@ -656,28 +656,6 @@
       "error": "No DNS record for that name."
     },
     {
-      "host": "cdn77.org",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "No DNS record for that name."
-    },
-    {
-      "host": "skype.com",
-      "status": "ok",
-      "quantum_safe": false,
-      "tls_version": "TLS 1.3",
-      "group": "X25519",
-      "ip": "20.236.44.162"
-    },
-    {
-      "host": "qq.com",
-      "status": "ok",
-      "quantum_safe": false,
-      "tls_version": "TLS 1.2",
-      "group": "X25519",
-      "ip": "203.205.254.157"
-    },
-    {
       "host": "cdninstagram.com",
       "status": "error",
       "quantum_safe": false,
@@ -689,7 +667,21 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "104.77.150.144"
+      "ip": "23.36.217.72"
+    },
+    {
+      "host": "cdn77.org",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "No DNS record for that name."
+    },
+    {
+      "host": "qq.com",
+      "status": "ok",
+      "quantum_safe": false,
+      "tls_version": "TLS 1.2",
+      "group": "X25519",
+      "ip": "113.108.81.189"
     },
     {
       "host": "3gppnetwork.org",
@@ -699,11 +691,28 @@
     },
     {
       "host": "ntp.org",
+      "checked_host": "www.ntp.org",
       "status": "ok",
       "quantum_safe": false,
       "tls_version": "TLS 1.2",
       "group": "CurveP256",
       "ip": "209.148.110.246"
+    },
+    {
+      "host": "skype.com",
+      "status": "ok",
+      "quantum_safe": false,
+      "tls_version": "TLS 1.3",
+      "group": "X25519",
+      "ip": "20.112.250.133"
+    },
+    {
+      "host": "epicgames.com",
+      "status": "ok",
+      "quantum_safe": false,
+      "tls_version": "TLS 1.3",
+      "group": "X25519",
+      "ip": "3.85.175.180"
     },
     {
       "host": "nginx.org",
@@ -722,14 +731,6 @@
       "ip": "35.190.14.201"
     },
     {
-      "host": "epicgames.com",
-      "status": "ok",
-      "quantum_safe": false,
-      "tls_version": "TLS 1.3",
-      "group": "X25519",
-      "ip": "98.85.193.7"
-    },
-    {
       "host": "f5.com",
       "status": "ok",
       "quantum_safe": true,
@@ -743,15 +744,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "142.251.179.191"
-    },
-    {
-      "host": "digicert.com",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "45.60.121.229"
+      "ip": "173.194.206.191"
     },
     {
       "host": "t.me",
@@ -773,7 +766,30 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "23.64.253.60"
+      "ip": "23.204.174.31"
+    },
+    {
+      "host": "digicert.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "45.60.131.229"
+    },
+    {
+      "host": "chatgpt.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "172.64.155.209"
+    },
+    {
+      "host": "mybluehost.me",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "The server rejected the handshake.",
+      "ip": "66.235.200.145"
     },
     {
       "host": "nginx.com",
@@ -792,6 +808,14 @@
       "ip": "192.0.78.9"
     },
     {
+      "host": "archive.ph",
+      "status": "ok",
+      "quantum_safe": false,
+      "tls_version": "TLS 1.2",
+      "group": "X25519",
+      "ip": "171.25.158.63"
+    },
+    {
       "host": "yandex.ru",
       "status": "ok",
       "quantum_safe": false,
@@ -800,35 +824,12 @@
       "ip": "77.88.55.88"
     },
     {
-      "host": "chatgpt.com",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "172.64.155.209"
-    },
-    {
       "host": "europa.eu",
       "status": "ok",
       "quantum_safe": false,
       "tls_version": "TLS 1.3",
       "group": "X25519",
-      "ip": "147.67.210.45"
-    },
-    {
-      "host": "mybluehost.me",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "The server rejected the handshake.",
-      "ip": "66.235.200.145"
-    },
-    {
-      "host": "archive.ph",
-      "status": "ok",
-      "quantum_safe": false,
-      "tls_version": "TLS 1.2",
-      "group": "X25519",
-      "ip": "171.25.158.63"
+      "ip": "147.67.34.45"
     },
     {
       "host": "2mdn.net",
@@ -842,32 +843,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "34.111.148.117"
-    },
-    {
-      "host": "azurefd.net",
-      "checked_host": "www.azurefd.net",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "150.171.109.116"
-    },
-    {
-      "host": "ui.com",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "18.160.18.40"
-    },
-    {
-      "host": "reddit.com",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "151.101.1.140"
+      "ip": "34.8.226.60"
     },
     {
       "host": "archive.is",
@@ -878,11 +854,44 @@
       "ip": "171.25.158.63"
     },
     {
+      "host": "ui.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "13.227.87.87"
+    },
+    {
       "host": "tbcache.com",
       "status": "error",
       "quantum_safe": false,
       "error": "The handshake timed out. The server may be slow, or this network can't reach it.",
-      "ip": "140.205.77.240"
+      "ip": "140.205.132.250"
+    },
+    {
+      "host": "azurefd.net",
+      "checked_host": "www.azurefd.net",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "150.171.110.194"
+    },
+    {
+      "host": "reddit.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "151.101.1.140"
+    },
+    {
+      "host": "pushy.io",
+      "status": "ok",
+      "quantum_safe": false,
+      "tls_version": "TLS 1.2",
+      "group": "CurveP256",
+      "ip": "184.196.148.63"
     },
     {
       "host": "gvt2.com",
@@ -921,21 +930,7 @@
       "error": "No DNS record for that name."
     },
     {
-      "host": "pushy.io",
-      "status": "ok",
-      "quantum_safe": false,
-      "tls_version": "TLS 1.2",
-      "group": "CurveP256",
-      "ip": "184.196.148.63"
-    },
-    {
       "host": "spo-msedge.net",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "No DNS record for that name."
-    },
-    {
-      "host": "root-servers.net",
       "status": "error",
       "quantum_safe": false,
       "error": "No DNS record for that name."
@@ -949,6 +944,12 @@
       "ip": "172.64.154.211"
     },
     {
+      "host": "root-servers.net",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "No DNS record for that name."
+    },
+    {
       "host": "webex.com",
       "status": "ok",
       "quantum_safe": false,
@@ -957,12 +958,10 @@
       "ip": "144.196.130.69"
     },
     {
-      "host": "workers.dev",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "104.18.12.15"
+      "host": "fastly-edge.com",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "No DNS record for that name."
     },
     {
       "host": "samsung.com",
@@ -973,17 +972,21 @@
       "ip": "211.45.27.231"
     },
     {
-      "host": "fastly-edge.com",
-      "status": "error",
+      "host": "manulife-sinochem.com",
+      "checked_host": "www.manulife-sinochem.com",
+      "status": "ok",
       "quantum_safe": false,
-      "error": "No DNS record for that name."
+      "tls_version": "TLS 1.3",
+      "group": "X25519",
+      "ip": "113.59.39.102"
     },
     {
-      "host": "manulife-sinochem.com",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "The handshake timed out. The server may be slow, or this network can't reach it.",
-      "ip": "139.217.231.109"
+      "host": "workers.dev",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "104.18.12.15"
     },
     {
       "host": "github.io",
@@ -992,22 +995,6 @@
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
       "ip": "185.199.109.153"
-    },
-    {
-      "host": "t-online.de",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "34.246.241.220"
-    },
-    {
-      "host": "yandex.net",
-      "status": "ok",
-      "quantum_safe": false,
-      "tls_version": "TLS 1.3",
-      "group": "X25519",
-      "ip": "213.180.204.242"
     },
     {
       "host": "lencr.org",
@@ -1023,7 +1010,23 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "142.251.16.104"
+      "ip": "209.85.200.147"
+    },
+    {
+      "host": "t-online.de",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "54.217.253.146"
+    },
+    {
+      "host": "yandex.net",
+      "status": "ok",
+      "quantum_safe": false,
+      "tls_version": "TLS 1.3",
+      "group": "X25519",
+      "ip": "213.180.204.242"
     },
     {
       "host": "nih.gov",
@@ -1040,10 +1043,26 @@
       "error": "No DNS record for that name."
     },
     {
+      "host": "netcraze.io",
+      "status": "ok",
+      "quantum_safe": false,
+      "tls_version": "TLS 1.3",
+      "group": "CurveP256",
+      "ip": "95.213.212.50"
+    },
+    {
       "host": "akam.net",
       "status": "error",
       "quantum_safe": false,
       "error": "No DNS record for that name."
+    },
+    {
+      "host": "adobe.io",
+      "status": "ok",
+      "quantum_safe": false,
+      "tls_version": "TLS 1.3",
+      "group": "X25519",
+      "ip": "3.219.243.226"
     },
     {
       "host": "dropbox.com",
@@ -1062,20 +1081,10 @@
       "ip": "99.79.1.199"
     },
     {
-      "host": "adobe.io",
-      "status": "ok",
+      "host": "dns-parking.com",
+      "status": "error",
       "quantum_safe": false,
-      "tls_version": "TLS 1.3",
-      "group": "X25519",
-      "ip": "34.237.241.83"
-    },
-    {
-      "host": "netcraze.io",
-      "status": "ok",
-      "quantum_safe": false,
-      "tls_version": "TLS 1.3",
-      "group": "CurveP256",
-      "ip": "178.250.154.58"
+      "error": "No DNS record for that name."
     },
     {
       "host": "apache.org",
@@ -1092,18 +1101,26 @@
       "error": "No DNS record for that name."
     },
     {
-      "host": "dns-parking.com",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "No DNS record for that name."
-    },
-    {
       "host": "registrar-servers.com",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
       "ip": "198.54.117.241"
+    },
+    {
+      "host": "ytimg.com",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "No DNS record for that name."
+    },
+    {
+      "host": "cloudflare-dns.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "104.16.249.249"
     },
     {
       "host": "shopify.com",
@@ -1119,13 +1136,7 @@
       "quantum_safe": false,
       "tls_version": "TLS 1.3",
       "group": "CurveP384",
-      "ip": "52.96.229.242"
-    },
-    {
-      "host": "ytimg.com",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "No DNS record for that name."
+      "ip": "52.96.228.130"
     },
     {
       "host": "archive.org",
@@ -1136,26 +1147,18 @@
       "ip": "207.241.224.2"
     },
     {
-      "host": "cloudflare-dns.com",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "104.16.249.249"
-    },
-    {
-      "host": "akamaized.net",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "No DNS record for that name."
-    },
-    {
       "host": "skyhigh.cloud",
       "status": "ok",
       "quantum_safe": false,
       "tls_version": "TLS 1.3",
       "group": "X25519",
       "ip": "3.11.206.231"
+    },
+    {
+      "host": "akamaized.net",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "No DNS record for that name."
     },
     {
       "host": "azurewebsites.net",
@@ -1175,7 +1178,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "40.112.243.53"
+      "ip": "20.119.0.28"
     },
     {
       "host": "nic.ru",
@@ -1183,7 +1186,7 @@
       "quantum_safe": false,
       "tls_version": "TLS 1.3",
       "group": "X25519",
-      "ip": "31.177.80.4"
+      "ip": "31.177.76.4"
     },
     {
       "host": "forms.gle",
@@ -1194,6 +1197,13 @@
       "ip": "199.36.158.100"
     },
     {
+      "host": "trbcdn.net",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "The certificate was not trusted.",
+      "ip": "151.236.80.22"
+    },
+    {
       "host": "windows.com",
       "status": "ok",
       "quantum_safe": false,
@@ -1202,19 +1212,12 @@
       "ip": "20.76.201.171"
     },
     {
-      "host": "trbcdn.net",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "The certificate was not trusted.",
-      "ip": "151.236.80.22"
-    },
-    {
       "host": "cnn.com",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "151.101.3.5"
+      "ip": "151.101.67.5"
     },
     {
       "host": "tumblr.com",
@@ -1231,36 +1234,12 @@
       "error": "No DNS record for that name."
     },
     {
-      "host": "telekom.net",
-      "status": "ok",
-      "quantum_safe": false,
-      "tls_version": "TLS 1.3",
-      "group": "X25519",
-      "ip": "80.158.66.24"
-    },
-    {
       "host": "telegram.org",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
       "ip": "149.154.167.99"
-    },
-    {
-      "host": "vk.com",
-      "status": "ok",
-      "quantum_safe": false,
-      "tls_version": "TLS 1.3",
-      "group": "X25519",
-      "ip": "87.240.132.78"
-    },
-    {
-      "host": "okcdn.ru",
-      "status": "ok",
-      "quantum_safe": false,
-      "tls_version": "TLS 1.3",
-      "group": "X25519",
-      "ip": "217.20.156.72"
     },
     {
       "host": "crashlytics.com",
@@ -1271,12 +1250,28 @@
       "ip": "216.239.32.29"
     },
     {
-      "host": "nytimes.com",
+      "host": "vk.com",
       "status": "ok",
-      "quantum_safe": true,
+      "quantum_safe": false,
       "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "151.101.1.164"
+      "group": "X25519",
+      "ip": "93.186.225.194"
+    },
+    {
+      "host": "telekom.net",
+      "status": "ok",
+      "quantum_safe": false,
+      "tls_version": "TLS 1.3",
+      "group": "X25519",
+      "ip": "80.158.66.24"
+    },
+    {
+      "host": "okcdn.ru",
+      "status": "ok",
+      "quantum_safe": false,
+      "tls_version": "TLS 1.3",
+      "group": "X25519",
+      "ip": "217.20.156.72"
     },
     {
       "host": "ubuntu.com",
@@ -1284,7 +1279,15 @@
       "quantum_safe": false,
       "tls_version": "TLS 1.3",
       "group": "X25519",
-      "ip": "185.125.190.20"
+      "ip": "185.125.190.29"
+    },
+    {
+      "host": "nytimes.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "151.101.1.164"
     },
     {
       "host": "creativecommons.org",
@@ -1316,7 +1319,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "162.159.130.234"
+      "ip": "162.159.136.234"
     },
     {
       "host": "meraki.com",
@@ -1324,7 +1327,15 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "18.154.227.113"
+      "ip": "3.170.152.27"
+    },
+    {
+      "host": "ipify.org",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "104.26.12.205"
     },
     {
       "host": "snapchat.com",
@@ -1333,14 +1344,6 @@
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
       "ip": "34.149.46.130"
-    },
-    {
-      "host": "ipify.org",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "172.67.74.152"
     },
     {
       "host": "w3.org",
@@ -1359,20 +1362,20 @@
       "ip": "194.67.72.31"
     },
     {
+      "host": "samsungcloud.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "3.170.185.28"
+    },
+    {
       "host": "paypal.com",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "151.101.195.1"
-    },
-    {
-      "host": "gravatar.com",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "192.0.80.239"
+      "ip": "162.159.141.96"
     },
     {
       "host": "doi.org",
@@ -1380,15 +1383,23 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "104.26.5.132"
+      "ip": "172.67.69.3"
     },
     {
-      "host": "samsungcloud.com",
+      "host": "gravatar.com",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "3.170.42.77"
+      "ip": "192.0.80.240"
+    },
+    {
+      "host": "pki.goog",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "216.239.32.29"
     },
     {
       "host": "discord.com",
@@ -1396,7 +1407,13 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "162.159.136.232"
+      "ip": "162.159.137.232"
+    },
+    {
+      "host": "spov-msedge.net",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "No DNS record for that name."
     },
     {
       "host": "pages.dev",
@@ -1411,15 +1428,7 @@
       "status": "error",
       "quantum_safe": false,
       "error": "The handshake timed out. The server may be slow, or this network can't reach it.",
-      "ip": "52.205.243.115"
-    },
-    {
-      "host": "pki.goog",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "216.239.32.29"
+      "ip": "52.200.46.40"
     },
     {
       "host": "flickr.com",
@@ -1427,13 +1436,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "3.171.38.25"
-    },
-    {
-      "host": "spov-msedge.net",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "No DNS record for that name."
+      "ip": "3.169.149.37"
     },
     {
       "host": "example.com",
@@ -1444,38 +1447,12 @@
       "ip": "172.66.147.243"
     },
     {
-      "host": "firefox-portal-detection.com",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "151.101.1.91"
-    },
-    {
       "host": "mts.ru",
       "status": "ok",
       "quantum_safe": false,
       "tls_version": "TLS 1.3",
       "group": "X25519",
       "ip": "178.248.238.27"
-    },
-    {
-      "host": "macromedia.com",
-      "checked_host": "www.macromedia.com",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "23.223.247.207"
-    },
-    {
-      "host": "youtube-nocookie.com",
-      "checked_host": "www.youtube-nocookie.com",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "192.179.24.136"
     },
     {
       "host": "nflximg.com",
@@ -1485,13 +1462,40 @@
       "ip": "207.45.72.215"
     },
     {
-      "host": "dnsowl.com",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "No DNS record for that name."
+      "host": "firefox-portal-detection.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "151.101.193.91"
     },
     {
-      "host": "ax-msedge.net",
+      "host": "shiabank.com",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "The connection failed.",
+      "ip": "209.38.186.238"
+    },
+    {
+      "host": "youtube-nocookie.com",
+      "checked_host": "www.youtube-nocookie.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "108.177.93.91"
+    },
+    {
+      "host": "macromedia.com",
+      "checked_host": "www.macromedia.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "23.195.81.121"
+    },
+    {
+      "host": "dnsowl.com",
       "status": "error",
       "quantum_safe": false,
       "error": "No DNS record for that name."
@@ -1503,26 +1507,26 @@
       "error": "No DNS record for that name."
     },
     {
+      "host": "ax-msedge.net",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "No DNS record for that name."
+    },
+    {
+      "host": "mobile.de",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "18.160.225.106"
+    },
+    {
       "host": "theguardian.com",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
       "ip": "151.101.1.111"
-    },
-    {
-      "host": "ksyuncdn.com",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "No DNS record for that name."
-    },
-    {
-      "host": "quickconnect.to",
-      "status": "ok",
-      "quantum_safe": false,
-      "tls_version": "TLS 1.2",
-      "group": "CurveP256",
-      "ip": "44.237.220.130"
     },
     {
       "host": "omtrdc.net",
@@ -1537,6 +1541,12 @@
       "error": "No DNS record for that name."
     },
     {
+      "host": "ksyuncdn.com",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "No DNS record for that name."
+    },
+    {
       "host": "soundcloud.com",
       "status": "ok",
       "quantum_safe": true,
@@ -1545,12 +1555,12 @@
       "ip": "52.84.150.57"
     },
     {
-      "host": "mobile.de",
+      "host": "quickconnect.to",
       "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "13.249.30.92"
+      "quantum_safe": false,
+      "tls_version": "TLS 1.2",
+      "group": "CurveP256",
+      "ip": "44.241.211.190"
     },
     {
       "host": "wikimedia.org",
@@ -1558,7 +1568,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "208.80.154.224"
+      "ip": "208.80.153.224"
     },
     {
       "host": "app-measurement.com",
@@ -1566,7 +1576,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "172.253.62.113"
+      "ip": "173.194.206.113"
     },
     {
       "host": "ebay.com",
@@ -1574,7 +1584,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "23.47.144.147"
+      "ip": "184.25.255.58"
     },
     {
       "host": "medium.com",
@@ -1585,10 +1595,12 @@
       "ip": "162.159.152.4"
     },
     {
-      "host": "shiabank.com",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "No DNS record for that name."
+      "host": "app-analytics-services.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "192.179.17.113"
     },
     {
       "host": "kaspersky.com",
@@ -1604,7 +1616,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "192.178.155.105"
+      "ip": "142.250.125.147"
     },
     {
       "host": "unity3d.com",
@@ -1612,21 +1624,15 @@
       "quantum_safe": false,
       "tls_version": "TLS 1.2",
       "group": "X25519",
-      "ip": "184.24.69.201"
+      "ip": "173.223.147.248"
     },
     {
-      "host": "app-analytics-services.com",
+      "host": "publicnode.com",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "192.178.155.139"
-    },
-    {
-      "host": "ttdns2.com",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "No DNS record for that name."
+      "ip": "104.20.24.117"
     },
     {
       "host": "msedge.net",
@@ -1636,12 +1642,10 @@
       "ip": "204.79.197.197"
     },
     {
-      "host": "roku.com",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "162.159.135.11"
+      "host": "ttdns2.com",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "No DNS record for that name."
     },
     {
       "host": "googletagservices.com",
@@ -1650,7 +1654,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "142.251.163.155"
+      "ip": "173.194.194.157"
     },
     {
       "host": "vk.ru",
@@ -1658,15 +1662,23 @@
       "quantum_safe": false,
       "tls_version": "TLS 1.3",
       "group": "X25519",
-      "ip": "93.186.225.194"
+      "ip": "87.240.132.72"
     },
     {
-      "host": "publicnode.com",
+      "host": "roku.com",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "172.66.150.162"
+      "ip": "162.159.136.11"
+    },
+    {
+      "host": "scorecardresearch.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "3.169.149.19"
     },
     {
       "host": "azureedge.net",
@@ -1675,15 +1687,13 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "150.171.109.116"
+      "ip": "150.171.110.195"
     },
     {
-      "host": "scorecardresearch.com",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "18.67.65.73"
+      "host": "crcdn.pro",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "No DNS record for that name."
     },
     {
       "host": "sciencedirect.com",
@@ -1691,13 +1701,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "203.22.241.8"
-    },
-    {
-      "host": "crcdn.pro",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "No DNS record for that name."
+      "ip": "203.22.241.11"
     },
     {
       "host": "oracle.com",
@@ -1708,12 +1712,12 @@
       "ip": "138.1.33.162"
     },
     {
-      "host": "bbc.com",
+      "host": "max.com",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "151.101.0.81"
+      "ip": "143.204.204.124"
     },
     {
       "host": "nist.gov",
@@ -1722,6 +1726,14 @@
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
       "ip": "172.65.90.25"
+    },
+    {
+      "host": "bbc.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "151.101.0.81"
     },
     {
       "host": "iiko.it",
@@ -1738,20 +1750,20 @@
       "ip": "160.153.0.1"
     },
     {
-      "host": "weather.com",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "23.204.10.40"
-    },
-    {
       "host": "stripe.com",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "198.202.176.161"
+      "ip": "198.137.150.41"
+    },
+    {
+      "host": "weather.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "23.64.158.195"
     },
     {
       "host": "mit.edu",
@@ -1759,7 +1771,14 @@
       "quantum_safe": false,
       "tls_version": "TLS 1.2",
       "group": "X25519",
-      "ip": "23.49.179.66"
+      "ip": "23.204.33.153"
+    },
+    {
+      "host": "cdngslb.com",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "The handshake timed out. The server may be slow, or this network can't reach it.",
+      "ip": "115.238.23.241"
     },
     {
       "host": "comcast.net",
@@ -1770,27 +1789,12 @@
       "ip": "96.99.240.167"
     },
     {
-      "host": "cdngslb.com",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "The handshake timed out. The server may be slow, or this network can't reach it.",
-      "ip": "115.238.23.241"
-    },
-    {
       "host": "forbes.com",
       "status": "ok",
       "quantum_safe": false,
       "tls_version": "TLS 1.2",
       "group": "X25519",
       "ip": "151.101.194.49"
-    },
-    {
-      "host": "max.com",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "18.165.98.86"
     },
     {
       "host": "xiaomi.com",
@@ -1807,7 +1811,7 @@
       "quantum_safe": false,
       "tls_version": "TLS 1.2",
       "group": "X25519",
-      "ip": "203.119.169.44"
+      "ip": "203.119.169.158"
     },
     {
       "host": "cisco.com",
@@ -1816,6 +1820,15 @@
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
       "ip": "72.163.4.185"
+    },
+    {
+      "host": "mtgglobals.com",
+      "checked_host": "www.mtgglobals.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "3.167.163.129"
     },
     {
       "host": "wsdvs.com",
@@ -1832,23 +1845,6 @@
       "ip": "23.185.0.4"
     },
     {
-      "host": "twitch.tv",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "151.101.2.167"
-    },
-    {
-      "host": "mtgglobals.com",
-      "checked_host": "www.mtgglobals.com",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "18.160.10.54"
-    },
-    {
       "host": "applovin.com",
       "status": "ok",
       "quantum_safe": true,
@@ -1857,7 +1853,15 @@
       "ip": "34.54.99.24"
     },
     {
-      "host": "akamaihd.net",
+      "host": "twitch.tv",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "151.101.194.167"
+    },
+    {
+      "host": "avcdn.net",
       "status": "error",
       "quantum_safe": false,
       "error": "No DNS record for that name."
@@ -1868,10 +1872,24 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "76.223.69.48"
+      "ip": "13.248.219.127"
     },
     {
-      "host": "avcdn.net",
+      "host": "anthropic.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "160.79.104.10"
+    },
+    {
+      "host": "akamaihd.net",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "No DNS record for that name."
+    },
+    {
+      "host": "shopifysvc.com",
       "status": "error",
       "quantum_safe": false,
       "error": "No DNS record for that name."
@@ -1885,18 +1903,10 @@
       "ip": "151.101.0.81"
     },
     {
-      "host": "shopifysvc.com",
+      "host": "myhuaweicloud.com",
       "status": "error",
       "quantum_safe": false,
       "error": "No DNS record for that name."
-    },
-    {
-      "host": "anthropic.com",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "160.79.104.10"
     },
     {
       "host": "adtrafficquality.google",
@@ -1904,7 +1914,13 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "142.251.16.105"
+      "ip": "74.125.132.147"
+    },
+    {
+      "host": "aliyuncsslbintl.com",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "No DNS record for that name."
     },
     {
       "host": "sourceforge.net",
@@ -1912,21 +1928,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "104.18.12.149"
-    },
-    {
-      "host": "myhuaweicloud.com",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "No DNS record for that name."
-    },
-    {
-      "host": "researchgate.net",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "104.18.41.9"
+      "ip": "104.18.13.149"
     },
     {
       "host": "googleblog.com",
@@ -1934,16 +1936,24 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "172.253.62.132"
+      "ip": "74.125.69.132"
     },
     {
-      "host": "xcal.tv",
+      "host": "researchgate.net",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "172.64.146.247"
+    },
+    {
+      "host": "rbxcdn.com",
       "status": "error",
       "quantum_safe": false,
       "error": "No DNS record for that name."
     },
     {
-      "host": "aliyuncsslbintl.com",
+      "host": "xcal.tv",
       "status": "error",
       "quantum_safe": false,
       "error": "No DNS record for that name."
@@ -1964,16 +1974,18 @@
       "ip": "202.108.250.218"
     },
     {
-      "host": "rbxcdn.com",
+      "host": "bytefcdn-oversea.com",
       "status": "error",
       "quantum_safe": false,
       "error": "No DNS record for that name."
     },
     {
-      "host": "bytefcdn-oversea.com",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "No DNS record for that name."
+      "host": "freilassing.ru",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "80.249.151.40"
     },
     {
       "host": "ttvnw.net",
@@ -2004,14 +2016,6 @@
       "error": "No DNS record for that name."
     },
     {
-      "host": "freilassing.ru",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "80.249.151.40"
-    },
-    {
       "host": "alibabadns.com",
       "status": "error",
       "quantum_safe": false,
@@ -2026,20 +2030,20 @@
       "ip": "208.74.123.18"
     },
     {
-      "host": "onelink.me",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "52.85.193.64"
-    },
-    {
       "host": "brave.com",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "3.167.56.114"
+      "ip": "52.84.127.61"
+    },
+    {
+      "host": "onelink.me",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "13.227.87.108"
     },
     {
       "host": "dnsmadeeasy.com",
@@ -2047,21 +2051,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "45.60.50.211"
-    },
-    {
-      "host": "msftconnecttest.com",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "No DNS record for that name."
-    },
-    {
-      "host": "linktr.ee",
-      "status": "ok",
-      "quantum_safe": false,
-      "tls_version": "TLS 1.2",
-      "group": "X25519",
-      "ip": "151.101.66.133"
+      "ip": "45.60.44.211"
     },
     {
       "host": "chinamobile.com",
@@ -2071,29 +2061,26 @@
       "ip": "211.136.27.3"
     },
     {
+      "host": "linktr.ee",
+      "status": "ok",
+      "quantum_safe": false,
+      "tls_version": "TLS 1.2",
+      "group": "X25519",
+      "ip": "151.101.130.133"
+    },
+    {
+      "host": "msftconnecttest.com",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "No DNS record for that name."
+    },
+    {
       "host": "imdb.com",
       "status": "ok",
       "quantum_safe": false,
       "tls_version": "TLS 1.3",
       "group": "X25519",
       "ip": "98.82.158.179"
-    },
-    {
-      "host": "canva.com",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "104.16.103.112"
-    },
-    {
-      "host": "demdex.net",
-      "checked_host": "www.demdex.net",
-      "status": "ok",
-      "quantum_safe": false,
-      "tls_version": "TLS 1.3",
-      "group": "X25519",
-      "ip": "34.237.152.19"
     },
     {
       "host": "wixsite.com",
@@ -2111,12 +2098,21 @@
       "error": "No DNS record for that name."
     },
     {
-      "host": "alidns.com",
+      "host": "canva.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "104.16.102.112"
+    },
+    {
+      "host": "demdex.net",
+      "checked_host": "www.demdex.net",
       "status": "ok",
       "quantum_safe": false,
-      "tls_version": "TLS 1.2",
+      "tls_version": "TLS 1.3",
       "group": "X25519",
-      "ip": "203.119.169.38"
+      "ip": "54.69.147.62"
     },
     {
       "host": "zendesk.com",
@@ -2127,12 +2123,12 @@
       "ip": "216.198.53.2"
     },
     {
-      "host": "datadoghq.com",
+      "host": "alidns.com",
       "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "3.171.61.38"
+      "quantum_safe": false,
+      "tls_version": "TLS 1.2",
+      "group": "X25519",
+      "ip": "203.119.169.38"
     },
     {
       "host": "salesforce.com",
@@ -2140,7 +2136,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "184.31.10.133"
+      "ip": "104.109.10.129"
     },
     {
       "host": "telecid.ru",
@@ -2152,21 +2148,23 @@
       "ip": "213.189.205.8"
     },
     {
+      "host": "datadoghq.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "13.249.141.128"
+    },
+    {
       "host": "ibm.com",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "23.1.60.77"
+      "ip": "184.27.226.134"
     },
     {
-      "host": "cdn-apple.com",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "No DNS record for that name."
-    },
-    {
-      "host": "sfx.ms",
+      "host": "sl-reverse.com",
       "status": "error",
       "quantum_safe": false,
       "error": "No DNS record for that name."
@@ -2177,15 +2175,13 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "151.101.32.95"
+      "ip": "151.101.112.95"
     },
     {
-      "host": "www.gov.uk",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "146.75.28.144"
+      "host": "cdn-apple.com",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "No DNS record for that name."
     },
     {
       "host": "slack.com",
@@ -2193,7 +2189,21 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "108.138.85.65"
+      "ip": "13.249.141.63"
+    },
+    {
+      "host": "www.gov.uk",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "151.101.160.144"
+    },
+    {
+      "host": "sfx.ms",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "No DNS record for that name."
     },
     {
       "host": "vercel-dns-016.com",
@@ -2202,7 +2212,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "216.150.16.193"
+      "ip": "216.150.1.1"
     },
     {
       "host": "myshopify.com",
@@ -2213,20 +2223,12 @@
       "ip": "23.227.38.32"
     },
     {
-      "host": "avast.com",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "23.49.183.167"
-    },
-    {
       "host": "hp.com",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "13.227.47.69"
+      "ip": "13.227.47.22"
     },
     {
       "host": "ozon.ru",
@@ -2237,6 +2239,14 @@
       "ip": "185.73.193.68"
     },
     {
+      "host": "avast.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "184.29.31.118"
+    },
+    {
       "host": "reuters.com",
       "status": "ok",
       "quantum_safe": false,
@@ -2245,12 +2255,21 @@
       "ip": "155.46.172.255"
     },
     {
-      "host": "r2zb9by05ne1mdf3-a.com",
+      "host": "steampowered.com",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "104.21.78.110"
+      "ip": "23.59.109.20"
+    },
+    {
+      "host": "visa.cn",
+      "checked_host": "www.visa.cn",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "222.211.66.207"
     },
     {
       "host": "hubspot.com",
@@ -2258,21 +2277,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "104.17.92.187"
-    },
-    {
-      "host": "steampowered.com",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "23.201.165.71"
-    },
-    {
-      "host": "sl-reverse.com",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "No DNS record for that name."
+      "ip": "104.17.91.187"
     },
     {
       "host": "yccdn.ru",
@@ -2281,20 +2286,12 @@
       "error": "No DNS record for that name."
     },
     {
-      "host": "withgoogle.com",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "142.251.16.102"
-    },
-    {
       "host": "booking.com",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "3.170.42.19"
+      "ip": "143.204.204.44"
     },
     {
       "host": "plex.direct",
@@ -2308,7 +2305,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "52.85.193.121"
+      "ip": "18.160.225.113"
     },
     {
       "host": "springer.com",
@@ -2316,29 +2313,15 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "151.101.32.95"
+      "ip": "146.75.80.95"
     },
     {
-      "host": "visa.cn",
-      "checked_host": "www.visa.cn",
+      "host": "withgoogle.com",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "112.49.49.154"
-    },
-    {
-      "host": "nflxvideo.net",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "The connection failed.",
-      "ip": "107.20.175.192"
-    },
-    {
-      "host": "tiktokcdn-us.com",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "No DNS record for that name."
+      "ip": "142.250.125.102"
     },
     {
       "host": "wac-msedge.net",
@@ -2347,10 +2330,17 @@
       "error": "No DNS record for that name."
     },
     {
-      "host": "ggpht.com",
+      "host": "tiktokcdn-us.com",
       "status": "error",
       "quantum_safe": false,
       "error": "No DNS record for that name."
+    },
+    {
+      "host": "nflxvideo.net",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "The connection failed.",
+      "ip": "18.236.7.30"
     },
     {
       "host": "telegram.me",
@@ -2359,6 +2349,12 @@
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
       "ip": "149.154.167.99"
+    },
+    {
+      "host": "ggpht.com",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "No DNS record for that name."
     },
     {
       "host": "media-amazon.com",
@@ -2372,7 +2368,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "18.154.227.9"
+      "ip": "13.225.47.13"
     },
     {
       "host": "miui.com",
@@ -2396,6 +2392,14 @@
       "error": "No DNS record for that name."
     },
     {
+      "host": "wiley.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "104.18.12.232"
+    },
+    {
       "host": "tinyurl.com",
       "status": "ok",
       "quantum_safe": true,
@@ -2404,12 +2408,12 @@
       "ip": "104.17.112.233"
     },
     {
-      "host": "wiley.com",
+      "host": "r2zb9by05ne1mdf3-a.com",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "104.18.13.232"
+      "ip": "104.21.78.110"
     },
     {
       "host": "googleadservices.com",
@@ -2417,7 +2421,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "172.253.62.157"
+      "ip": "173.194.195.155"
     },
     {
       "host": "vungle.com",
@@ -2425,7 +2429,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "141.193.213.10"
+      "ip": "141.193.213.11"
     },
     {
       "host": "casalemedia.com",
@@ -2433,51 +2437,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "104.18.27.193"
-    },
-    {
-      "host": "weibo.com",
-      "status": "ok",
-      "quantum_safe": false,
-      "tls_version": "TLS 1.2",
-      "group": "X25519",
-      "ip": "36.51.224.123"
-    },
-    {
-      "host": "on.aws",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "No DNS record for that name."
-    },
-    {
-      "host": "php.net",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "185.85.0.29"
-    },
-    {
-      "host": "appsflyer.com",
-      "status": "ok",
-      "quantum_safe": false,
-      "tls_version": "TLS 1.2",
-      "group": "CurveP256",
-      "ip": "32.194.146.206"
-    },
-    {
-      "host": "douyincdn.com",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "No DNS record for that name."
-    },
-    {
-      "host": "vkuserphoto.ru",
-      "status": "ok",
-      "quantum_safe": false,
-      "tls_version": "TLS 1.3",
-      "group": "X25519",
-      "ip": "87.240.129.187"
+      "ip": "104.18.26.193"
     },
     {
       "host": "claude.ai",
@@ -2488,26 +2448,79 @@
       "ip": "160.79.104.10"
     },
     {
+      "host": "teamviewer.com",
+      "status": "ok",
+      "quantum_safe": false,
+      "tls_version": "TLS 1.3",
+      "group": "X25519",
+      "ip": "52.223.21.92"
+    },
+    {
+      "host": "on.aws",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "No DNS record for that name."
+    },
+    {
+      "host": "weibo.com",
+      "status": "ok",
+      "quantum_safe": false,
+      "tls_version": "TLS 1.2",
+      "group": "X25519",
+      "ip": "36.51.224.123"
+    },
+    {
+      "host": "gamepass.com",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "The certificate was not trusted.",
+      "ip": "20.76.201.171"
+    },
+    {
+      "host": "php.net",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "185.85.0.29"
+    },
+    {
+      "host": "wps.com",
+      "status": "ok",
+      "quantum_safe": false,
+      "tls_version": "TLS 1.3",
+      "group": "X25519",
+      "ip": "190.92.219.142"
+    },
+    {
+      "host": "appsflyer.com",
+      "status": "ok",
+      "quantum_safe": false,
+      "tls_version": "TLS 1.2",
+      "group": "CurveP256",
+      "ip": "3.212.45.129"
+    },
+    {
+      "host": "vkuserphoto.ru",
+      "status": "ok",
+      "quantum_safe": false,
+      "tls_version": "TLS 1.3",
+      "group": "X25519",
+      "ip": "87.240.190.64"
+    },
+    {
+      "host": "douyincdn.com",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "No DNS record for that name."
+    },
+    {
       "host": "debian.org",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "151.101.130.132"
-    },
-    {
-      "host": "chatgpt.site",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "104.18.23.186"
-    },
-    {
-      "host": "byteoversea.net",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "No DNS record for that name."
+      "ip": "151.101.2.132"
     },
     {
       "host": "paloaltonetworks.com",
@@ -2518,35 +2531,18 @@
       "ip": "34.107.151.202"
     },
     {
+      "host": "byteoversea.net",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "No DNS record for that name."
+    },
+    {
       "host": "amazon.co.uk",
       "status": "ok",
       "quantum_safe": false,
       "tls_version": "TLS 1.3",
       "group": "X25519",
       "ip": "3.253.181.192"
-    },
-    {
-      "host": "launchpad.net",
-      "status": "ok",
-      "quantum_safe": false,
-      "tls_version": "TLS 1.3",
-      "group": "X25519",
-      "ip": "185.125.189.223"
-    },
-    {
-      "host": "gamepass.com",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "The certificate was not trusted.",
-      "ip": "20.76.201.171"
-    },
-    {
-      "host": "wps.com",
-      "status": "ok",
-      "quantum_safe": false,
-      "tls_version": "TLS 1.3",
-      "group": "X25519",
-      "ip": "190.92.219.142"
     },
     {
       "host": "steamserver.net",
@@ -2560,15 +2556,15 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "104.16.80.73"
+      "ip": "104.16.79.73"
     },
     {
-      "host": "teamviewer.com",
+      "host": "launchpad.net",
       "status": "ok",
       "quantum_safe": false,
       "tls_version": "TLS 1.3",
       "group": "X25519",
-      "ip": "52.223.21.92"
+      "ip": "185.125.189.223"
     },
     {
       "host": "msftncsi.com",
@@ -2577,12 +2573,29 @@
       "error": "No DNS record for that name."
     },
     {
-      "host": "trustpilot.com",
+      "host": "chatgpt.site",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "54.155.122.95"
+      "ip": "104.18.23.186"
+    },
+    {
+      "host": "githubusercontent.com",
+      "checked_host": "www.githubusercontent.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "185.199.111.133"
+    },
+    {
+      "host": "okta.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "108.157.142.31"
     },
     {
       "host": "launchdarkly.com",
@@ -2590,15 +2603,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "3.33.186.135"
-    },
-    {
-      "host": "espn.com",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "18.165.83.113"
+      "ip": "15.197.167.90"
     },
     {
       "host": "nvidia.com",
@@ -2609,6 +2614,14 @@
       "ip": "34.194.97.138"
     },
     {
+      "host": "espn.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "54.192.55.85"
+    },
+    {
       "host": "harvard.edu",
       "status": "ok",
       "quantum_safe": true,
@@ -2617,27 +2630,20 @@
       "ip": "192.0.66.20"
     },
     {
-      "host": "alicdn.com",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "The handshake timed out. The server may be slow, or this network can't reach it.",
-      "ip": "140.205.77.240"
-    },
-    {
-      "host": "okta.com",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "3.171.100.119"
-    },
-    {
       "host": "dynatrace.com",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "99.84.234.118"
+      "ip": "13.224.187.70"
+    },
+    {
+      "host": "trustpilot.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "54.171.26.0"
     },
     {
       "host": "autodesk.com",
@@ -2653,7 +2659,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "23.47.144.68"
+      "ip": "23.195.81.200"
     },
     {
       "host": "name-services.com",
@@ -2662,10 +2668,19 @@
       "error": "No DNS record for that name."
     },
     {
-      "host": "volcfcdndvs.com",
+      "host": "yandex.com",
+      "status": "ok",
+      "quantum_safe": false,
+      "tls_version": "TLS 1.3",
+      "group": "X25519",
+      "ip": "77.88.44.55"
+    },
+    {
+      "host": "alicdn.com",
       "status": "error",
       "quantum_safe": false,
-      "error": "No DNS record for that name."
+      "error": "The handshake timed out. The server may be slow, or this network can't reach it.",
+      "ip": "115.238.23.240"
     },
     {
       "host": "rubiconproject.com",
@@ -2673,7 +2688,13 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "13.249.30.22"
+      "ip": "13.225.47.16"
+    },
+    {
+      "host": "volcfcdndvs.com",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "No DNS record for that name."
     },
     {
       "host": "clarity.ms",
@@ -2692,13 +2713,11 @@
       "ip": "20.76.201.171"
     },
     {
-      "host": "githubusercontent.com",
-      "checked_host": "www.githubusercontent.com",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "185.199.109.133"
+      "host": "elasticbeanstalk.com",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "The connection failed.",
+      "ip": "16.15.244.255"
     },
     {
       "host": "ip-api.com",
@@ -2709,27 +2728,11 @@
       "ip": "208.95.112.1"
     },
     {
-      "host": "yandex.com",
-      "status": "ok",
-      "quantum_safe": false,
-      "tls_version": "TLS 1.3",
-      "group": "X25519",
-      "ip": "77.88.55.88"
-    },
-    {
-      "host": "elasticbeanstalk.com",
+      "host": "gnu.org",
       "status": "error",
       "quantum_safe": false,
       "error": "The handshake timed out. The server may be slow, or this network can't reach it.",
-      "ip": "16.182.105.157"
-    },
-    {
-      "host": "etsy.com",
-      "status": "ok",
-      "quantum_safe": false,
-      "tls_version": "TLS 1.2",
-      "group": "X25519",
-      "ip": "151.101.193.224"
+      "ip": "209.51.188.116"
     },
     {
       "host": "netease.com",
@@ -2741,12 +2744,12 @@
       "ip": "111.124.195.32"
     },
     {
-      "host": "gnu.org",
+      "host": "etsy.com",
       "status": "ok",
       "quantum_safe": false,
-      "tls_version": "TLS 1.3",
+      "tls_version": "TLS 1.2",
       "group": "X25519",
-      "ip": "209.51.188.116"
+      "ip": "151.101.129.224"
     },
     {
       "host": "grammarly.io",
@@ -2760,7 +2763,7 @@
       "quantum_safe": false,
       "tls_version": "TLS 1.3",
       "group": "X25519",
-      "ip": "8.134.50.24"
+      "ip": "139.159.241.37"
     },
     {
       "host": "tp-link.com",
@@ -2768,7 +2771,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "52.85.193.21"
+      "ip": "13.32.205.78"
     },
     {
       "host": "ok.ru",
@@ -2776,15 +2779,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "217.20.157.145"
-    },
-    {
-      "host": "ea.com",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "104.81.168.49"
+      "ip": "5.61.21.121"
     },
     {
       "host": "naver.com",
@@ -2795,12 +2790,20 @@
       "ip": "223.130.200.219"
     },
     {
+      "host": "ea.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "184.29.30.190"
+    },
+    {
       "host": "tradingview.com",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "3.170.42.40"
+      "ip": "3.167.183.56"
     },
     {
       "host": "branch.io",
@@ -2808,7 +2811,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "52.85.193.23"
+      "ip": "3.170.185.2"
     },
     {
       "host": "nmrodam.com",
@@ -2817,29 +2820,23 @@
       "error": "No DNS record for that name."
     },
     {
+      "host": "manutouch.com.cn",
+      "status": "ok",
+      "quantum_safe": false,
+      "tls_version": "TLS 1.3",
+      "group": "X25519",
+      "ip": "118.126.61.193"
+    },
+    {
       "host": "checkpoint.com",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "3.170.42.19"
+      "ip": "13.249.205.108"
     },
     {
       "host": "awsglobalaccelerator.com",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "No DNS record for that name."
-    },
-    {
-      "host": "smartadserver.com",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "34.160.41.36"
-    },
-    {
-      "host": "cdnbuild.net",
       "status": "error",
       "quantum_safe": false,
       "error": "No DNS record for that name."
@@ -2853,20 +2850,18 @@
       "ip": "159.127.40.136"
     },
     {
+      "host": "cdnbuild.net",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "No DNS record for that name."
+    },
+    {
       "host": "dell.com",
       "status": "ok",
       "quantum_safe": false,
       "tls_version": "TLS 1.2",
       "group": "CurveP256",
-      "ip": "143.166.136.12"
-    },
-    {
-      "host": "un.org",
-      "status": "ok",
-      "quantum_safe": false,
-      "tls_version": "TLS 1.2",
-      "group": "CurveP256",
-      "ip": "157.150.185.92"
+      "ip": "143.166.30.172"
     },
     {
       "host": "aliyun.com",
@@ -2874,7 +2869,15 @@
       "quantum_safe": false,
       "tls_version": "TLS 1.2",
       "group": "X25519",
-      "ip": "106.11.248.146"
+      "ip": "140.205.162.5"
+    },
+    {
+      "host": "un.org",
+      "status": "ok",
+      "quantum_safe": false,
+      "tls_version": "TLS 1.2",
+      "group": "CurveP256",
+      "ip": "157.150.185.49"
     },
     {
       "host": "twimg.com",
@@ -2888,15 +2891,15 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "74.115.51.7"
+      "ip": "74.115.51.6"
     },
     {
-      "host": "manutouch.com.cn",
+      "host": "smartadserver.com",
       "status": "ok",
-      "quantum_safe": false,
+      "quantum_safe": true,
       "tls_version": "TLS 1.3",
-      "group": "X25519",
-      "ip": "118.126.61.193"
+      "group": "X25519MLKEM768",
+      "ip": "34.160.41.36"
     },
     {
       "host": "allawnos.com",
@@ -2921,6 +2924,13 @@
       "ip": "186.192.83.12"
     },
     {
+      "host": "adobe.net",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "The certificate was not trusted.",
+      "ip": "185.34.190.18"
+    },
+    {
       "host": "cookiedatabase.org",
       "status": "ok",
       "quantum_safe": true,
@@ -2934,13 +2944,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "3.233.158.111"
-    },
-    {
-      "host": "vedcdnlb.com",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "No DNS record for that name."
+      "ip": "3.233.158.114"
     },
     {
       "host": "amazon.de",
@@ -2948,22 +2952,13 @@
       "quantum_safe": false,
       "tls_version": "TLS 1.3",
       "group": "X25519",
-      "ip": "3.253.168.19"
+      "ip": "3.253.171.165"
     },
     {
-      "host": "live-video.net",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "3.170.3.56"
-    },
-    {
-      "host": "adobe.net",
+      "host": "impervadns.net",
       "status": "error",
       "quantum_safe": false,
-      "error": "The certificate was not trusted.",
-      "ip": "185.34.190.18"
+      "error": "No DNS record for that name."
     },
     {
       "host": "google.cn",
@@ -2971,7 +2966,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "172.253.139.110"
+      "ip": "74.125.69.110"
     },
     {
       "host": "bsky.app",
@@ -2979,10 +2974,18 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "13.185.203.228"
+      "ip": "18.189.124.169"
     },
     {
-      "host": "impervadns.net",
+      "host": "live-video.net",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "99.86.77.114"
+    },
+    {
+      "host": "vedcdnlb.com",
       "status": "error",
       "quantum_safe": false,
       "error": "No DNS record for that name."
@@ -2996,14 +2999,6 @@
       "ip": "171.67.215.200"
     },
     {
-      "host": "dns.google",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "8.8.8.8"
-    },
-    {
       "host": "worldnic.com",
       "status": "error",
       "quantum_safe": false,
@@ -3011,19 +3006,12 @@
       "ip": "205.178.187.13"
     },
     {
-      "host": "spotifycdn.com",
-      "checked_host": "www.spotifycdn.com",
+      "host": "dns.google",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "140.248.150.250"
-    },
-    {
-      "host": "adobedc.net",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "No DNS record for that name."
+      "ip": "8.8.8.8"
     },
     {
       "host": "afternic.com",
@@ -3034,13 +3022,10 @@
       "ip": "216.69.141.26"
     },
     {
-      "host": "miit.gov.cn",
-      "checked_host": "www.miit.gov.cn",
-      "status": "ok",
+      "host": "adobedc.net",
+      "status": "error",
       "quantum_safe": false,
-      "tls_version": "TLS 1.3",
-      "group": "X25519",
-      "ip": "27.155.113.108"
+      "error": "No DNS record for that name."
     },
     {
       "host": "openstreetmap.org",
@@ -3051,18 +3036,30 @@
       "ip": "151.101.1.55"
     },
     {
-      "host": "dashnxdomain.net",
-      "status": "error",
+      "host": "miit.gov.cn",
+      "checked_host": "www.miit.gov.cn",
+      "status": "ok",
       "quantum_safe": false,
-      "error": "No DNS record for that name."
+      "tls_version": "TLS 1.3",
+      "group": "X25519",
+      "ip": "116.211.128.178"
     },
     {
-      "host": "amazontrust.com",
+      "host": "spotifycdn.com",
+      "checked_host": "www.spotifycdn.com",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "3.162.103.63"
+      "ip": "140.248.146.250"
+    },
+    {
+      "host": "mi.com",
+      "status": "ok",
+      "quantum_safe": false,
+      "tls_version": "TLS 1.3",
+      "group": "X25519",
+      "ip": "47.236.97.63"
     },
     {
       "host": "vercel-dns-017.com",
@@ -3071,31 +3068,15 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "216.198.79.65"
+      "ip": "64.29.17.65"
     },
     {
-      "host": "mi.com",
-      "status": "ok",
-      "quantum_safe": false,
-      "tls_version": "TLS 1.3",
-      "group": "X25519",
-      "ip": "47.236.122.116"
-    },
-    {
-      "host": "plesk.com",
+      "host": "amazontrust.com",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "172.64.147.135"
-    },
-    {
-      "host": "bloomberg.com",
-      "status": "ok",
-      "quantum_safe": false,
-      "tls_version": "TLS 1.3",
-      "group": "X25519",
-      "ip": "3.33.146.110"
+      "ip": "3.162.163.7"
     },
     {
       "host": "sina.com.cn",
@@ -3106,25 +3087,20 @@
       "ip": "36.51.254.91"
     },
     {
-      "host": "imcmdb.net",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "The handshake timed out. The server may be slow, or this network can't reach it.",
-      "ip": "85.10.250.72"
+      "host": "plesk.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "104.18.40.121"
     },
     {
-      "host": "userapi.com",
+      "host": "bloomberg.com",
       "status": "ok",
       "quantum_safe": false,
       "tls_version": "TLS 1.3",
       "group": "X25519",
-      "ip": "87.240.129.187"
-    },
-    {
-      "host": "tiktokv.us",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "No DNS record for that name."
+      "ip": "3.33.146.110"
     },
     {
       "host": "cnbc.com",
@@ -3133,6 +3109,33 @@
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
       "ip": "98.83.184.133"
+    },
+    {
+      "host": "dashnxdomain.net",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "No DNS record for that name."
+    },
+    {
+      "host": "userapi.com",
+      "status": "ok",
+      "quantum_safe": false,
+      "tls_version": "TLS 1.3",
+      "group": "X25519",
+      "ip": "87.240.190.64"
+    },
+    {
+      "host": "imcmdb.net",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "The handshake timed out. The server may be slow, or this network can't reach it.",
+      "ip": "85.10.250.72"
+    },
+    {
+      "host": "tiktokv.us",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "No DNS record for that name."
     },
     {
       "host": "myqcloud.com",
@@ -3160,14 +3163,6 @@
       "error": "No DNS record for that name."
     },
     {
-      "host": "arxiv.org",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "151.101.195.42"
-    },
-    {
       "host": "gitlab.com",
       "status": "ok",
       "quantum_safe": true,
@@ -3176,12 +3171,26 @@
       "ip": "172.65.251.78"
     },
     {
-      "host": "issuu.com",
+      "host": "arxiv.org",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "151.101.193.55"
+      "ip": "151.101.195.42"
+    },
+    {
+      "host": "spaceweb.pro",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "The connection failed.",
+      "ip": "77.222.41.152"
+    },
+    {
+      "host": "xiaomi.net",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "The certificate was not trusted.",
+      "ip": "39.101.90.126"
     },
     {
       "host": "163.com",
@@ -3192,11 +3201,20 @@
       "ip": "59.111.160.244"
     },
     {
-      "host": "spaceweb.pro",
-      "status": "error",
+      "host": "issuu.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "151.101.1.55"
+    },
+    {
+      "host": "amazon.co.za",
+      "status": "ok",
       "quantum_safe": false,
-      "error": "The connection failed.",
-      "ip": "77.222.41.152"
+      "tls_version": "TLS 1.3",
+      "group": "X25519",
+      "ip": "3.253.170.132"
     },
     {
       "host": "capcutapi.com",
@@ -3211,15 +3229,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "140.248.150.248"
-    },
-    {
-      "host": "washingtonpost.com",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "23.205.107.78"
+      "ip": "151.101.162.248"
     },
     {
       "host": "unsplash.com",
@@ -3230,19 +3240,12 @@
       "ip": "151.101.1.55"
     },
     {
-      "host": "go.com",
+      "host": "washingtonpost.com",
       "status": "ok",
-      "quantum_safe": false,
-      "tls_version": "TLS 1.2",
-      "group": "CurveP256",
-      "ip": "76.223.18.1"
-    },
-    {
-      "host": "xiaomi.net",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "The certificate was not trusted.",
-      "ip": "39.101.90.126"
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "13.32.164.18"
     },
     {
       "host": "line.me",
@@ -3253,12 +3256,12 @@
       "ip": "147.92.243.206"
     },
     {
-      "host": "amazon.co.za",
+      "host": "indeed.com",
       "status": "ok",
-      "quantum_safe": false,
+      "quantum_safe": true,
       "tls_version": "TLS 1.3",
-      "group": "X25519",
-      "ip": "3.253.170.132"
+      "group": "X25519MLKEM768",
+      "ip": "162.159.129.67"
     },
     {
       "host": "substack.com",
@@ -3269,12 +3272,20 @@
       "ip": "104.18.37.200"
     },
     {
+      "host": "go.com",
+      "status": "ok",
+      "quantum_safe": false,
+      "tls_version": "TLS 1.2",
+      "group": "CurveP256",
+      "ip": "13.248.150.189"
+    },
+    {
       "host": "steamcommunity.com",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "104.94.122.13"
+      "ip": "23.60.175.16"
     },
     {
       "host": "tiktokcdn-eu.com",
@@ -3283,20 +3294,12 @@
       "error": "No DNS record for that name."
     },
     {
-      "host": "indeed.com",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "162.159.130.67"
-    },
-    {
       "host": "alibaba.com",
       "status": "ok",
       "quantum_safe": false,
       "tls_version": "TLS 1.3",
       "group": "X25519",
-      "ip": "47.246.137.105"
+      "ip": "47.246.131.198"
     },
     {
       "host": "adnxs.com",
@@ -3309,7 +3312,7 @@
       "status": "error",
       "quantum_safe": false,
       "error": "The handshake timed out. The server may be slow, or this network can't reach it.",
-      "ip": "34.202.252.184"
+      "ip": "52.3.120.47"
     },
     {
       "host": "calendly.com",
@@ -3317,7 +3320,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "104.18.41.175"
+      "ip": "172.64.146.81"
     },
     {
       "host": "run.app",
@@ -3325,7 +3328,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "216.239.36.53"
+      "ip": "216.239.32.53"
     },
     {
       "host": "temu.com",
@@ -3353,7 +3356,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "104.26.14.122"
+      "ip": "172.67.69.86"
     },
     {
       "host": "duolingo.com",
@@ -3361,7 +3364,7 @@
       "quantum_safe": false,
       "tls_version": "TLS 1.2",
       "group": "CurveP256",
-      "ip": "32.196.199.124"
+      "ip": "3.217.239.81"
     },
     {
       "host": "heytapdl.com",
@@ -3375,7 +3378,15 @@
       "quantum_safe": false,
       "tls_version": "TLS 1.3",
       "group": "X25519",
-      "ip": "99.83.251.242"
+      "ip": "75.2.77.94"
+    },
+    {
+      "host": "usercontent.goog",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "172.253.155.132"
     },
     {
       "host": "pangle.io",
@@ -3384,12 +3395,11 @@
       "error": "No DNS record for that name."
     },
     {
-      "host": "usercontent.goog",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "142.251.163.132"
+      "host": "amagi.tv",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "The connection failed.",
+      "ip": "16.15.246.243"
     },
     {
       "host": "kwai-pro.com",
@@ -3398,13 +3408,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "23.15.3.150"
-    },
-    {
-      "host": "bunnyinfra.net",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "No DNS record for that name."
+      "ip": "23.195.81.64"
     },
     {
       "host": "name.com",
@@ -3412,21 +3416,13 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "104.18.7.161"
+      "ip": "104.18.6.161"
     },
     {
-      "host": "amagi.tv",
+      "host": "bunnyinfra.net",
       "status": "error",
       "quantum_safe": false,
-      "error": "The connection failed.",
-      "ip": "16.15.212.151"
-    },
-    {
-      "host": "ailawandorder.com",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "The certificate was not trusted.",
-      "ip": "59.148.249.70"
+      "error": "No DNS record for that name."
     },
     {
       "host": "tiktokpangle.us",
@@ -3456,15 +3452,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "3.171.85.59"
-    },
-    {
-      "host": "aliexpress.com",
-      "status": "ok",
-      "quantum_safe": false,
-      "tls_version": "TLS 1.2",
-      "group": "X25519",
-      "ip": "47.246.111.53"
+      "ip": "18.154.253.41"
     },
     {
       "host": "intel.com",
@@ -3505,6 +3493,22 @@
       "ip": "150.70.185.35"
     },
     {
+      "host": "aliexpress.com",
+      "status": "ok",
+      "quantum_safe": false,
+      "tls_version": "TLS 1.2",
+      "group": "X25519",
+      "ip": "47.246.75.137"
+    },
+    {
+      "host": "yahoo.co.jp",
+      "status": "ok",
+      "quantum_safe": false,
+      "tls_version": "TLS 1.3",
+      "group": "X25519",
+      "ip": "182.22.23.252"
+    },
+    {
       "host": "braze.com",
       "status": "ok",
       "quantum_safe": true,
@@ -3513,12 +3517,12 @@
       "ip": "104.17.228.60"
     },
     {
-      "host": "yahoo.co.jp",
+      "host": "drom.ru",
       "status": "ok",
       "quantum_safe": false,
-      "tls_version": "TLS 1.3",
+      "tls_version": "TLS 1.2",
       "group": "X25519",
-      "ip": "124.83.190.124"
+      "ip": "185.65.149.115"
     },
     {
       "host": "taobao.com",
@@ -3526,7 +3530,7 @@
       "quantum_safe": false,
       "tls_version": "TLS 1.3",
       "group": "X25519",
-      "ip": "59.82.43.238"
+      "ip": "59.82.43.234"
     },
     {
       "host": "dailymotion.com",
@@ -3535,14 +3539,6 @@
       "tls_version": "TLS 1.3",
       "group": "X25519",
       "ip": "195.8.215.148"
-    },
-    {
-      "host": "drom.ru",
-      "status": "ok",
-      "quantum_safe": false,
-      "tls_version": "TLS 1.2",
-      "group": "X25519",
-      "ip": "185.65.149.115"
     },
     {
       "host": "namebrightdns.com",
@@ -3567,19 +3563,19 @@
       "ip": "216.239.32.27"
     },
     {
-      "host": "mangosip.ru",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "The handshake timed out. The server may be slow, or this network can't reach it.",
-      "ip": "81.88.86.11"
-    },
-    {
       "host": "prodregistryv2.org",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
       "ip": "34.128.128.0"
+    },
+    {
+      "host": "mangosip.ru",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "The handshake timed out. The server may be slow, or this network can't reach it.",
+      "ip": "81.88.86.11"
     },
     {
       "host": "opendns.com",
@@ -3596,14 +3592,6 @@
       "error": "No DNS record for that name."
     },
     {
-      "host": "speedtest.net",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "151.101.2.219"
-    },
-    {
       "host": "selectel.ru",
       "status": "ok",
       "quantum_safe": false,
@@ -3618,12 +3606,27 @@
       "error": "No DNS record for that name."
     },
     {
+      "host": "speedtest.net",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "151.101.66.219"
+    },
+    {
+      "host": "ailawandorder.com",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "The certificate was not trusted.",
+      "ip": "59.148.249.70"
+    },
+    {
       "host": "pixabay.com",
       "status": "ok",
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "104.18.40.96"
+      "ip": "172.64.147.160"
     },
     {
       "host": "huawei.com",
@@ -3632,13 +3635,21 @@
       "quantum_safe": false,
       "tls_version": "TLS 1.2",
       "group": "X25519",
-      "ip": "23.47.27.44"
+      "ip": "23.61.178.12"
     },
     {
       "host": "dual-s-msedge.net",
       "status": "error",
       "quantum_safe": false,
       "error": "No DNS record for that name."
+    },
+    {
+      "host": "walmart.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "23.217.76.193"
     },
     {
       "host": "ietf.org",
@@ -3654,15 +3665,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "3.170.42.15"
-    },
-    {
-      "host": "walmart.com",
-      "status": "ok",
-      "quantum_safe": true,
-      "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "23.219.5.224"
+      "ip": "108.156.107.110"
     },
     {
       "host": "kwai.net",
@@ -3671,7 +3674,21 @@
       "quantum_safe": false,
       "tls_version": "TLS 1.2",
       "group": "X25519",
-      "ip": "103.102.202.125"
+      "ip": "103.107.217.26"
+    },
+    {
+      "host": "playstation.com",
+      "status": "ok",
+      "quantum_safe": false,
+      "tls_version": "TLS 1.2",
+      "group": "CurveP256",
+      "ip": "52.9.76.11"
+    },
+    {
+      "host": "footprintdns.com",
+      "status": "error",
+      "quantum_safe": false,
+      "error": "No DNS record for that name."
     },
     {
       "host": "bluehost.com",
@@ -3698,20 +3715,6 @@
       "ip": "151.101.194.152"
     },
     {
-      "host": "footprintdns.com",
-      "status": "error",
-      "quantum_safe": false,
-      "error": "No DNS record for that name."
-    },
-    {
-      "host": "playstation.com",
-      "status": "ok",
-      "quantum_safe": false,
-      "tls_version": "TLS 1.2",
-      "group": "CurveP256",
-      "ip": "52.9.76.11"
-    },
-    {
       "host": "oraclecloud.com",
       "status": "ok",
       "quantum_safe": true,
@@ -3724,7 +3727,7 @@
       "status": "error",
       "quantum_safe": false,
       "error": "The handshake timed out. The server may be slow, or this network can't reach it.",
-      "ip": "13.59.223.206"
+      "ip": "13.59.223.207"
     },
     {
       "host": "businessinsider.com",
@@ -3732,7 +3735,15 @@
       "quantum_safe": false,
       "tls_version": "TLS 1.2",
       "group": "X25519",
-      "ip": "151.101.193.171"
+      "ip": "151.101.129.171"
+    },
+    {
+      "host": "supercell.com",
+      "status": "ok",
+      "quantum_safe": true,
+      "tls_version": "TLS 1.3",
+      "group": "X25519MLKEM768",
+      "ip": "3.170.185.125"
     },
     {
       "host": "aol.com",
@@ -3748,7 +3759,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "52.149.246.39"
+      "ip": "40.89.244.232"
     },
     {
       "host": "npr.org",
@@ -3756,15 +3767,7 @@
       "quantum_safe": true,
       "tls_version": "TLS 1.3",
       "group": "X25519MLKEM768",
-      "ip": "18.165.83.52"
-    },
-    {
-      "host": "goodreads.com",
-      "status": "ok",
-      "quantum_safe": false,
-      "tls_version": "TLS 1.3",
-      "group": "X25519",
-      "ip": "44.215.128.96"
+      "ip": "13.226.53.56"
     },
     {
       "host": "markmonitor.com",
@@ -3775,12 +3778,12 @@
       "ip": "3.173.17.68"
     },
     {
-      "host": "supercell.com",
+      "host": "goodreads.com",
       "status": "ok",
-      "quantum_safe": true,
+      "quantum_safe": false,
       "tls_version": "TLS 1.3",
-      "group": "X25519MLKEM768",
-      "ip": "3.170.3.95"
+      "group": "X25519",
+      "ip": "44.215.128.96"
     }
   ]
 }

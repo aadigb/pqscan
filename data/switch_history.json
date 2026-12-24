@@ -196,5 +196,14 @@
     "quantum_safe": 241,
     "pct": 67.50700280112045,
     "pct_known": true
+  },
+  {
+    "date": "2026-12-24",
+    "list_id": "N4ZGW",
+    "depth": 500,
+    "completed": 357,
+    "quantum_safe": 241,
+    "pct": 67.50700280112045,
+    "pct_known": true
   }
 ]
