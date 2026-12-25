@@ -205,5 +205,14 @@
     "quantum_safe": 241,
     "pct": 67.50700280112045,
     "pct_known": true
+  },
+  {
+    "date": "2026-12-25",
+    "list_id": "P5W4J",
+    "depth": 500,
+    "completed": 356,
+    "quantum_safe": 242,
+    "pct": 67.97752808988764,
+    "pct_known": true
   }
 ]
