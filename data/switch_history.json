@@ -232,5 +232,14 @@
     "quantum_safe": 242,
     "pct": 67.97752808988764,
     "pct_known": true
+  },
+  {
+    "date": "2026-12-28",
+    "list_id": "X8LJN",
+    "depth": 500,
+    "completed": 358,
+    "quantum_safe": 242,
+    "pct": 67.59776536312849,
+    "pct_known": true
   }
 ]
