@@ -250,5 +250,14 @@
     "quantum_safe": 240,
     "pct": 68.37606837606837,
     "pct_known": true
+  },
+  {
+    "date": "2026-12-30",
+    "list_id": "797ZX",
+    "depth": 500,
+    "completed": 358,
+    "quantum_safe": 242,
+    "pct": 67.59776536312849,
+    "pct_known": true
   }
 ]
