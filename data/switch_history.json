@@ -259,5 +259,14 @@
     "quantum_safe": 242,
     "pct": 67.59776536312849,
     "pct_known": true
+  },
+  {
+    "date": "2026-12-31",
+    "list_id": "WNVV9",
+    "depth": 500,
+    "completed": 357,
+    "quantum_safe": 242,
+    "pct": 67.78711484593838,
+    "pct_known": true
   }
 ]
